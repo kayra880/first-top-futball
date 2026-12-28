@@ -2,7 +2,15 @@
 
 Tarayıcıda çalışan 2D futbol oyunu. Maç oynanır, teknik direktör ya da oyuncu olarak kariyer yapılır. Sezonlar 2010-2026 arasını kapsar.
 
-## Çalıştırma
+## İndirme (Windows)
+
+1. [Releases](https://github.com/kayra880/first-top-futball/releases/latest) sayfasından `First-Top-Futball.zip` dosyasını indir.
+2. ZIP dosyasına sağ tıklayıp "Tümünü ayıkla" de.
+3. `First Top Futball.exe` dosyasına çift tıkla. Kurulum yok.
+
+Windows 10 ya da 11 ile Microsoft Edge veya Google Chrome gerekir. EXE dijital imzalı olmadığı için Windows uyarı gösterebilir.
+
+## Kaynak koddan çalıştırma
 
 Oyun veri dosyalarını `d/` klasöründen okur, bu yüzden küçük bir yerel sunucu gerekir:
 
