@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>First Top Futball</title>
+<meta name="claude:search" content="First Top Futball is a Turkish 2D football (soccer) game. Pick any season from 2010 to 2026 and start a manager or player career with that year's real leagues, clubs, squads, kits and cups; history plays out as it really did unless you change it. Keyboard, FIFA-style gamepad, touch and mouse controls, VAR, referees with experience levels, weather, day and night, free-kick and penalty training, and online play in rooms. Similar to FIFA career mode, Football Manager and World Soccer Champs.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&family=Barlow:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="menu.css">
+<link rel="stylesheet" href="kariyer.css">
+</head>
+<body class="menu">
+<canvas id="cv"></canvas>
+
+<div id="hud" hidden>
+  <div id="bar"><span id="cr0"></span><b id="n0"></b><strong id="sc">0 - 0</strong><b id="n1"></b><span id="cr1"></span><i id="ck">0'</i><i id="add" hidden></i></div>
+  <div id="tools">
+    <button id="ap" aria-label="Karara itiraz et"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M3 9h11l5-3v5a6 6 0 1 1-11 4H3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="13" cy="14" r="1.8" fill="currentColor"/></svg></button>
+    <button id="cam" aria-label="Kamerayı değiştir"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M3 7h11a2 2 0 0 1 2 2v1.5l5-3v9l-5-3V15a2 2 0 0 1-2 2H3z" fill="currentColor"/></svg></button>
+    <button id="pause" aria-label="Duraklat"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg></button>
+  </div>
+  <div id="pens" hidden></div>
+  <div id="spc" hidden></div>
+  <button id="rep" hidden>Tekrar <span>geçmek için dokun</span></button>
+  <div id="spd" hidden></div>
+  <div id="who" hidden><b id="wr"></b><span id="wn"></span><div class="en"><i id="wb"></i></div><div class="fit"><i id="wf"></i></div></div>
+  <div id="card" hidden><i></i><div><b id="cardt"></b><span id="cards"></span></div></div>
+  <div id="var" hidden><em>VAR</em><div><b id="vart"></b><span id="vars"></span></div></div>
+  <div id="keys" hidden></div>
+  <div id="tip" hidden></div>
+</div>
+<div id="pad" hidden></div>
+<div id="cap" hidden aria-live="polite"></div>
+<div id="big" aria-live="polite"></div>
+<main id="ui"><div class="boot"><h1>First Top <br>Futball</h1><p class="yon" lang="en">Direct by <b>Kayra</b></p><p id="boot">Stadyum hazırlanıyor…</p></div></main>
+<div id="toasts" aria-live="polite"></div>
+
+<script src="util.js"></script>
+<script src="physics.js"></script>
+<script src="anim.js"></script>
+<script src="sim.js"></script>
+<script src="figure.js"></script>
+<script src="stadium.js"></script>
+<script src="stage.js"></script>
+<script src="sound.js"></script>
+<script src="store.js"></script>
+<script src="eskilogo.js"></script>
+<script src="crest.js"></script>
+<script src="input.js"></script>
+<script src="game.js"></script>
+<script src="data.js"></script>
+<script src="world.js"></script>
+<script src="career.js"></script>
+<script src="season.js"></script>
+<script src="gelisim.js"></script>
+<script src="piyasa.js"></script>
+<script src="milli.js"></script>
+<script src="online.js"></script>
+<script src="gorsel.js"></script>
+<script src="menu.js"></script>
+<script src="logo.js"></script>
+<script src="hub.js"></script>
+<script src="ekran.js"></script>
+<script src="pazar.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+.claude/
+*.exe
+*.zip
+*.jks
+*.keystore
+Thumbs.db
+desktop.ini

@@ -1,0 +1,26 @@
+﻿FIRST TOP FUTBALL
+
+Nasıl açılır
+  1. ZIP dosyasına sağ tıklayıp "Tümünü ayıkla" de.
+  2. "First Top Futball.exe" dosyasına çift tıkla. Kurulum yok.
+
+Windows "Kişisel bilgisayarınızı korudu" uyarısı verirse
+  EXE dijital imzalı olmadığı için bu uyarı çıkabilir.
+  "Ek bilgi" ve ardından "Yine de çalıştır" seçilerek açılır.
+
+Eski sürüm açıksa
+  Önce eski sürüm oyun penceresini kapat, sonra yenisini aç. Kariyerin silinmez.
+
+Bilmen gerekenler
+  - Windows 10 ya da 11 ile Microsoft Edge veya Google Chrome gerekir. Edge, Windows ile birlikte gelir.
+  - İnternet gerekmez. İnternet varken yazı tipleri Google Fonts'tan yüklenir, yokken Windows yazı tipi kullanılır.
+  - Kayıtlar bu bilgisayarda, %LOCALAPPDATA%\FirstTopFutball klasöründe durur. Bu klasörü silersen kariyerin de silinir.
+  - Web sayfasındaki kariyer buraya kendiliğinden gelmez.
+  - Online oyun yalnız web sayfasında çalışır.
+  - Takım logolarını kendin eklemek için ana menüde "Logo yükle"ye bas. Logolar yalnız bu bilgisayarda kalır.
+  - Tam ekran için F11'e bas.
+
+Hayran yapımıdır, resmî bir oyun değildir. Kulüp ve lig adları sahiplerine aittir.
+
+Bazı kulüplerde telifi bitmiş ya da telifsiz eski logolar var (kaynak: Wikimedia Commons).
+Dosya adları oyunda, ana menüdeki "Logoların kaynakları" sayfasında yazar. Kalan armalar bu oyun için çizildi.
