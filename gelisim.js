@@ -20,7 +20,7 @@ WD.pot = function (p, d = this.d) {
   return Math.round(clamp(Math.max(m + (q ? q.pd || 0 : 0), r), 25, 97));
 };
 WD.val = function (p, d = this.d) {
-  const y = clampY(d), a = ageAt(p, d), r = this.ratF(p, d), t = this.pot(p, d), C = this.own, s = C && C.sq[p.id]; let v = mval(r, a, y, p.pos) * (1 + clamp((t - r) * .05, 0, .8) * (a < 22 ? 1 : a < 25 ? .7 : a < 28 ? .3 : 0));
+  const y = clampY(d), a = ageAt(p, d), r = this.ratF(p, d), t = this.pot(p, d), C = this.own, s = C && C.sq[p.id]; const M = q => mval(q, a, y, p.pos, p.fm) * (1 + clamp((t - q) * .075, 0, 1) * (a < 22 ? 1 : a < 25 ? .7 : a < 28 ? .3 : 0)); let v = M(r); if (p._pz === undefined) p._pz = !p.gen && p.fm > 40 && PIYASA[norm(p.full)] || 0; if (p._pz && y >= p._pz[0][0]) { const r0 = ratOf(p, y); v = Math.exp(egri(p._pz, y)) * M(r) / M(r0); }
   if (s) { const l = s.l5 || []; if (l.length) v *= 1 + clamp((l.reduce((x, z) => x + z, 0) / l.length - 6.7) * .13, -.16, .34); if (s.end <= dof(d).y) v *= .72; } else v *= .93 + seeded('pzr' + p.id + ayNo(d))() * .14; return v;
 };
 Car.val = function (p) { return WD.val(p, this.c.d); };

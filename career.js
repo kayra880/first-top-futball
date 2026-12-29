@@ -1,6 +1,8 @@
 // Turnuva motoru: lig, grup ve eleme. Kariyer, Dünya Kupası ve kupalar aynı parçaları kullanır.
 const row0 = () => ({ p: 0, w: 0, d: 0, l: 0, f: 0, a: 0, x: 0 }), pts = r => r.w * 3 + r.d + (r.x || 0);
-const addRes = (tab, h, a, s) => { const A = tab[h] || (tab[h] = row0()), B = tab[a] || (tab[a] = row0()); A.p++; B.p++; A.f += s[0]; A.a += s[1]; B.f += s[1]; B.a += s[0]; if (s[0] > s[1]) { A.w++; B.l++; } else if (s[0] < s[1]) { B.w++; A.l++; } else { A.d++; B.d++; } };
+// GL açıkken o gün oynanan bütün maçlar buraya yazılır
+let GL = null;
+const addRes = (tab, h, a, s) => { if (GL) GL.push([h, a, s[0], s[1]]); const A = tab[h] || (tab[h] = row0()), B = tab[a] || (tab[a] = row0()); A.p++; B.p++; A.f += s[0]; A.a += s[1]; B.f += s[1]; B.a += s[0]; if (s[0] > s[1]) { A.w++; B.l++; } else if (s[0] < s[1]) { B.w++; A.l++; } else { A.d++; B.d++; } };
 const order = (tab, ids) => ids.slice().sort((x, y) => { const a = tab[x] || row0(), b = tab[y] || row0(); return pts(b) - pts(a) || (b.f - b.a) - (a.f - a.a) || b.f - a.f || (x < y ? -1 : 1); });
 // çember yöntemi: her takım her turda bir maç
 const robin = (ids, legs = 2) => { const T = shuffle(ids); if (T.length % 2) T.push(0); const n = T.length, half = []; let a = T.slice(); for (let r = 0; r < n - 1; r++) { const m = []; for (let i = 0; i < n / 2; i++) { const x = a[i], y = a[n - 1 - i]; if (x && y) m.push((i === 0 ? r : i) % 2 ? [y, x] : [x, y]); } half.push(m); a = [a[0], a[n - 1], ...a.slice(1, n - 1)]; } const o = []; for (let l = 0; l < legs; l++) for (const m of half) o.push(l % 2 ? m.map(([x, y]) => [y, x]) : m.map(x => x.slice())); return o; };
@@ -12,7 +14,7 @@ const KO = {
   name: k => RND(k.alive.length / 2), two: k => k.legs === 2 && k.alive.length > 2,
   mine: (k, me) => KO.pairs(k).find(q => q.includes(me)),
   // done: {a,b,s,w} kendi maçımız; str: güç
-  play(k, str, done) { const n = [], L1 = []; for (const [a, b] of KO.pairs(k)) { let s, w, e = ''; if (done && (done.a === a || done.b === a)) { s = done.s; w = done.w; e = done.e || ''; } else if (KO.two(k)) { const x = quickScore(str(a), str(b), { home: WD.ev(a) }), y = quickScore(str(b), str(a), { home: WD.ev(b) }); s = [x[0] + y[1], x[1] + y[0]]; if (s[0] === s[1]) { w = rnd() < clamp(.5 + (str(a) - str(b)) * .012, .3, .7) ? a : b; e = 'pen.'; } else w = s[0] > s[1] ? a : b; } else { const x = quickScore(str(a), str(b), { home: 0, ko: true }); s = [x[0], x[1]]; e = x.pen !== undefined ? 'pen.' : x.et ? 'uz.' : ''; w = x.pen !== undefined ? (x.pen ? b : a) : s[0] > s[1] ? a : b; } n.push(w); L1.push([a, b, s[0], s[1], w, e]); } if (k.alive.length % 2) n.push(k.alive[k.alive.length - 1]); k.log.push(L1); k.alive = n; k.r++; if (n.length === 1) k.win = n[0]; return L1; }
+  play(k, str, done) { const n = [], L1 = []; for (const [a, b] of KO.pairs(k)) { let s, w, e = ''; if (done && (done.a === a || done.b === a)) { s = done.s; w = done.w; e = done.e || ''; } else if (KO.two(k)) { const x = quickScore(str(a), str(b), { home: WD.ev(a) }), y = quickScore(str(b), str(a), { home: WD.ev(b) }); s = [x[0] + y[1], x[1] + y[0]]; if (s[0] === s[1]) { w = rnd() < clamp(.5 + (str(a) - str(b)) * .012, .3, .7) ? a : b; e = 'pen.'; } else w = s[0] > s[1] ? a : b; } else { const x = quickScore(str(a), str(b), { home: 0, ko: true }); s = [x[0], x[1]]; e = x.pen !== undefined ? 'pen.' : x.et ? 'uz.' : ''; w = x.pen !== undefined ? (x.pen ? b : a) : s[0] > s[1] ? a : b; } n.push(w); L1.push([a, b, s[0], s[1], w, e]); if (GL) GL.push([a, b, s[0], s[1], e]); } if (k.alive.length % 2) n.push(k.alive[k.alive.length - 1]); k.log.push(L1); k.alive = n; k.r++; if (n.length === 1) k.win = n[0]; return L1; }
 };
 const swapIn = (L1, out, inn) => L1.map(x => (x === out ? inn : x));
 
@@ -83,9 +85,12 @@ const Car = {
   },
   next() { const c = this.c; for (const e of c.ev) if (e.d >= c.d && !e.done) { const m = this.match(e); if (m) return m; } return null; },
   // gün gün ilerler. stop: maç günü dur. Dönen: 'mac' | 'sezon' | 'tarih' | 'dur'
+  // gun: her gün çağrılır, {m: maçlar, h: haberler} alır; true dönerse durulur
+  evAd(e) { const c = this.c; return e.t === 'lig' ? `${this.lg.n}, ${e.r + 1}. hafta` : e.t === 'avr' ? c.eu && c.eu.n : e.t === 'kup' ? c.cups[e.id] && `${c.cups[e.id].n}${c.cups[e.id].alive.length > 1 ? ', ' + KO.name(c.cups[e.id]) : ''}` : e.t === 'mhz' ? c.nq && c.nq.n : e.t === 'mil' ? c.nt && c.nt.T && c.nt.T.n : ''; },
   async go(to, o = {}) {
-    const c = this.c; let n = 0; while (c.d <= to) {
-      WD.setDate(c.d); for (const e of c.ev.filter(e => e.d === c.d && !e.done)) { const m = this.match(e); if (m) { if (!o.sim) return { k: 'mac', m }; await this.simMine(m); if (c.fired) return { k: 'dur' }; if (o.halt && c.dlg.length) return { k: 'dur' }; } else this.others(e); }
+    const c = this.c; let n = 0, top = c.news[0]; while (c.d <= to) {
+      const I = { m: [], h: [] }; let bitti = null; WD.setDate(c.d); try { for (const e of c.ev.filter(e => e.d === c.d && !e.done)) { const m = this.match(e), ad = this.evAd(e) || ''; if (m) { if (!o.sim || c.d >= to && !o.incl && o.gun) { bitti = { k: 'mac', m }; break; } GL = o.gun ? [] : null; await this.simMine(m); if (GL) I.m.push({ n: ad, m: GL, b: this.last, nat: m.nat }); if (c.fired) { bitti = { k: 'dur' }; break; } if (o.halt && c.dlg.length) { bitti = { k: 'dur' }; break; } } else { GL = o.gun ? [] : null; this.others(e); if (GL && GL.length) I.m.push({ n: ad, m: GL, nat: e.t === 'mhz' || e.t === 'mil' }); } } } finally { GL = null; }
+      if (o.gun) { for (const x of c.news) { if (x === top) break; I.h.push(x); } top = c.news[0]; if (await o.gun(c.d, I) && !bitti) bitti = { k: c.d >= to ? 'tarih' : 'dur' }; } if (bitti) return bitti;
       if (c.d >= to && !o.incl) return { k: 'tarih' }; if (this.seasonOver()) return { k: 'sezon' }; c.d++; WD.setDate(c.d); const r = await this.day(); if (r && !o.sim) return { k: 'dur' }; if (++n % 5 === 0 && o.tick) await o.tick(c.d);
     } return { k: 'tarih' };
   },

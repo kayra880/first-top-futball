@@ -1,6 +1,6 @@
 # First Top Futball
 
-Tarayıcıda çalışan 2D futbol oyunu. Maç oynanır, teknik direktör ya da oyuncu olarak kariyer yapılır. Sezonlar 2010-2026 arasını kapsar.
+Tarayıcıda çalışan 2D ve 3D futbol oyunu. Maç oynanır, teknik direktör ya da oyuncu olarak kariyer yapılır, turnuva kurulur. Sezonlar 2010-2026 arasını kapsar.
 
 ## İndirme (Windows)
 
@@ -22,7 +22,7 @@ Sonra tarayıcıda `http://localhost:8765` adresini aç.
 
 ## Bilmen gerekenler
 
-- Kurulum ya da derleme adımı yok, düz JavaScript ve Canvas 2D.
+- Kurulum ya da derleme adımı yok, düz JavaScript. 2D görünüm Canvas, 3D görünüm WebGL2 ile çizilir (Ayarlar, Görünüm).
 - Kayıtlar tarayıcının kendi deposunda durur.
 - Online maç hesap istemez: biri oda kurar, diğerleri oda koduyla girer (en çok 8 kişi, herkeste aynı sürüm olmalı).
 - Oyuncular WebRTC ile doğrudan birbirine bağlanır, bu yüzden IP adresleri birbirine görünebilir. Oda kodunu eşlemek için genel PeerJS sunucusu, adres bulmak için Google ve Cloudflare STUN sunucuları kullanılır. Aktarma sunucusu yoktur, çok kısıtlı ağlarda bağlantı kurulamayabilir.
@@ -37,6 +37,10 @@ Sonra tarayıcıda `http://localhost:8765` adresini aç.
 | `career.js`, `season.js`, `hub.js`, `ekran.js` | Kariyer |
 | `pazar.js`, `piyasa.js`, `gelisim.js` | Transfer, değer, gelişim |
 | `online.js`, `baglanti.js` | Online maç ve oyuncular arası bağlantı |
+| `uc.js` | 3D görünüm |
+| `turnuva.js` | Kupalar ve kendi turnuvanı kurma |
+| `takvim.js` | Takvim, gün gün simülasyon, yönetim kurulu |
+| `kol.js` | Oyun koluyla menü |
 | `milli.js` | Milli takımlar ve turnuvalar |
 | `d/` | Kulüp, oyuncu ve sezon verileri |
 

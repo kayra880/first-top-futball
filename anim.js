@@ -228,8 +228,15 @@ lakro|Yerinde sektirme|.12 wdn scp o;.12 wdn hs o;.12 bk r1 ff|u
 ucgen|V çekişi|.12 wdn scp fw;.12 wdn side twl;.13 bk r1 twl!|u
 kesik|Ani kesme|.13 ww lu ltl;.13 wdn r1! ltl!|u
 tabany|Tabanla yuvarlama|.12 wdn pa o;.12 wdn pa! o;.12 wdn r1 fw|u
+kroket|La Croqueta|.11 ww side ltl;.12 ww pa twl;.12 wdn side! ltl!;.12 bk r1 ff|u
+mcg|McGeady dönüşü|.12 ww side twl;.3 ww cx sp;.12 bk r1 ff|u
+berba|Berba dönüşü|.12 ww scp bb;.18 ww hs qt;.16 wdn cx ht;.12 n r1 ht|u
+okocha|Okocha geçişi|.11 ww dn ltl;.12 ww hk ltl!;.12 wdn dn! fw;.12 bk r1 ff|u
+topukt|Topuktan topuğa|.1 wdn scp fw;.12 bkw heel ff;.12 bk r1! ff|u
+sahrab|Sahte rabona|.12 ww cx fw;.13 ww rab bb;.13 wdn side! twl!;.12 bk r1 ff|u
 topa|Topun üstünde bekleme|.3 hip fl o;.3 hip fl lk|u
 dondur|Topla sektirme|.14 wdn hk o;.14 wdn scp o;.14 wdn hk! o|u
+atla|Müdahalenin üstünden atlama|.12 ww r1 ff;.22 wup sq fw j.55;.14 wdn r1 ff|u
 omuza|Omuz omuza|.12 shld r1 ltl;.2 shld st1 ltl|u
 omuzl|Yer tutma|.16 shld hs ltl!;.3 shld hs ltl!|u
 kolit|Kolla saklama|.14 hug hs bb;.24 hug st1 bb|u

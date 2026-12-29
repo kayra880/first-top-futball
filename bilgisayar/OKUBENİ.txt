@@ -1,4 +1,4 @@
-FIRST TOP FUTBALL
+﻿FIRST TOP FUTBALL
 
 Nasıl açılır
   1. ZIP dosyasına sağ tıklayıp "Tümünü ayıkla" de.
@@ -20,6 +20,8 @@ Bilmen gerekenler
     Herkeste oyunun aynı sürümü olmalı. Oyuncular doğrudan bağlandığı için IP adresleri birbirine görünebilir.
   - Takım logolarını kendin eklemek için ana menüde "Logo yükle"ye bas. Logolar yalnız bu bilgisayarda kalır.
   - Tam ekran için F11'e bas.
+  - 3D görünüm: Ayarlar, Görünüm, 3D. Takılırsa 2D'ye dön ya da görüntü kalitesini düşür.
+  - Bilgisayar çok ısınıyorsa Ayarlar'dan kare sınırını 60 yap.
 
 Hayran yapımıdır, resmî bir oyun değildir. Kulüp ve lig adları sahiplerine aittir.
 

@@ -111,7 +111,7 @@ function solveKick(from, to, sp, spin, high, it = 6) {
   return Object.assign(v, { t });
 }
 function stepAir(b, dt) {
-  const k = DRAG * hyp(b.vx, b.vy, b.vz), ax = MAG * (b.wy * b.vz - b.wz * b.vy) - k * b.vx, ay = MAG * (b.wz * b.vx - b.wx * b.vz) - k * b.vy, az = MAG * (b.wx * b.vy - b.wy * b.vx) - k * b.vz - GRAV;
+  const rx = b.vx - ENV.wx, ry = b.vy - ENV.wy, k = DRAG * hyp(rx, ry, b.vz), ax = MAG * (b.wy * b.vz - b.wz * b.vy) - k * rx, ay = MAG * (b.wz * b.vx - b.wx * b.vz) - k * ry, az = MAG * (b.wx * b.vy - b.wy * b.vx) - k * b.vz - GRAV;
   b.vx += ax * dt; b.vy += ay * dt; b.vz += az * dt; b.x += b.vx * dt; b.y += b.vy * dt; b.z += b.vz * dt;
 }
 // yerden pas: hedefe ve hızıyla varacak çıkış hızı

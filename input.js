@@ -27,19 +27,16 @@ const In = {
   },
   tick(dt) {
     this.poll(); const c = G.me; if (!c) return; if (!G.act()) { c.mv = null; c.sprint = c.contain = c.call = c.rush = c.shield = false; this.ch = null; return; } if (this.ch && (this.ch.t += dt) > 1.05) this.fire();
-    const h = this.held, s = this.stick(), atk = G.M.attacking(c), w = this.world(s), f = { sprint: !!h.sprint, contain: !atk && !!(h.pass || h.shield), call: !atk && !!h.r1, rush: !atk && !!h.thru && !this.ch, shield: atk && !!h.shield }; if (G.net && Net.guest) return Net.stick(w, f); c.mv = w; Object.assign(c, f);
+    const h = this.held, s = this.stick(); if (s) { this.stik = 1; this.stikP = c.p; } const atk = G.M.attacking(c), w = this.world(s), f = { sprint: !!h.sprint, contain: !atk && !!(h.pass || h.shield), call: !atk && !!h.r1, rush: !atk && !!h.thru && !this.ch, shield: atk && !!h.shield, dur: !s && !!this.stik && this.src !== 'touch' && (atk || this.stikP === c.p) }; if (G.net && Net.guest) return Net.stick(w, f); c.mv = w; Object.assign(c, f);
   },
   poll() {
     if (!navigator.getGamepads) return; let p = null; for (const q of navigator.getGamepads()) if (q && q.connected && q.buttons.length > 9) { p = q; break; } const had = !!this.pad; this.pad = p; if (!p) return; if (!had) { this.padType = /xbox|xinput|microsoft|045e/i.test(p.id) ? 'xb' : 'ps'; if (G.toast) G.toast('Oyun kolu bağlandı', this.padType === 'xb' ? 'Xbox düzeni' : 'PlayStation düzeni, FIFA kontrolleri'); }
-    const menu = !G.act() && !G.rep; for (const i in PADMAP) { const b = p.buttons[i], on = !!b && (b.pressed || b.value > .35), was = this.pb[i]; this.pb[i] = on; if (on && !was) { this.src = 'pad'; if (menu && +i !== 9 && this.nav(+i)) continue; this.down(PADMAP[i]); } else if (!on && was) this.up(PADMAP[i]); }
+    const menu = !G.act() && !G.rep; for (const i in PADMAP) { const b = p.buttons[i], on = !!b && (b.pressed || b.value > .35), was = this.pb[i]; this.pb[i] = on; if (on && !was) { this.kip('pad'); if (menu && (+i !== 9 || G.demo) && this.nav(+i)) continue; this.down(PADMAP[i]); } else if (!on && was) this.up(PADMAP[i]); }
     // sağ çubuk: hücumda çalım, savunmada o yöndeki oyuncuya geçiş
     const x = p.axes[2] || 0, y = -(p.axes[3] || 0), m = Math.hypot(x, y); if (m > .7 && !this.rs) { this.rs = 1; if (G.act()) { const w = this.world({ x, y }); G.send(G.M.attacking(G.me) ? { k: 'skill', m: [w.x, w.y] } : { k: 'q', yon: 1, m: [w.x, w.y] }); } } else if (m < .35) this.rs = 0;
-    if (menu) { const ax = p.axes[0] || 0, ay = p.axes[1] || 0, now = performance.now(); if (Math.hypot(ax, ay) > .6) { if (now > (this.nt || 0)) { this.nt = now + 190; this.move(Math.abs(ax) > Math.abs(ay) ? Math.sign(ax) : 0, Math.abs(ay) >= Math.abs(ax) ? Math.sign(ay) : 0); } } else this.nt = 0; }
+    if (menu) this.menuGez(p); else if (this.src !== 'pad' && Math.hypot(p.axes[0] || 0, p.axes[1] || 0) > .6) this.kip('pad');
   },
-  // menülerde kolla gezinme
-  items() { return [...document.querySelectorAll('#ui button:not([disabled]),#ui input,#ui select,#ui [tabindex="0"]')].filter(e => e.offsetParent !== null); },
-  nav(i) { if (i === 0) { const e = document.activeElement; if (e && e !== document.body && e.closest('#ui')) { e.click(); return true; } this.move(0, 1); return true; } if (i === 1) { const b = document.querySelector('#ui [data-back]'); if (b) { b.click(); return true; } } if (i > 11) { this.move(i === 14 ? -1 : i === 15 ? 1 : 0, i === 12 ? -1 : i === 13 ? 1 : 0); return true; } if (i === 4 || i === 5) { const t = [...document.querySelectorAll('#ui [data-tab]')], k = t.findIndex(e => e.getAttribute('aria-selected') === 'true' || e.classList.contains('on')); if (t.length) { t[(k + (i === 4 ? -1 : 1) + t.length) % t.length].click(); return true; } } return false; },
-  move(dx, dy) { const L1 = this.items(), a = document.activeElement; if (!L1.length) return; if (!a || !L1.includes(a)) return L1[0].focus(); const r = a.getBoundingClientRect(), cx = r.x + r.width / 2, cy = r.y + r.height / 2; let b = null, bs = 1e9; for (const e of L1) { if (e === a) continue; const q = e.getBoundingClientRect(), x = q.x + q.width / 2 - cx, y = q.y + q.height / 2 - cy, al = x * dx + y * dy, ac = Math.abs(x * dy) + Math.abs(y * dx); if (al < 6) continue; const s = al + ac * 2.4; if (s < bs) { bs = s; b = e; } } if (b) { b.focus(); b.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } },
+  // menülerde kolla gezinme: kol.js
   rumble(s, d) { const p = this.pad, v = p && p.vibrationActuator; if (v && v.playEffect) try { v.playEffect('dual-rumble', { duration: d, strongMagnitude: s, weakMagnitude: s * .6 }).catch(() => { }); } catch (e) { } },
   clear() { this.dir = {}; this.held = {}; this.ch = null; this.joy = null; }
 };
