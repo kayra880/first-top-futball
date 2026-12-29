@@ -1,4 +1,4 @@
-﻿FIRST TOP FUTBALL
+FIRST TOP FUTBALL
 
 Nasıl açılır
   1. ZIP dosyasına sağ tıklayıp "Tümünü ayıkla" de.
@@ -13,10 +13,11 @@ Eski sürüm açıksa
 
 Bilmen gerekenler
   - Windows 10 ya da 11 ile Microsoft Edge veya Google Chrome gerekir. Edge, Windows ile birlikte gelir.
-  - İnternet gerekmez. İnternet varken yazı tipleri Google Fonts'tan yüklenir, yokken Windows yazı tipi kullanılır.
+  - Online maç dışında internet gerekmez. İnternet varken yazı tipleri Google Fonts'tan yüklenir, yokken Windows yazı tipi kullanılır.
   - Kayıtlar bu bilgisayarda, %LOCALAPPDATA%\FirstTopFutball klasöründe durur. Bu klasörü silersen kariyerin de silinir.
   - Web sayfasındaki kariyer buraya kendiliğinden gelmez.
-  - Online oyun yalnız web sayfasında çalışır.
+  - Online oyun için hesap gerekmez. Biri "Oda kur"a basar, çıkan kodu arkadaşına söyler, o da kodla katılır.
+    Herkeste oyunun aynı sürümü olmalı. Oyuncular doğrudan bağlandığı için IP adresleri birbirine görünebilir.
   - Takım logolarını kendin eklemek için ana menüde "Logo yükle"ye bas. Logolar yalnız bu bilgisayarda kalır.
   - Tam ekran için F11'e bas.
 

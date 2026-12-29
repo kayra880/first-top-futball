@@ -24,7 +24,8 @@ Sonra tarayıcıda `http://localhost:8765` adresini aç.
 
 - Kurulum ya da derleme adımı yok, düz JavaScript ve Canvas 2D.
 - Kayıtlar tarayıcının kendi deposunda durur.
-- Online maç yalnız Claude üzerindeki sayfada çalışır, bu sürümde kapalıdır.
+- Online maç hesap istemez: biri oda kurar, diğerleri oda koduyla girer (en çok 8 kişi, herkeste aynı sürüm olmalı).
+- Oyuncular WebRTC ile doğrudan birbirine bağlanır, bu yüzden IP adresleri birbirine görünebilir. Oda kodunu eşlemek için genel PeerJS sunucusu, adres bulmak için Google ve Cloudflare STUN sunucuları kullanılır. Aktarma sunucusu yoktur, çok kısıtlı ağlarda bağlantı kurulamayabilir.
 - Yazı tipleri Google Fonts'tan gelir. İnternet yoksa sistem yazı tipi kullanılır.
 
 ## Dosyalar
@@ -35,6 +36,7 @@ Sonra tarayıcıda `http://localhost:8765` adresini aç.
 | `game.js`, `input.js`, `stage.js` | Maç ekranı, kontroller, çizim |
 | `career.js`, `season.js`, `hub.js`, `ekran.js` | Kariyer |
 | `pazar.js`, `piyasa.js`, `gelisim.js` | Transfer, değer, gelişim |
+| `online.js`, `baglanti.js` | Online maç ve oyuncular arası bağlantı |
 | `milli.js` | Milli takımlar ve turnuvalar |
 | `d/` | Kulüp, oyuncu ve sezon verileri |
 
