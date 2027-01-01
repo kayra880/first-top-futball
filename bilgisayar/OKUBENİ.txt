@@ -21,6 +21,7 @@ Bilmen gerekenler
   - Takım logolarını kendin eklemek için ana menüde "Logo yükle"ye bas. Logolar yalnız bu bilgisayarda kalır.
   - Tam ekran için F11'e bas.
   - 3D görünüm: Ayarlar, Görünüm, 3D. Takılırsa 2D'ye dön ya da görüntü kalitesini düşür.
+  - Yılbaşı teması 15 Aralık ile 15 Ocak arasında kendiliğinden açılır. Ayarlar'dan kapatabilirsin.
   - Bilgisayar çok ısınıyorsa Ayarlar'dan kare sınırını 60 yap.
 
 Hayran yapımıdır, resmî bir oyun değildir. Kulüp ve lig adları sahiplerine aittir.

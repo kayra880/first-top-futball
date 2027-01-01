@@ -39,6 +39,11 @@ Sonra tarayıcıda `http://localhost:8765` adresini aç.
 | `online.js`, `baglanti.js` | Online maç ve oyuncular arası bağlantı |
 | `uc.js` | 3D görünüm |
 | `turnuva.js` | Kupalar ve kendi turnuvanı kurma |
+| `kariyer.js` | Hazırlık maçları, paralı turnuvalar, sponsor, görevler, milli davetler |
+| `hava.js` | Hava topları, kafa, momentum, sakatlık, sahaya çıkış |
+| `top.js` | Lige, turnuvaya ve yıla göre toplar |
+| `etkinlik.js` | Yılbaşı etkinliği ve menüsü |
+| `android/` | Android uygulamasının kaynağı |
 | `takvim.js` | Takvim, gün gün simülasyon, yönetim kurulu |
 | `kol.js` | Oyun koluyla menü |
 | `milli.js` | Milli takımlar ve turnuvalar |
