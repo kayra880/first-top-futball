@@ -10,8 +10,10 @@ Object.assign(Match.prototype, {
   sicra(p) { return clamp(.5 + (p.a.fiz - 65) * .009 + (p.r0 - 70) * .003 - (1 - p.st) * .2 - (p.inj ? .25 : 0), .2, 1); },
   // oyuncunun topa kafayla (kaleci eliyle) en erken yetişeceği nokta
   havaNok(p) {
-    const K = p.role === 'K', top = this.kafaZ(p) + this.sicra(p) * .92 + (K ? .7 : 0), v = p.max * (p.gas ? 1 : 1.06); let up = 0;
-    for (const c of this.traj) { if (c.z > 1.45) up = 1; else if (up) return null; else continue; if (c.z > top || c.t < .05) continue; if (hyp(c.x - p.x, c.y - p.y) <= v * Math.max(0, c.t - .1) + .5) return c; } return null;
+    const K = p.role === 'K', top = this.kafaZ(p) + this.sicra(p) * .92 + (K ? .7 : 0), v = p.max * (p.gas ? 1 : 1.06); let o = null;
+    // örnekler arası ara değer: hızlı inen top kafa hizasını iki örnek arasında geçer
+    const dene = (a, c, z) => { const u = a && a.z > z ? (a.z - z) / (a.z - c.z || 1) : 1, x = a ? lerp(a.x, c.x, u) : c.x, y = a ? lerp(a.y, c.y, u) : c.y, t = a ? lerp(a.t, c.t, u) : c.t; return t > .04 && hyp(x - p.x, y - p.y) <= v * Math.max(0, t - .1) + .5 ? { x, y, z, t } : null; };
+    for (const c of this.traj) { if (o && o.z > 1.5 && c.z < o.z && c.z <= top) { const q = o.z > top ? dene(o, c, Math.max(1.5, top - .04)) : null, w = q || (c.z > 1.5 ? dene(o, c, c.z) : dene(o, c, 1.55)); if (w) return w; } else if (c.z > 1.5 && c.z <= top && o && c.z >= o.z) { const w = dene(null, c, c.z); if (w) return w; } o = c; } return null;
   },
   // ikili mücadele gücü: fizik, genel güç, boy, koşu ivmesi, topun altına erken girme, tam zamanında zıplama
   havaGuc(p, x, y, t) { const e = hyp(x - p.x, y - p.y); return this.eff(p, 'fiz') * .46 + p.r * .3 + (p.boy - 181) * .7 + (p.mom || 0) * 5 + clamp((t - e / p.max) * 12, -14, 7) + (p.ziT > 0 ? 9 : 0) + (p.role === 'K' ? 20 : 0); },

@@ -414,8 +414,8 @@ class Match {
   inBox(x, y, s) { return Math.abs(x) < BOXW && y * s > L - BOXD && y * s < L + 1; }
   // topla buluşma noktası: rakip de geliyorsa ya da ceza sahasına ortaysa kafaya çıkar, rahatsa topun inmesini bekler
   meet(p) {
-    const T = this.traj, H = this.hava, k = H && H.k[1 - p.t], el = k ? k.t : 99, d = this.teams[p.t].dir, sah = H && (H.yy * d > L - 19 && Math.abs(H.yx) < 15); let hi = null; if (H && p.zip > 0) { const q = H.k[p.t]; if (q && q.p === p) return q; }
-    for (const c of T) { if (c.z > 3.4 || hyp(c.x - p.x, c.y - p.y) > p.max * c.t + .8) continue; if (c.z < 1.5) { if (hi && (sah || el < c.t + .1)) return hi; return c; } if (!hi && H && c.z <= this.kafaZ(p) + this.sicra(p) * .9) hi = c; } return hi || T[T.length - 1] || this.ball;
+    const T = this.traj, H = this.hava, k = H && H.k[1 - p.t], el = k ? k.t : 99, d = this.teams[p.t].dir, sah = H && (H.yy * d > L - 19 && Math.abs(H.yx) < 15); if (H && p.zip > 0) { const q = H.k[p.t]; if (q && q.p === p) return q; } const hi = H ? this.havaNok(p) : null;
+    for (const c of T) { if (hi && hi.t <= c.t && (sah || el < hi.t + .35)) return hi; if (c.z > 1.5 || hyp(c.x - p.x, c.y - p.y) > p.max * c.t + .8) continue; return c; } return hi || T[T.length - 1] || this.ball;
   }
   carry(p, d, dt, inp) {
     const T = this.teams[p.t], O = this.opp(p.t), fy = p.y * d, dg = hyp(p.x, L - fy), c = this.ctlOf(p), P = PLANS[T.plan] || PLANS.denge; let ax = -p.x * (fy > L - 30 ? .05 : .01), ay = 1, sp = p.max * .86;
