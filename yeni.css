@@ -64,3 +64,4 @@ body.pad { cursor: none; } body.pad #ui :is(button, select, input, [tabindex="0"
 /* spiker */
 #spkd { position: fixed; left: 50%; top: 84px; transform: translateX(-50%); z-index: 3; max-width: min(620px, calc(100vw - 24px)); padding: 5px 14px; background: rgba(11, 26, 43, .8); border-radius: 4px; color: #fff; font: 600 17px/1.35 var(--cond); text-align: center; pointer-events: none; }
 .spkt { width: 100%; } .spkt th { white-space: nowrap; text-align: left; padding: 4px 12px 4px 0; user-select: text; } .spkt td { user-select: text; text-align: left; white-space: normal; padding: 4px 0; }
+.spkb { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; } .spkt th { width: 1%; }

@@ -10,6 +10,13 @@ Tarayıcıda çalışan 2D ve 3D futbol oyunu. Maç oynanır, teknik direktör y
 
 Windows 10 ya da 11 ile Microsoft Edge veya Google Chrome gerekir. EXE dijital imzalı olmadığı için Windows uyarı gösterebilir.
 
+## İndirme (Android)
+
+1. Telefonunda [Releases](https://github.com/kayra880/first-top-futball/releases/latest) sayfasından `First-Top-Futball.apk` dosyasını indir.
+2. Dosyaya dokun. Telefon sorarsa bu kaynaktan yüklemeye izin ver.
+
+Android 8 ya da üstü gerekir. Oyun Play Store'da olmadığı için telefon uyarı gösterebilir.
+
 ## Kaynak koddan çalıştırma
 
 Oyun veri dosyalarını `d/` klasöründen okur, bu yüzden küçük bir yerel sunucu gerekir:
@@ -24,6 +31,7 @@ Sonra tarayıcıda `http://localhost:8765` adresini aç.
 
 - Kurulum ya da derleme adımı yok, düz JavaScript. 2D görünüm Canvas, 3D görünüm WebGL2 ile çizilir (Ayarlar, Görünüm).
 - Kayıtlar tarayıcının kendi deposunda durur.
+- Spiker cihazın Türkçe sesini kullanır. Doğal (Online) sesler seçiliyse okunan cümleler ses servisine gönderilir. Kendi mp3 kayıtların yalnız senin cihazında kalır.
 - Online maç hesap istemez: biri oda kurar, diğerleri oda koduyla girer (en çok 8 kişi, herkeste aynı sürüm olmalı).
 - Oyuncular WebRTC ile doğrudan birbirine bağlanır, bu yüzden IP adresleri birbirine görünebilir. Oda kodunu eşlemek için genel PeerJS sunucusu, adres bulmak için Google ve Cloudflare STUN sunucuları kullanılır. Aktarma sunucusu yoktur, çok kısıtlı ağlarda bağlantı kurulamayabilir.
 - Yazı tipleri Google Fonts'tan gelir. İnternet yoksa sistem yazı tipi kullanılır.
@@ -37,7 +45,9 @@ Sonra tarayıcıda `http://localhost:8765` adresini aç.
 | `career.js`, `season.js`, `hub.js`, `ekran.js` | Kariyer |
 | `pazar.js`, `piyasa.js`, `gelisim.js` | Transfer, değer, gelişim |
 | `online.js`, `baglanti.js` | Online maç ve oyuncular arası bağlantı |
-| `uc.js` | 3D görünüm |
+| `uc.js`, `efekt.js` | 3D görünüm, ışık, gölge ve görüntü efektleri |
+| `sinema.js` | Kupa töreni, soyunma odası, görünüm ayarlama |
+| `spiker.js` | Türkçe maç anlatımı ve kendi ses kayıtların |
 | `turnuva.js` | Kupalar ve kendi turnuvanı kurma |
 | `kariyer.js` | Hazırlık maçları, paralı turnuvalar, sponsor, görevler, milli davetler |
 | `hava.js` | Hava topları, kafa, momentum, sakatlık, sahaya çıkış |

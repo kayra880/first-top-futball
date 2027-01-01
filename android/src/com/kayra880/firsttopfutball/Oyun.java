@@ -84,7 +84,9 @@ public class Oyun extends Activity {
         w.evaluateJavascript("(()=>{const b=document.querySelector('#ui [data-back]');if(b&&b.offsetParent){b.click();return 1}if(typeof G!=='undefined'&&!G.demo&&G.M){for(const t of['keydown','keyup'])dispatchEvent(new KeyboardEvent(t,{code:'Escape',key:'Escape',bubbles:true}));return 1}return 0})()", new ValueCallback<String>() { @Override public void onReceiveValue(String v) { if (!"1".equals(v)) moveTaskToBack(true); } });
     }
 
-    @Override protected void onActivityResult(int k, int r, Intent d) { if (k == 1 && dosya != null) { dosya.onReceiveValue(WebChromeClient.FileChooserParams.parseResult(r, d)); dosya = null; } else super.onActivityResult(k, r, d); }
+    @Override protected void onActivityResult(int k, int r, Intent d) { if (k == 1 && dosya != null) {
+            Uri[] s = WebChromeClient.FileChooserParams.parseResult(r, d); if (r == RESULT_OK && d != null && d.getClipData() != null) { s = new Uri[d.getClipData().getItemCount()]; for (int i = 0; i < s.length; i++) s[i] = d.getClipData().getItemAt(i).getUri(); }
+            dosya.onReceiveValue(s); dosya = null; } else super.onActivityResult(k, r, d); }
     @Override protected void onSaveInstanceState(Bundle b) { super.onSaveInstanceState(b); w.saveState(b); }
     @Override protected void onPause() { super.onPause(); if (tts != null) tts.stop(); w.onPause(); w.pauseTimers(); }
     @Override protected void onResume() { super.onResume(); w.resumeTimers(); w.onResume(); tam(); }

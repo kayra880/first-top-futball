@@ -5,3 +5,6 @@
 *.keystore
 Thumbs.db
 desktop.ini
+imza-anahtari/
+*.p12
+*.apk
