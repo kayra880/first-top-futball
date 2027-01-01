@@ -14,7 +14,7 @@ const sel = (id, cur, L1, lab) => `<label class="sel"><span>${lab}</span><select
 const ovc = r => (r >= 84 ? 'o5' : r >= 76 ? 'o4' : r >= 68 ? 'o3' : r >= 58 ? 'o2' : 'o1'), ov = r => `<b class="ov ${ovc(r)}">${Math.round(r)}</b>`;
 const kn = (k, s = 24, full) => { const t = DB.K[k]; return t ? `<span class="kn">${crest(t, s)}<span>${esc(full ? t.n || t.short : t.short)}</span></span>` : ''; };
 const star = n => `<span class="stars" aria-label="5 üzerinden ${n}">${[1, 2, 3, 4, 5].map(i => `<i class="${n >= i ? 'f' : n >= i - .5 ? 'h' : ''}"></i>`).join('')}</span>`;
-const on = map => { for (const b of ui.querySelectorAll('[data-a]')) b.onclick = () => { Snd.start(S.set.snd); Snd.ui(b.dataset.back !== undefined ? 'geri' : 'sec'); const [k, ...v] = b.dataset.a.split(':'); if (map[k]) map[k](v.join(':'), b); }; };
+const on = map => { for (const b of ui.querySelectorAll('[data-a]')) b.onclick = () => { if (ui.querySelector('.busy')) return; Snd.start(S.set.snd); Snd.ui(b.dataset.back !== undefined ? 'geri' : 'sec'); const [k, ...v] = b.dataset.a.split(':'); if (map[k]) map[k](v.join(':'), b); }; };
 const eskiSay = () => (typeof ESKILOGO === 'undefined' ? 0 : Object.keys(ESKILOGO).length);
 // tam ekran sayfa. o: {t, sub, body, foot, tabs, tab, cls, right, back}
 const sheet = o => {
