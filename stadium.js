@@ -7,7 +7,7 @@ const WTHS = { gunes: 'Güneşli', parcali: 'Parçalı bulutlu', bulut: 'Kapalı
 const surfOf = w => (w === 'yagmur' || w === 'firtina' ? 'wet' : w === 'kar' ? 'snow' : 'dry');
 const windOf = w => { const a = rnd(TAU), v = { firtina: rnd(4, 7), yagmur: rnd(1, 3), kar: rnd(.5, 2), bulut: rnd(0, 2) }[w] ?? rnd(0, 1); return [Math.cos(a) * v, Math.sin(a) * v]; };
 // ışık: gölge yönü ve boyu, gölge koyuluğu, renk katmanı
-const LIGHT = { sabah: { s: [1.15, .5], a: .26, c: ['#ffe9c9', .5], sky: '#9fb9c9' }, ogle: { s: [.3, .22], a: .34, c: ['#ffffff', 0], sky: '#8fb4cc' }, ikindi: { s: [-.9, .45], a: .3, c: ['#ffe3b3', .45], sky: '#a3b3bd' }, aksam: { s: [-1.7, .6], a: .3, c: ['#ffb377', .75], sky: '#7a5a63' }, gece: { s: [.55, .35], s2: [-.55, .35], a: .2, c: ['#c9d6ff', .35], sky: '#0a1220' } };
+const LIGHT = { sabah: { s: [1.15, .5], a: .26, c: ['#ffe9c9', .5], sky: '#9fb9c9' }, ogle: { s: [.5, .36], a: .34, c: ['#ffffff', 0], sky: '#8fb4cc' }, ikindi: { s: [-.9, .45], a: .3, c: ['#ffe3b3', .45], sky: '#a3b3bd' }, aksam: { s: [-1.7, .6], a: .3, c: ['#ffb377', .75], sky: '#7a5a63' }, gece: { s: [.55, .35], s2: [-.55, .35], a: .2, c: ['#c9d6ff', .35], sky: '#0a1220' } };
 
 const gurultu = n => { const H1 = gurultu.h || (gurultu.h = {}); if (H1[n]) return H1[n]; const c = mk(512, 512), g = c.getContext('2d'), im = g.createImageData(512, 512), D = im.data; for (let i = 0; i < D.length; i += 4) { const v = (Math.random() - .5) * n; D[i] = D[i + 1] = D[i + 2] = v > 0 ? 255 : 0; D[i + 3] = Math.abs(v) * 1.95; } g.putImageData(im, 0, 0); return (H1[n] = c); };
 class Ground {
