@@ -168,7 +168,11 @@ for (const x of `Lionel Messi 1 8 1 h|Cristiano Ronaldo 1 7 0 e|Neymar 2 7 1 e|K
 // saç: 0 kısa 1 sıfır 2 kel 3 kıvırcık 4 uzun 5 topuz 6 örgü 7 fade üst 8 arkaya taralı 9 mohikan
 // sakal: 1 dolgun, 2 keçi, 3 kirli, 4 bıyık, 5 uzun
 const sakal = (v, p) => (v ? pick2(seeded((p.full || p.n || '') + 'sakal'), [1, 1, 3, 3, 3, 2, 1, 5, 4, 3]) : 0);
-function lookOf(p) {
+// oyuncu kariyerinde kendi görünümün: kariyer kaydındaki seçimler her yerde geçerli olur
+const gorOf = p => { const c = typeof Car !== 'undefined' && Car.c; return c && c.gorun && (p.id !== undefined && p.id === c.me || p.full && p.full === c.gorunN) ? c.gorun : null; };
+const hocaLk = ad => { const l = lookOf({ n: 'hoca ' + ad, nat: 'ITA' }), R = seeded(ad + 'hoca'); l.hair = pick2(R, [0, 0, 8, 1, 2, 10]); if (R() < .5) l.col = pick2(R, ['#8d8a86', '#6d6a67', '#a9a5a0']); l.boot = '#101010'; l.w = 1 + R() * .1; return l; };
+function lookOf(p) { const q = gorOf(p), l = lookOf0(p); return q ? { ...l, ...q, skin: SKIN[q.sk] } : l; }
+function lookOf0(p) {
   const R = seeded((p.full || p.n || '') + 'g'), o = LOOK[norm(p.full || p.n || '')], g = NATSKIN[NATG[p.nat] || 'a'], sk = o ? o[0] : g[(R() * g.length) | 0], dark = sk > 3, hair = o ? o[1] : dark ? pick2(R, [1, 1, 7, 3, 6, 11, 2, 7, 13, 17, 11, 12, 1, 9]) : pick2(R, [0, 8, 0, 7, 3, 8, 10, 4, 1, 5, 14, 15, 10, 12, 16, 0]);
   const col = o && o[3] || (dark ? '#17100c' : NATG[p.nat] === 'f' ? '#15110f' : pick2(R, ['#1d1512', '#2b1b12', '#3b2417', '#4a2f1c', '#6a4526', '#a07a45', '#20140e']));
   return { skin: SKIN[sk], sk, hair, col, beard: sakal(o ? o[2] : R() < .55 ? 1 : 0, p), boot: pick2(R, ['#f4f4f4', '#ff4d2e', '#d8ff3a', '#17191f', '#28c3ff', '#ff3fa4']), h: p.h || ({ K: 186, D: 181, F: 177 }[p.pos] || 173) + R() * 12, w: .94 + R() * .14 };

@@ -25,6 +25,8 @@ const AID = [1, .93, .82]; // nişan desteği açıkken sapma payı
 const FOOT = 1.12; // ayakla topa uzanma mesafesi (m)
 const PHASE = [0, 45, 90, 105, 120];
 
+// ivme kaydı: dakikada bir örnek, maç sonu grafiği için
+const moYaz = M => { const m = M.clock | 0; if (m === M.moD) return; M.moD = m; (M.moL = M.moL || []).push([m, M.half, +(M.mo || 0).toFixed(3)]); };
 class Match {
   // teams: [{team, kit, eleven, bench, form, plan, mor}], opt: aşağıdaki varsayılanlar
   constructor(teams, opt = {}) {
@@ -333,7 +335,7 @@ class Match {
     for (const c of this.ctl) if (c.want && (c.want.t -= dt) <= 0) c.want = null; this.select(dt); this.brain(dt); this.movePlayers(dt); if (this.state !== 'play') return; if (this.hz) { const h = this.hz; if (b.owner !== h.p || h.p.down > 0) this.hz = null; else { this.turn(h.p, Math.atan2((h.o.side || this.teams[h.p.t].dir) * L - b.y, h.x - b.x), dt, 14); if ((h.t -= dt) <= 0) { this.hz = null; this.doShot(h.p, h.x, h.z, h.o); } } } this.fly(dt); if (this.state === 'play') { this.havaAdim(dt); this.contacts(dt); }
   }
   time(dt) {
-    const b = this.ball, mm = dt * 45 / this.opt.half, lim = PHASE[this.half]; this.clock += mm; if (b.owner) { this.stats.pos[b.owner.t] += dt; const q = b.y * this.teams[b.owner.t].dir; if (q > L * .35) this.ivme(b.owner.t, dt * .011); } this.mo *= Math.exp(-dt * 2.2 / this.opt.half); this.sakatAdim(dt); if (this.state !== 'play') return; this.tire(mm, dt);
+    const b = this.ball, mm = dt * 45 / this.opt.half, lim = PHASE[this.half]; this.clock += mm; if (b.owner) { this.stats.pos[b.owner.t] += dt; const q = b.y * this.teams[b.owner.t].dir; if (q > L * .35) this.ivme(b.owner.t, dt * .011); } this.mo *= Math.exp(-dt * 2.2 / this.opt.half); moYaz(this); this.sakatAdim(dt); if (this.state !== 'play') return; this.tire(mm, dt);
     if (!this.add && this.clock > lim - 1.5) { this.add = clamp(Math.round(1 + this.stops * .22 + rnd(-.4, .8)), 1, 8); this.stops = 0; this.emit('added', { n: this.add }); }
     if (this.clock >= lim) this.over = 1; if (this.clock >= lim + this.add) { this.late = (this.late || 0) + dt; const danger = b.kind === 'shot' && !b.owner || b.owner && b.y * this.teams[b.owner.t].dir > L - 26; if (!danger || this.late > 8) this.whistle(); }
   }
