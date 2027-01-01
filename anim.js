@@ -262,6 +262,11 @@ kolit|Kolla saklama|.14 hug hs bb;.24 hug st1 bb|u
 sendel|Sendeleme|.12 ww lu ff;.14 swg r1 ff;.14 wdn st1 fw|u
 kay|Kayarak müdahale|.12 swg r1 bb;.14 sup sld sld;.42 sup sld sld;.3 pln sq fw|
 kay2|Makas müdahale|.12 swg r1 bb;.14 sup bkO sld;.4 sup sld! sld;.3 pln k1 fw|
+uzan|Yana ayak uzatma|.1 wdn lu ltl;.15 ww side ltl;.14 wdn st1 o|u
+cekal|Tabanla çekip alma|.1 wdn lu fw;.14 ww scp fw;.18 wdn st1 bb|u
+ikili|Ayak ayağa mücadele|.1 cuf lu ff;.18 cuf side ff;.16 wdn st1 o|u
+sars|Dengesi sarsılma|.1 shld st1 ltl;.14 ww cx ltl;.16 wdn st1 o|u
+formac|Formadan çekme|.12 catchl r1 fw;.24 catchl st1 bb;.14 wdn r1 fw|u
 ayak|Ayakta müdahale|.1 wdn lu fw;.14 wdn side fw;.14 wdn st1 o|u
 kes|Pas kesme|.1 wdn lu ltl;.16 ww side ltl;.14 wdn st1 o|u
 blok|Şut bloklama|.1 cuf bl o;.24 cuf bl ltl|u

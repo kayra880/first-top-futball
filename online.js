@@ -41,7 +41,7 @@ const Net = {
 
   // ---------- kuran taraf ----------
   enc(d) { const M = G.M, f = v => (v && v.src && v.role ? '#' + M.all.indexOf(v) : typeof v === 'number' ? Math.round(v * 100) / 100 : v && typeof v === 'object' ? (v.p && v.mv !== undefined ? 0 : Object.fromEntries(Object.entries(v).filter(([, x]) => typeof x !== 'object' && typeof x !== 'function').map(([a, x]) => [a, f(x)]))) : v); return d && typeof d === 'object' ? Object.fromEntries(Object.entries(d).map(([a, v]) => [a, f(v)])) : d; },
-  event(k, d) { if (this.guest || ['gain', 'bounce', 'select', 'burst', 'touch', 'heavy', 'bayrak', 'slip', 'clear'].includes(k)) return; this.ev.push([++this.en, k, k === 'sub' ? { t: d.t, p: '#' + G.M.all.indexOf(d.p), oi: d.out.id, ii: d.in.id } : this.enc(d)]); if (this.ev.length > 10) this.ev.shift(); },
+  event(k, d) { if (this.guest || ['gain', 'bounce', 'select', 'burst', 'touch', 'heavy', 'bayrak', 'slip', 'clear', 'mucadele'].includes(k)) return; this.ev.push([++this.en, k, k === 'sub' ? { t: d.t, p: '#' + G.M.all.indexOf(d.p), oi: d.out.id, ii: d.in.id } : this.enc(d)]); if (this.ev.length > 10) this.ev.shift(); },
   FL: ['sprint', 'contain', 'call', 'rush', 'shield', 'dur'],
   host(dt) {
     const M = G.M, n = this.num, my = this.myId(); for (const p of this.list()) {

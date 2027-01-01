@@ -20,7 +20,7 @@ const adiff = (a, b) => { let d = (a - b) % (2 * Math.PI); if (d > Math.PI) d -=
 const gauss = () => (rnd() + rnd() + rnd() - 1.5) * 1.35;
 // denge ayarları (ölçülerek bulundu)
 const EVK = [2.5, 1]; // iç saha: ev sahibine ve deplasmana işleyen güç puanı
-const TUNE = { cut: .6, cutV: .021, top: 3.85, react: .26, reach: 1.3, tackle: 2.15, tip: .36, gkr: .08, gkt: 1.05, gkb: .045 };
+const TUNE = { cut: .6, cutV: .021, top: 3.85, react: .26, reach: 1.3, tackle: 4, tip: .36, gkr: .08, gkt: 1.05, gkb: .045 };
 const AID = [1, .93, .82]; // nişan desteği açıkken sapma payı
 const FOOT = 1.12; // ayakla topa uzanma mesafesi (m)
 const PHASE = [0, 45, 90, 105, 120];
@@ -42,7 +42,7 @@ class Match {
   }
   emit(k, d) { this.ivmeOlay(k, d); this.opt.emit(k, d, this); }
   man(t, i, src, f) { const p = { t, i, role: f[2], bx: f[0], by: f[1], x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0, face: t ? -Math.PI / 2 : Math.PI / 2, tilt: 0, dv: null, an: null, at: 0, am: 0, off: false, wall: 0 }; this.fill(p, src); return p; }
-  fill(p, src) { const r = effR(src, p.role); Object.assign(p, { boy: lookOf(src).h, yerde: 0, sira: null, siT: 0, zip: 0, ziT: 0, kayT: 0, ayil: 0, sakT: 0, durdu: 0, ayr: 1, mom: 0, src, name: src.n, no: src.no, a: attrs(src), r0: r, r, st: clamp(src.fit ?? 1, .3, 1), en: 1, inj: 0, mr: 6, g: 0, as: 0, yel: 0, lock: 0, prot: 0, run: 0, rx: 0, burst: 0, burstCd: 0, re: -.3, slide: 0, slideCd: 0, poke: 0, pokeCd: 0, down: 0, think: 0, hold: 0, react: 0, dsign: 1 }); }
+  fill(p, src) { const r = effR(src, p.role); Object.assign(p, { boy: lookOf(src).h, yerde: 0, sira: null, siT: 0, zip: 0, ziT: 0, kayT: 0, ayil: 0, sakT: 0, durdu: 0, ayr: 1, mom: 0, src, name: src.n, no: src.no, a: attrs(src), r0: r, r, st: clamp(src.fit ?? 1, .3, 1), en: 1, inj: 0, mr: 6, g: 0, as: 0, yel: 0, lock: 0, aT: 0, denge: 1, skl: 0, hazir: 0, omC: 0, al: 0, sak: 0, mud: null, prot: 0, run: 0, rx: 0, burst: 0, burstCd: 0, re: -.3, slide: 0, slideCd: 0, poke: 0, pokeCd: 0, down: 0, think: 0, hold: 0, react: 0, dsign: 1 }); }
   // koşu hızı: hız özelliği, yorgunluk ve sakatlık
   spd(p) { return (6.9 + (clamp(p.a.hiz + this.home[p.t], 35, 99) - 50) * .047) * (.84 + .16 * p.st) * (p.inj ? p.inj > 1 ? .62 + .1 * Math.sin(clamp(p.sakT / p.sakT0, 0, 1) * Math.PI) : .84 - .12 * clamp(p.sakT / p.sakT0, 0, 1) : 1) * (p.ai || 1); }
   // yetenek + kondisyon: vuruş, pas ve ikili mücadelede kullanılan anlık güç
@@ -70,7 +70,7 @@ class Match {
     for (const p of this.all) { const d = this.teams[p.t].dir; this.calm(p); p.gx = p.bx * W * .82 * d; p.gy = Math.min(p.by * L * .82, p.role === 'F' ? -2.5 : -5) * d; if (p.role === 'K') p.gy = -d * (L - 1.4); if (p.t !== this.kickTeam && p.role === 'F') p.gy = -d * 10.5; }
     const k = this.teams[this.kickTeam].players.filter(p => p.role === 'F' && !p.off && !p.yerde)[0] || this.teams[this.kickTeam].players[9]; k.gx = 0; k.gy = -.7 * this.teams[k.t].dir; this.taker = k; this.offs(); this.doSubs(true); this.snap(); this.emit('cut'); this.freeBall(0, 0); Object.assign(this.official, { x: 9, y: 0 });
   }
-  calm(p) { p.sira = null; p.zip = p.kayT = p.ayil = 0; p.slide = p.down = p.run = p.burst = p.poke = p.z = p.vz = p.tilt = p.lock = p.wall = 0; p.dv = null; p.an = null; if (p.off) p.down = 1e9; if (p.yerde) { p.down = 1e8; this.play(p, 't:yerde'); } }
+  calm(p) { p.sira = null; p.zip = p.kayT = p.ayil = 0; p.slide = p.down = p.run = p.burst = p.poke = p.z = p.vz = p.tilt = p.lock = p.wall = 0; p.dv = null; p.an = null; p.denge = 1; p.skl = p.hazir = p.al = p.sak = p.omC = 0; p.mud = null; if (p.off) p.down = 1e9; if (p.yerde) { p.down = 1e8; this.play(p, 't:yerde'); } }
   offs() { for (const p of this.all) if (p.off) { p.gx = -(W + 8.5); p.gy = (p.t ? 1 : -1) * 30; } else if (p.yerde) { const k = this.state === 'dead'; p.gx = k ? p.x : -W - 1.6; p.gy = k ? p.y : (p.t ? 1 : -1) * 16; } }
   freeBall(x, y) { Object.assign(this.ball, newBall(), { x, y, owner: null, by: null, recv: null, kind: '', kn: 0, kt: 0 }); this.queue = null; }
   dead(kind, t, x, y, label) {
@@ -258,8 +258,6 @@ class Match {
     if (rnd() < zor) { this.play(p, 'h:' + id, rnd() < .5); p.ayr = .85; this.loose(p, Math.cos(a) * rnd(3, 7) - p.vy * .3, Math.sin(a) * rnd(3, 7) + p.vx * .3, rnd(.4)); p.lock = .42; p.burst = 0; this.emit('trick', { p, name: TRICK[id][0], win: false, kacti: 1 }); return true; }
     const win = !q || rnd() < clamp(.52 + fark * .014, .14, .95), tam = win && rnd() < clamp(.12 + fark * .012, .05, .6); this.play(p, 'h:' + id, rnd() < .5); p.ayr = clamp(.82 + (ben - 50) * .0085, .8, 1.25); if (tam) { p.burst += .18; p.prot = .8; } if (q) { if (win) { q.lock = tam ? 1 : .62; this.rate(p, .06); if (rnd() < (tam ? .6 : .14)) { q.down = .7; this.play(q, 'h:' + pick(['sendel', 'sendel2', 'dus2']), rnd() < .5); } else this.play(q, 'h:aldan', rnd() < .5); } else p.prot = .1; } this.emit('trick', { p, name: TRICK[id][0], win, tam }); return true;
   }
-  // ayakta müdahale
-  poke(p, m) { if (this.state !== 'play' || p.role === 'K' || p.down > 0 || p.pokeCd > 0 || p.slide > 0) return false; p.poke = .32; p.pokeCd = .75; const b = this.ball, a = m && hyp(b.x - p.x, b.y - p.y) > 2.6 ? Math.atan2(m.y, m.x) : Math.atan2(b.y - p.y, b.x - p.x); p.face = a; p.vx += Math.cos(a) * 3.2; p.vy += Math.sin(a) * 3.2; this.play(p, 'h:ayak'); return true; }
   slideTo(c, x, y) { const p = c.p; if (this.state !== 'play' || p.role === 'K' || p.down > 0 || p.slideCd > 0 || this.ball.owner && this.ball.owner.t === c.t) return false; this.slide(p, Math.atan2(y - p.y, x - p.x), hyp(x - p.x, y - p.y)); c.man = 3; return true; }
   slide(p, a, dist = 4) { p.sdir = a; p.slide = clamp(dist / 11.5, .3, .72); p.slideCd = 1.5; p.hitB = 0; this.play(p, rnd() < .75 ? 'h:kay' : 'h:kay2', rnd() < .5); this.wear.add(p.x + Math.cos(a) * 2, p.y + Math.sin(a) * 2, this.opt.surf === 'dry' ? .05 : .1); this.emit('slide', { p }); }
   // topa en yakın arkadaşa geçer; kumandadaki zaten en yakınsa sıradakine. Sağ çubukta m yönündeki oyuncu seçilir
@@ -406,7 +404,7 @@ class Match {
         }
         p.tx = clamp(tx, -W + 1, W - 1); p.ty = clamp(ty, -L + 3, L - 3) * d; p.sp = hyp(p.tx - p.x, p.ty - p.y) > 8 ? p.max * .96 : sp;
       }
-      if (p1 && !this.ctlOf(p1) && !T.human && hyp(p1.x - b.x, p1.y - b.y) < 3.2) { if (p1.slideCd <= 0 && rnd() < dt * .3 * ai * (this.inBox(b.x, b.y, -d) ? .35 : 1)) this.slide(p1, Math.atan2(b.y + o.vy * .25 - p1.y, b.x + o.vx * .25 - p1.x), 4); else if (p1.pokeCd <= 0 && rnd() < dt * .8 * ai) this.poke(p1); }
+      if (p1 && !this.ctlOf(p1) && !T.human && hyp(p1.x - b.x, p1.y - b.y) < 3.2) { if (p1.slideCd <= 0 && rnd() < dt * .2 * ai * (this.inBox(b.x, b.y, -d) ? .35 : 1)) this.slide(p1, Math.atan2(b.y + o.vy * .25 - p1.y, b.x + o.vx * .25 - p1.x), 4); else if (p1.pokeCd <= 0 && hyp(p1.x - b.x - o.vx * .15, p1.y - b.y - o.vy * .15) < 1.5 && rnd() < dt * (2.6 + (p1.hazir || 0) * 1.9) * ai) this.poke(p1); }
     }
   }
   input(c, p) { let x, y, k = 1; if (c.mv) { x = c.mv.x; y = c.mv.y; k = clamp(hyp(x, y) * 1.15, .35, 1); } else { const g = c.to || c.go; if (!g) return null; x = g.x - p.x; y = g.y - p.y; if (hyp(x, y) < .5) return { x: 0, y: 0, m: 0 }; } const m = hyp(x, y); return m > .05 ? { x: x / m, y: y / m, m: k } : null; }
@@ -430,6 +428,7 @@ class Match {
       if (fy > L - 9) { ax = -Math.sign(p.x); ay = Math.abs(p.x) > GW ? -.1 : .5; }
       for (const q of O.players) { const dx = p.x - q.x, dy = (p.y - q.y) * d, e = hyp(dx, dy); if (e < 6 && dy < 1.5 && !(q.down > 0)) { const w = (6 - e) / 6; ax += Math.sign(dx || rnd(-1, 1)) * 1.5 * w; ay -= w * .35; } } if (Math.abs(p.x) > W - 4) ax -= Math.sign(p.x) * 1.4 * (Math.abs(p.x) - W + 4) / 3; let nq = 99; for (const q of O.players) if (q.y * d > fy - 2) nq = Math.min(nq, hyp(q.x - p.x, q.y - p.y)); if (nq > 9 && !p.gas) { sp = p.max * 1.02; }
     }
+    if (!c && p.skl > 0) { let q = null, e = 9; for (const k of O.players) { const u = hyp(k.x - p.x, k.y - p.y); if (u < e && !(k.down > 0)) { e = u; q = k; } } if (q && e < 3.2) { ax = (p.x - q.x) / e * .9 + ax * .25; ay = (p.y - q.y) * d / e * .9 + .35; sp = p.max * .5; } else p.skl = 0; }
     if (p.burst > 0) { ax = Math.cos(p.bdir); ay = Math.sin(p.bdir) * d; sp = p.max * 1.34; }
     const m = hyp(ax, ay) || 1; p.tx = clamp(p.x + ax / m * 5, -W + .7, W - .7); p.ty = clamp(fy + ay / m * 5, -L + 1, L - 1.4) * d; p.sp = sp; if (this.hz && this.hz.p === p) { p.sp *= .8; return; } if (c) return;
     const want = this.ctl.find(k => k.t === p.t && k.want && k.p !== p); if (want && p.prot < .3) { const q = want.p, w = want.want, D = hyp(q.x - p.x, q.y - p.y); if (D < 45) { want.want = null; if (w.high) return this.doPass(p, q.x + q.vx * .8, q.y + q.vy * .8, { recv: q, lob: 1 }); return w.thru ? this.doThrough(p, q) : this.doPass(p, q.x + q.vx * D / 19, q.y + q.vy * D / 19, { recv: q }); } }
@@ -439,6 +438,7 @@ class Match {
     if (p.role === 'D' && fy < -L + 24 && pr < 3 && rnd() < .3) { const a = Math.atan2(d, Math.sign(p.x || 1) * rnd(.2, 1.6)), v = rnd(17, 25); this.emit('clear', { p }); return this.kick(p, 'loose', { vx: Math.cos(a) * v, vy: Math.sin(a) * v, vz: rnd(6, 10) }, {}, null, 'h:uzak'); }
     if (fy > L - 28 && Math.abs(p.x) > W * .42 && rnd() < .6) { const q = pick(T.players.filter(q => q !== p && Math.abs(q.x) < 10 && q.y * d > L - 18 && !q.off)); if (q) return this.doPass(p, q.x + q.vx * .5, q.y + q.vy * .5, { recv: q, high: true, curl: rnd(-.5, .5) }); }
     if (pr < 2.6 && p.burstCd <= 0 && prq.role !== 'K' && rnd() < .1 + p.a.yild * .035) return this.trick(p, { x: p.x > prq.x ? 3 : -3, y: d * 5 });
+    if (pr < 2.2 && !(p.skl > 0) && prq.role !== 'K' && fy > -L + 20 && rnd() < clamp(.2 + (p.a.fiz + p.a.cal - 140) * .007, .08, .5)) { p.skl = rnd(.6, 1.3); p.think = rnd(.45, .95); return; }
     if (this.inBox(p.x, p.y, d) && pr < 1.8 && this.clock > 20 && rnd() < .006) return this.simulate(p);
     let best = null, thr = 0, bs = pr < 2.6 ? -1 : pr < 5 ? 5.5 : 9.5; const line = T.line; for (const q of T.players) { if (q === p || q.role === 'K' || q.off) continue; const dx = q.x - p.x, dy = (q.y - p.y) * d, D = hyp(dx, dy); if (D < 5 || D > 44) continue; const of = this.opt.off ? this.offBy(q, line) : -9; if (of > rnd(.1, 1.1) && rnd() < .97) continue; let s = dy * .4 - Math.abs(D - 16) * .09 + rnd(3), nd = 9; for (const e of O.players) { nd = Math.min(nd, hyp(e.x - q.x, e.y - q.y)); if (this.lane(p, dx, dy * d, D, e) < 1.6) s -= 4.5; } s += Math.min(nd, 7) * .8; const tq = q.run > .3 && q.y * d > fy && of > -4 && L - line > 14; if (tq) s += 3 * P.risk; if (s > bs) { bs = s; best = q; thr = tq; } }
     if (best) { if (thr && rnd() < .72) return this.doThrough(p, best, { lob: rnd() < .22 }); const k = hyp(best.x - p.x, best.y - p.y) / 19; this.doPass(p, best.x + best.vx * k, best.y + best.vy * k + d * 1.2, { recv: best }); }
@@ -508,7 +508,7 @@ class Match {
       p.x = clamp(p.x + p.vx * dt, -W - 2.5, W + 2.5); p.y = clamp(p.y + p.vy * dt, -L - 1.4, L + 1.4);
     }
     // gövde çarpışması: iki daire, itme fizik gücüne göre paylaşılır
-    const A = this.all, R = .84; for (let i = 0; i < 22; i++) { const p = A[i]; if (p.dv || p.slide > 0 || p.off) continue; for (let j = i + 1; j < 22; j++) { const q = A[j]; if (q.dv || q.slide > 0 || q.off) continue; const dx = q.x - p.x; if (dx > R || dx < -R) continue; const dy = q.y - p.y, e = dx * dx + dy * dy; if (e < R * R && e > 0) { const n = Math.sqrt(e), m = (R - n) * .5, gp = p.a.fiz + (p.mom || 0) * 16 + (p.boy - 181) * .4, gq = q.a.fiz + (q.mom || 0) * 16 + (q.boy - 181) * .4, w = clamp(.5 + (gp - gq) * .012, .2, .8), ux = dx / n, uy = dy / n; p.x -= ux * m * (1 - w) * 1.2; p.y -= uy * m * (1 - w) * 1.2; q.x += ux * m * w * 1.2; q.y += uy * m * w * 1.2; if (p.t !== q.t && !p.an && !q.an) { const k = p === b.owner ? p : q, f = (gp - gq) * (k === p ? -1 : 1); if (rnd() < .04) this.play(k, pick(['h:omuza', 'h:omuzl', 'h:kolit'])); else if (k === b.owner && f > 14 && !(k.prot > .3) && rnd() < .012 * (f - 10) / 10) { k.lock = .5; this.play(k, 'h:sendel'); this.loose(k, k.vx * .7 + rnd(-2, 2), k.vy * .7 + rnd(-2, 2)); this.emit('tackle', { p: k === p ? q : p }); } } } } }
+    const A = this.all, R = .84; for (let i = 0; i < 22; i++) { const p = A[i]; if (p.dv || p.slide > 0 || p.off) continue; for (let j = i + 1; j < 22; j++) { const q = A[j]; if (q.dv || q.slide > 0 || q.off) continue; const dx = q.x - p.x; if (dx > R || dx < -R) continue; const dy = q.y - p.y, e = dx * dx + dy * dy; if (e < R * R && e > 0) { const n = Math.sqrt(e), m = (R - n) * .5, gp = p.a.fiz + (p.mom || 0) * 16 + (p.boy - 181) * .4, gq = q.a.fiz + (q.mom || 0) * 16 + (q.boy - 181) * .4, w = clamp(.5 + (gp - gq) * .012, .2, .8), ux = dx / n, uy = dy / n; p.x -= ux * m * (1 - w) * 1.2; p.y -= uy * m * (1 - w) * 1.2; q.x += ux * m * w * 1.2; q.y += uy * m * w * 1.2; } } }
   }
   loose(p, vx, vy, vz = 0) { const b = this.ball; b.owner = null; b.by = p; b.last = p.t; b.kind = 'loose'; b.recv = null; b.kt = 0; b.kn = 0; b.vx = vx; b.vy = vy; b.vz = vz; b.tried.clear(); this.trajT = 0; }
   // kayan ayak kapsülü önce topa mı, önce adama mı değdi
@@ -516,7 +516,7 @@ class Match {
     const b = this.ball, o = b.owner, ux = Math.cos(p.sdir), uy = Math.sin(p.sdir), S = [p.x - ux * .3, p.y - uy * .3, .2, p.x + ux * 1.35, p.y + uy * 1.35, .2]; if (p.hitB) return false;
     if (b.z < .9 && segDist(b, ...S) < .32 + BR && (!o || o.t !== p.t) && !(o && o.role === 'K' && o.hold > 0)) {
       p.hitB = 1; if (o && (o.prot > .3 && rnd() < .45 || rnd() < clamp(.12 + (o.a.cal - p.a.def) * .008, .03, .4))) { this.trip(p, o, 'kay'); return this.state !== 'play'; } if (o) { o.lock = .6; if (rnd() < .5) { o.down = .55; this.play(o, 'h:' + pick(['dus', 'dus2', 'sendel']), rnd() < .5); } }
-      this.rate(p, .12); if (rnd() < .62) { this.gain(p); p.slide = Math.min(p.slide, .1); } else this.loose(p, ux * rnd(6, 13), uy * rnd(6, 13), rnd(0, 2.5)); this.emit('tackle', { p }); return true;
+      this.rate(p, .12); if (rnd() < .5) { this.gain(p); p.al = IKI.al; p.slide = Math.min(p.slide, .1); } else this.loose(p, ux * rnd(6, 13), uy * rnd(6, 13), rnd(0, 2.5)); this.emit('tackle', { p, o, tip: 'kay' }); return true;
     }
     if (o && o.t !== p.t && o.role !== 'K' && segDist({ x: o.x, y: o.y, z: .2 }, ...S) < .52) { p.hitB = 1; this.trip(p, o, 'kay'); return this.state !== 'play'; } return false;
   }
@@ -527,7 +527,7 @@ class Match {
     const b = this.ball, o = b.owner; b.kt += dt;
     if (o) {
       if (o.role === 'K' && o.hold > 0) { const D = o.dv, S = D ? this.kSeg(o) : null, k = ease(30, dt); b.x += ((S ? S[3] : o.x + Math.cos(o.face) * .5) - b.x) * k; b.y += ((S ? o.y + Math.sin(o.face) * .3 : o.y + Math.sin(o.face) * .5) - b.y) * k; b.z += ((S ? Math.max(BR, S[5]) : 1.45) - b.z) * k; b.vx = b.vy = b.vz = 0; return; }
-      const v = hyp(o.vx, o.vy); o.tc = ((o.tc || 0) + dt * (o.spr ? 1.7 : 2.3) * clamp(v / 4.5, 0, 1.25)) % 1; const u = o.tc, q = u < .32 ? sm(u / .32) : 1 - sm((u - .32) / .68), Q = o.an && TOPYOL[o.an], n = Q ? clamp(o.at / CLIP[o.an].T, 0, 1) : 0, w = Q ? Math.sin(n * Math.PI) : 0, yn = (o.a.sol ? 1 : -1) * .13 + (Q ? Q[0] * Math.cos(n * Math.PI) * (o.am ? -1 : 1) * Math.min(1, w * 3) : 0), d = .58 + Math.min(1, v / 7.5) * (.08 + q * (o.burst > 0 ? .95 : o.spr ? .85 : .4)) + (Q ? Q[1] * w : 0), c = Math.cos(o.face), e = Math.sin(o.face), k = ease(Q ? 34 : 22, dt), x0 = b.x, y0 = b.y;
+      const v = hyp(o.vx, o.vy); o.tc = ((o.tc || 0) + dt * (o.spr ? 1.7 : 2.3) * clamp(v / 4.5, 0, 1.25)) % 1; const u = o.tc, q = u < .32 ? sm(u / .32) : 1 - sm((u - .32) / .68), Q = o.an && TOPYOL[o.an], n = Q ? clamp(o.at / CLIP[o.an].T, 0, 1) : 0, w = Q ? Math.sin(n * Math.PI) : 0, yn = (o.a.sol ? 1 : -1) * .13 + (Q ? Q[0] * Math.cos(n * Math.PI) * (o.am ? -1 : 1) * Math.min(1, w * 3) : (o.sak || 0)), d = .58 + Math.min(1, v / 7.5) * (.08 + q * (o.burst > 0 ? .95 : o.spr ? .85 : .4)) + (Q ? Q[1] * w : 0), c = Math.cos(o.face), e = Math.sin(o.face), k = ease(Q ? 34 : o.al > 0 ? 5 + 17 * (1 - o.al / IKI.al) : 22, dt), x0 = b.x, y0 = b.y;
       b.x = clamp(b.x + (o.x + c * d - e * yn - b.x) * k, -W + .1, W - .1); b.y += (o.y + e * d + c * yn - b.y) * k; b.z = Q && Q[2] ? BR + Q[2] * w : Math.max(BR, b.z + (BR - b.z) * ease(14, dt)); if (Math.abs(b.y) > L - .15) { if (Math.abs(b.x) < GW - .25 && b.y * this.teams[o.t].dir > 0 && this.state === 'play') { this.stats.shots[o.t]++; return this.kick(o, 'shot', { vx: 0, vy: Math.sign(b.y) * 9, vz: 0 }, {}, null, 'h:pasi'); } b.y = Math.sign(b.y) * (L - .15); } b.vx = (b.x - x0) / dt; b.vy = (b.y - y0) / dt; b.vz = 0; b.wx = -b.vy / BR; b.wy = b.vx / BR; b.wz = 0; return;
     }
     for (let i = 0; i < 2; i++) {
@@ -587,19 +587,12 @@ class Match {
     const c = this.ctl.filter(c => c.t === p.t && !c.lock); if (c.length && !this.ctlOf(p)) { const k = c.find(k => k.p === by) || c.filter(k => !k.mv && !k.to)[0] || c.sort((a, d) => hyp(a.p.x - p.x, a.p.y - p.y) - hyp(d.p.x - p.x, d.p.y - p.y))[0]; if (k && !(k.p !== by && this.ctl.length > 1 && k.mv)) { k.p = p; k.man = 0; k.go = null; } }
     // ilk kontrol: sert gelen top tekniği zayıf oyuncudan seker
     if (this.state === 'play' && p.role !== 'K' && v > 13 && by !== p && rnd() < clamp((v - 13) * .02 + (74 - this.eff(p, 'cal')) * .0075 + this.wear.at(p.x, p.y) * .1, 0, .4)) { b.owner = null; b.by = p; b.kind = 'loose'; b.kt = 0; b.vx *= .32; b.vy *= .32; b.vz = rnd(1, 2.4); b.tried.clear(); this.trajT = 0; p.lock = .22; this.emit('heavy', { p }); return; }
-    if (this.state === 'play' && p.role !== 'K' && !(p.an && p.slide > 0) && v > 6) this.play(p, z > 1.3 ? 'h:kong' : z > .8 ? 'h:konu' : z > .5 ? 'h:kond' : pick(['h:kon', 'h:konb', 'h:kont']), rnd() < .5); this.emit('gain', { p, turnover: prev !== p.t });
+    if (this.state === 'play' && p.role !== 'K' && !(p.an && p.slide > 0) && v > 6) this.play(p, z > 1.3 ? 'h:kong' : z > .8 ? 'h:konu' : z > .5 ? 'h:kond' : pick(['h:kon', 'h:konb', 'h:kont']), rnd() < .5); if (v > 4 && z < .6) p.aT = .13; this.emit('gain', { p, turnover: prev !== p.t });
     const q = this.queue; this.queue = null; if (q && this.t - q.T < 2.2 && q.c.t === p.t && this.state === 'play' && (!q.c.lock || q.c.lock === p)) { q.c.p = p; this.act(q.c, q.a); }
   }
   contacts(dt) {
     const b = this.ball, o = b.owner;
-    if (o) {
-      if (o.role === 'K' && o.hold > 0) return; const oc = this.ctlOf(o), guard = (oc && oc.shield ? .45 : 1) * (o.spr ? 1.25 : 1);
-      for (const q of this.opp(o.t).players) {
-        const e = hyp(q.x - b.x, q.y - b.y), k = q.role === 'K', pk = q.poke > 0; if (q.down > 0 || q.lock > 0 || q.slide > 0 || q.off || e > (k ? 1.5 : pk ? 1.42 : .98) || !k && !pk && Math.cos(adiff(Math.atan2(b.y - q.y, b.x - q.x), q.face)) < -.1 || o.prot > 0 && !k && !pk || q.dv) continue; const c = this.ctlOf(q), ai = c ? 1 : this.teams[q.t].ai.press, df = clamp(this.eff(q, 'def') - this.eff(o, 'cal') + 6, -34, 34);
-        if (pk && !k) { q.poke = 0; if (rnd() < clamp(.52 + df * .008 - (o.prot > 0 ? .3 : 0), .1, .86) * (guard < 1 ? .7 : 1)) { o.lock = .55; this.rate(q, .09); this.gain(q); this.emit('tackle', { p: q }); return; } if (rnd() < .2 + (Math.cos(q.face - o.face) > .5 ? .14 : 0)) { this.trip(q, o, 'ayak'); if (this.state !== 'play' || !b.owner) return; } q.lock = .4; continue; }
-        if (rnd() < dt * (k ? 4 : TUNE.tackle * ai * guard * Math.exp(df / 42) * (c && (c.mv || c.to) ? 1.5 : 1))) { o.lock = .55; if (rnd() < .3) { o.down = .5; this.play(o, 'h:sendel'); } if (!k && rnd() < .13) { this.trip(q, o, 'ayak'); return; } this.rate(q, .07); this.gain(q); if (k) { q.hold = .01; this.play(q, 'h:gkap'); } else this.play(q, 'h:ayak'); this.emit('tackle', { p: q }); return; }
-      } return;
-    }
+    this.dengeAdim(dt); if (o) { this.ikiliTemas(dt); return; }
     if (b.kind !== 'shot' && b.z > 1.5) { if (this.havaTemas()) return; if (b.z > 1.8) return; }
     if (b.kind === 'shot' && b.z < .5 && b.kt > .4 && hyp(b.vx, b.vy) < 8) { b.kind = 'loose'; this.trajT = 0; }
     const near = []; for (const p of this.all) { if (p.down > 0 || p.lock > 0 || p.off || p.dv) continue; const e = hyp(p.x - b.x, p.y - b.y); if (e < (p === b.recv ? FOOT + .2 : FOOT - .1) + (p.role === 'K' ? .25 : 0)) near.push([e, p]); } if (!near.length) return; near.sort((a, c) => a[0] - c[0]);
@@ -643,7 +636,7 @@ class Match {
 }
 // çalım sırasında topun izlediği yol: [yana, ileri, yukarı] metre
 const TOPYOL = { 'h:kroket': [.62, 0, 0], 'h:elastik': [.6, .1, 0], 'h:tabany': [.5, 0, 0], 'h:rulet': [.3, -.35, 0], 'h:mcg': [.45, .1, 0], 'h:berba': [.3, -.5, 0], 'h:ucgen': [.4, -.5, 0], 'h:cekis': [0, -.75, 0], 'h:topukc': [0, -.9, 0], 'h:topukt': [0, .55, 0], 'h:kopru': [0, .8, 0], 'h:sombre': [0, .5, 2.3], 'h:gokk': [0, -.3, 2.7], 'h:lakro': [0, 0, .5], 'h:sahrab': [.5, 0, 0], 'h:okocha': [.35, .2, 0] };
-const TICKS = ['kayT', 'ayil', 'zip', 'ziT', 'lock', 'prot', 'burst', 'burstCd', 'slideCd', 'poke', 'pokeCd', 'down'];
+const TICKS = ['al', 'aT', 'skl', 'kayT', 'ayil', 'zip', 'ziT', 'lock', 'prot', 'burst', 'burstCd', 'slideCd', 'poke', 'pokeCd', 'down'];
 
 // Oynanmayan maçlar: skoru takım gücü ve kondisyon belirler. a, b: güç; o: {home, fa, fb, ko}
 function poisson(l) { let k = 0, p = 1; const e = Math.exp(-l); do { k++; p *= Math.random(); } while (p > e); return k - 1; }
