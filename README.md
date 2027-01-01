@@ -42,12 +42,14 @@ Sonra tarayıcıda `http://localhost:8765` adresini aç.
 |---|---|
 | `sim.js`, `physics.js` | Maç motoru ve top fiziği |
 | `game.js`, `input.js`, `stage.js` | Maç ekranı, kontroller, çizim |
-| `career.js`, `season.js`, `hub.js`, `ekran.js` | Kariyer |
+| `career.js`, `season.js`, `hub.js`, `ekran.js`, `merkez.js` | Kariyer |
 | `pazar.js`, `piyasa.js`, `gelisim.js` | Transfer, değer, gelişim |
 | `online.js`, `baglanti.js` | Online maç ve oyuncular arası bağlantı |
 | `uc.js`, `efekt.js` | 3D görünüm, ışık, gölge ve görüntü efektleri |
 | `sinema.js` | Kupa töreni, soyunma odası, görünüm ayarlama |
-| `spiker.js` | Türkçe maç anlatımı ve kendi ses kayıtların |
+| `onmac.js`, `tribun.js` | Maç öncesi sinematik, stadın dışı, tribün ayrıntıları |
+| `spiker.js`, `anlatim.js` | Türkçe maç anlatımı, yorumcu ve kendi ses kayıtların |
+| `ikili.js`, `mimik.js` | İkili mücadele, top alma, yüz ifadeleri ve tepkiler |
 | `turnuva.js` | Kupalar ve kendi turnuvanı kurma |
 | `kariyer.js` | Hazırlık maçları, paralı turnuvalar, sponsor, görevler, milli davetler |
 | `hava.js` | Hava topları, kafa, momentum, sakatlık, sahaya çıkış |
