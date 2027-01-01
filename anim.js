@@ -166,6 +166,7 @@ panter|Panter yürüyüşü|.3 roar lu fw;.3 pln kn bw;.32 pnt kn bw;.32 pnt! kn
 yerdon|Yan yatıp dönme|.3 ww r1 fw;.3 pln lyb sd;.6 pln lyb lsp;.6 pln lyb lsp;.3 pln lyb sd
 dans|Gol dansı|.16 wdn dn tl;.16 clp dn! tl!;.16 wup dn tl;.16 clp dn! tl!|l0 fnote
 formasal|Forma sallama|.2 lso r1 o;.2 ov1 r1! tl|l0 m3
+kizak|Kızakla kayma|.25 up r1 ff;.3 swg sit bw;.9 up sit bw;.6 vee sit bb;.4 up kn hu|m6 fsnow
 omuzda|Omuz titretme|.1 shr w ltl;.1 shr w ltl!;.1 shr hs ltl;.1 shr hs ltl!|l0 fnote
 tekdiz|Tek diz, tek parmak|.25 bk r1 ff;.35 gogs k1 hu;1.6 gogs k1 hu|m5 fgrass
 bayraktek|Köşe bayrağına uçan tekme|.2 swg r1 fw;.24 ww kh ln j.7;.24 wdn lu fw;.9 flex w hu|m4

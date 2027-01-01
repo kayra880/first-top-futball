@@ -1,0 +1,20 @@
+/* yılbaşı etkinliği */
+.home.yb { background: linear-gradient(90deg, rgba(46, 8, 18, .95) 0, rgba(30, 12, 28, .86) 34%, rgba(8, 20, 34, .1) 74%); }
+.ybi { position: absolute; inset: 0 0 auto 0; height: 46px; pointer-events: none; } .ybi svg { position: absolute; inset: 0; width: 100%; height: 40px; }
+.ybi i { position: absolute; width: 11px; height: 15px; margin-left: -5px; border-radius: 50% 50% 50% 50% / 38% 38% 62% 62%; background: var(--c); box-shadow: 0 0 12px var(--c); animation: ybi 1.8s ease-in-out infinite; }
+@keyframes ybi { 50% { opacity: .32; box-shadow: none; } }
+.home.yb .brand h1 span:first-child { position: relative; width: max-content; } .ybs { position: absolute; left: -.16em; top: -.3em; width: .52em; transform: rotate(-14deg); }
+.home.yb .brand h1 span:nth-child(3) { color: #ff6b78; }
+.ybk { position: relative; display: flex; align-items: center; gap: 14px; margin-top: 18px; padding: 8px 20px 8px 12px; border-radius: 6px; text-align: left; background: #a3122a; color: #fff; transition: background .15s, transform .15s; } .ybk:hover, .ybk:focus-visible { background: #bf1a34; transform: translateY(-3px); }
+.ybk span { display: grid; gap: 3px; } .ybk b { font: 800 28px/1 var(--cond); } .ybk i { font-style: normal; font-size: 15px; color: #ffdfe3; } .ybk em { position: absolute; right: -8px; top: -8px; min-width: 24px; height: 24px; border-radius: 12px; display: grid; place-items: center; font: 800 16px var(--cond); background: var(--sun); color: var(--ink); }
+.home.yb .hm > button:not(.main) { box-shadow: inset 0 5px 0 -1px #f4f9ff; } .home.yb .hm .main { box-shadow: inset 0 7px 0 -1px #ffffff; }
+.etk { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; } .etk .card { display: grid; gap: 10px; align-content: center; justify-items: start; } .etk .ybh { grid-template-columns: auto 1fr; align-items: center; gap: 24px; background: #6e1022; } .etk .ybh p { margin: 6px 0 14px; color: #ffdfe3; }
+.ybc { height: 10px; border-radius: 5px; background: var(--ink3); overflow: hidden; } .ybc i { display: block; height: 100%; background: linear-gradient(90deg, #ff4d5e, #ffd21f); }
+.ybo { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-top: 12px; } .ybo .card { display: grid; gap: 6px; align-content: start; opacity: .72; } .ybo .card.var { opacity: 1; box-shadow: inset 0 4px 0 #ffd21f; } .ybo em { font: 800 30px/1 var(--cond); color: var(--sun); } .ybo b { font: 700 21px/1.1 var(--cond); } .ybo p { font-size: 14px; color: var(--mut); } .ybo .seg { margin-top: 4px; }
+.ybn { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 18px; list-style: none; padding: 0; margin-bottom: 18px; } .ybn b { display: inline-block; min-width: 34px; font: 800 24px/1 var(--cond); color: var(--sun); } .etk > .card, .ybo > .card { margin: 0; } .mid > .body > h3 { margin-inline: auto; }
+.ybp { display: grid; justify-items: center; gap: 12px; }
+@media (max-width: 760px) { .etk, .ybo { grid-template-columns: 1fr; } .ybn { grid-template-columns: 1fr; } .ybk b { font-size: 22px; } }
+@media (prefers-reduced-motion: reduce) { .ybi i { animation: none; } }
+/* turnuva sayfası */
+.kupb { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; } .kupb button { display: grid; grid-template-columns: auto 1fr; gap: 2px 16px; align-items: center; text-align: left; padding: 18px; border-radius: 6px; color: #fff; background: var(--k, #17285c); transition: transform .15s; } .kupb button:hover, .kupb button:focus-visible { transform: translateY(-3px); } .kupb canvas { grid-row: 1 / 3; width: 76px; height: 76px; } .kupb b { font: 800 28px/1 var(--cond); align-self: end; } .kupb i { font-style: normal; font-size: 15px; align-self: start; opacity: .86; }
+@media (max-width: 860px) { .kupb { grid-template-columns: 1fr; } }
