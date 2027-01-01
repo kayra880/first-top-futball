@@ -1,6 +1,6 @@
 // Kayıtlar ve armalar. Ayarlar tek anahtarda, kariyerler ayrı anahtarlarda durur.
 const KEY = 'kaydir-gol-v1', LOGOS = 'ftf-logo';
-const SET0 = { snd: 1, tri: 1, mus: 1, half: 120, level: 5, speed: 1.1, tod: 'oto', wth: 'oto', cam: 'oto', d3: 0, q: 'oto', fps: 90, cele: '', touch: 'oto', pitch: 'buyuk', grass: 'orta', mow: 'duz', hint: 1, radar: 1, rep: 1, talk: 1, ev: 1, nisan: 1, giris: 1, yb: 'oto', keys: null };
+const SET0 = { snd: 1, tri: 1, mus: 1, half: 120, level: 5, speed: 1.1, tod: 'oto', wth: 'oto', cam: 'oto', d3: 0, q: 'oto', ef: 'oto', fps: 90, cele: '', touch: 'oto', pitch: 'buyuk', grass: 'orta', mow: 'duz', hint: 1, radar: 1, rep: 1, talk: 1, ev: 1, nisan: 1, giris: 1, yb: 'oto', keys: null };
 let S = { v: 3, set: { ...SET0 }, tut: 0, wins: 0, drill: {}, eski: null, last: null };
 try {
   const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.v === 3) S = Object.assign(S, s, { set: { ...SET0, ...s.set } });
