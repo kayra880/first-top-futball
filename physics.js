@@ -10,14 +10,17 @@ const ease = (rate, dt) => 1 - Math.exp(-rate * dt);
 
 // zemin: e sekme, mu sürtünme, roll yuvarlanma direnci, grip oyuncu tutunması
 const SURF = {
-  dry: { e: .6, mu: .55, roll: 2.1, grip: 1 },
-  wet: { e: .5, mu: .3, roll: 1.35, grip: .84 },
-  snow: { e: .36, mu: .5, roll: 3.6, grip: .8 }
+  dry: { e: .6, mu: .55, roll: 2.1, grip: 1, ds: 1.6, kv: .012, tut: 1, kay: .0016, kf: 4, kgn: 0, sak: 1 },
+  wet: { e: .5, mu: .3, roll: 1.35, grip: .84, ds: 1, kv: .007, tut: .9, kay: .012, kf: 1.5, kgn: .07, sak: 1.35 },
+  snow: { e: .36, mu: .5, roll: 3.6, grip: .8, ds: 2.7, kv: .02, tut: .93, kay: .0145, kf: 2.3, kgn: .05, sak: 1.5 }
 };
+// zemin ek ayarları: ds yerde dönme kaybı, kv dönen topun yerde kıvrılması, tut ayağın topa verdiği falso, kay kayma riski, kf düşünce sürtünme, kgn ıslak topta kaleci kaybı, sak sakatlık çarpanı
+// hava: m falso kuvveti, d hava direnci, sd havada dönme kaybı. Soğuk ve sisli hava yoğundur, sıcak hava incedir, yağmur damlaları topu ve dönmesini yavaşlatır
+const AIR = { gunes: [1, 1, .28], sicak: [.93, .93, .24], parcali: [1, 1, .28], bulut: [1.01, 1.01, .29], yagmur: [.92, 1.07, .46], firtina: [.88, 1.1, .56], kar: [1.03, 1.08, .4], sis: [1.05, 1.04, .32] };
 // çim boyu: kısa çimde top hızlı kayar ve seker, uzun çimde yavaşlar
 const GRASS = { kisa: { n: 'Kısa', mm: 22, roll: .74, e: 1.1, grip: 1.02 }, orta: { n: 'Orta', mm: 28, roll: 1, e: 1, grip: 1 }, uzun: { n: 'Uzun', mm: 38, roll: 1.42, e: .84, grip: .95 } };
-const ENV = { s: SURF.dry, k: 'dry', wx: 0, wy: 0 };
-function setGround(surf, grass, wind) { const s = SURF[surf] || SURF.dry, g = GRASS[grass] || GRASS.orta; ENV.k = surf; ENV.s = { e: s.e * g.e, mu: s.mu, roll: s.roll * g.roll, grip: s.grip * g.grip }; ENV.wx = wind[0]; ENV.wy = wind[1]; }
+const ENV = { s: SURF.dry, k: 'dry', wx: 0, wy: 0, m: MAG, d: DRAG, sd: .28 };
+function setGround(surf, grass, wind, wth) { const h = AIR[wth] || AIR[{ wet: 'yagmur', snow: 'kar' }[surf]] || AIR.gunes; ENV.m = MAG * h[0]; ENV.d = DRAG * h[1]; ENV.sd = h[2]; const s = SURF[surf] || SURF.dry, g = GRASS[grass] || GRASS.orta; ENV.k = surf; ENV.s = { ...s, e: s.e * g.e, mu: s.mu, roll: s.roll * g.roll, grip: s.grip * g.grip }; ENV.wx = wind[0]; ENV.wy = wind[1]; }
 
 // zemin aşınması: 2 metrelik kareler, 0 sağlam 1 toprak
 class Wear {
@@ -31,28 +34,28 @@ class Wear {
   mean() { let s = 0; for (const v of this.a) s += v; return s / this.a.length; }
 }
 
+// hava kuvveti: direnç hızla değişir (hızlı topta akım kopar, direnç düşer; yavaşlayınca artar), Magnus a = m * (w x v)
+function havaKuvvet(b, dt) {
+  const rx = b.vx - ENV.wx, ry = b.vy - ENV.wy, h = hyp(rx, ry, b.vz), q = h / 12.5, q2 = q * q, k = ENV.d * (.87 + .33 / (1 + q2 * q2)) * h, M = ENV.m;
+  const ax = M * (b.wy * b.vz - b.wz * b.vy) - k * rx, ay = M * (b.wz * b.vx - b.wx * b.vz) - k * ry, az = M * (b.wx * b.vy - b.wy * b.vx) - k * b.vz - GRAV;
+  b.vx += ax * dt; b.vy += ay * dt; b.vz += az * dt; const s = 1 - ENV.sd * dt; b.wx *= s; b.wy *= s; b.wz *= s;
+}
 const newBall = () => ({ x: 0, y: 0, z: BR, vx: 0, vy: 0, vz: 0, wx: 0, wy: 0, wz: 0, inNet: 0, hit: null });
 
 function stepBall(b, dt, ghost) {
   const s = ENV.s, y0 = b.y, v = hyp(b.vx, b.vy, b.vz), air = b.z > BR + .03, wr = WEAR && !air ? WEAR.at(b.x, b.y) : 0;
   b.hit = null;
-  if (air) {
-    const rx = b.vx - ENV.wx, ry = b.vy - ENV.wy, k = DRAG * hyp(rx, ry, b.vz);
-    // Magnus: a = MAG * (w x v)
-    const ax = MAG * (b.wy * b.vz - b.wz * b.vy) - k * rx, ay = MAG * (b.wz * b.vx - b.wx * b.vz) - k * ry, az = MAG * (b.wx * b.vy - b.wy * b.vx) - k * b.vz - GRAV;
-    b.vx += ax * dt; b.vy += ay * dt; b.vz += az * dt;
-    const q = Math.exp(-.28 * dt); b.wx *= q; b.wy *= q; b.wz *= q;
-  } else b.vz -= GRAV * dt;
+  if (air) havaKuvvet(b, dt); else b.vz -= GRAV * dt;
   b.x += b.vx * dt; b.y += b.vy * dt; b.z += b.vz * dt;
   if (b.z <= BR) {
     b.z = BR; const ux = b.vx - BR * b.wy, uy = b.vy + BR * b.wx, u = hyp(ux, uy); let jn;
-    if (b.vz < -.9) { const e = s.e * (1 - wr * .25); jn = (1 + e) * -b.vz; if (b.vz < -3) b.hit = 'ground'; if (wr > .25 && !ghost && b.vz < -2) { const q = wr * -b.vz * .11; b.vx += (Math.random() - .5) * q * 2; b.vy += (Math.random() - .5) * q * 2; } b.vz *= -e; } else { jn = GRAV * dt; b.vz = 0; }
+    if (b.vz < -.9) { const e = s.e * (1 - wr * .25); jn = (1 + e) * -b.vz; if (b.vz < -3) b.hit = 'ground'; if (wr > .25 && !ghost && b.vz < -2) { const q = wr * -b.vz * .11; b.vx += (Math.random() - .5) * q * 2; b.vy += (Math.random() - .5) * q * 2; } b.vz *= -e; b.wz *= 1 - s.mu * .3; } else { jn = GRAV * dt; b.vz = 0; }
     if (u > .001) { const d = Math.min(s.mu * jn, u * .4) / u, dx = -ux * d, dy = -uy * d; b.vx += dx; b.vy += dy; b.wx += 1.5 / BR * dy; b.wy -= 1.5 / BR * dx; }
     if (b.vz === 0) {
       const h = hyp(b.vx, b.vy); if (h > .001) {
-        const n = Math.max(0, h - (s.roll * (1 + wr * .35) + DRAG * h * h) * dt) / h, sw = b.wz * .012 * dt; const x = b.vx * n, y = b.vy * n; b.vx = x - y * sw; b.vy = y + x * sw;
+        const n = Math.max(0, h - (s.roll * (1 + wr * .35) + DRAG * h * h) * dt) / h, sw = b.wz * s.kv * dt; const x = b.vx * n, y = b.vy * n; b.vx = x - y * sw; b.vy = y + x * sw;
       }
-      b.wz *= Math.exp(-1.6 * dt);
+      b.wz *= 1 - s.ds * dt;
     }
   }
   // top çizgiyi direklerin arasından geçtiyse artık içeridedir
@@ -69,8 +72,11 @@ function hitSeg(b, ax, ay, az, bx, by, bz, r, e, vx = 0, vy = 0, vz = 0) {
 }
 const segDist = (b, ax, ay, az, bx, by, bz) => { const dx = bx - ax, dy = by - ay, dz = bz - az, t = clamp(((b.x - ax) * dx + (b.y - ay) * dy + (b.z - az) * dz) / (dx * dx + dy * dy + dz * dz || 1), 0, 1); return hyp(b.x - ax - dx * t, b.y - ay - dy * t, b.z - az - dz * t); };
 // kale direkleri, file ve reklam panoları
+const BAYH = 1.62;
 function frame(b) {
   const s = b.y < 0 ? -1 : 1, Y = s * b.y;
+  // korner direği: esner, topu yavaşlatıp geri gönderir
+  if (Y > L - 1 && Y < L + 1 && b.z < BAYH + BR) { const q = b.x < 0 ? -1 : 1, X = q * b.x; if (X > W - 1 && X < W + 1) { const h = hitSeg(b, q * W, s * L, 0, q * W, s * L, BAYH, .04, .32); if (h > .4) { b.vx *= .82; b.vy *= .82; b.hit = 'bayrak'; b.hv = h; } } }
   if (Y > L - 1 && Math.abs(b.x) < GW + 1 && b.z < GH + 1) {
     let h = 0; for (const e of [-1, 1]) h = Math.max(h, hitSeg(b, e * GW, s * L, 0, e * GW, s * L, GH, POSTR, .62)); h = Math.max(h, hitSeg(b, -GW, s * L, GH, GW, s * L, GH, POSTR, .62));
     if (h > .5) { b.hit = 'post'; b.hv = h; }
@@ -110,11 +116,8 @@ function solveKick(from, to, sp, spin, high, it = 6) {
   }
   return Object.assign(v, { t });
 }
-function stepAir(b, dt) {
-  const rx = b.vx - ENV.wx, ry = b.vy - ENV.wy, k = DRAG * hyp(rx, ry, b.vz), ax = MAG * (b.wy * b.vz - b.wz * b.vy) - k * rx, ay = MAG * (b.wz * b.vx - b.wx * b.vz) - k * ry, az = MAG * (b.wx * b.vy - b.wy * b.vx) - k * b.vz - GRAV;
-  b.vx += ax * dt; b.vy += ay * dt; b.vz += az * dt; b.x += b.vx * dt; b.y += b.vy * dt; b.z += b.vz * dt;
-}
+function stepAir(b, dt) { havaKuvvet(b, dt); b.x += b.vx * dt; b.y += b.vy * dt; b.z += b.vz * dt; }
 // yerden pas: hedefe ve hızıyla varacak çıkış hızı
 const rollSpeed = (d, ve) => Math.sqrt(ve * ve + 2 * ENV.s.roll * d) * (1 + DRAG * d * .9);
 // yana falso ve üst/geri falso: yöne göre dönme ekseni. side>0 top sola kıvrılır, top>0 aşağı dalar
-const makeSpin = (dx, dy, side, top) => { const d = hyp(dx, dy) || 1; return { wx: -dy / d * top, wy: dx / d * top, wz: side }; };
+const makeSpin = (dx, dy, side, top) => { const d = hyp(dx, dy) || 1, k = ENV.s.tut; return { wx: -dy / d * top * k, wy: dx / d * top * k, wz: side * k }; };

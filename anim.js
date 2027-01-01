@@ -283,7 +283,7 @@ gtut|Göğüste tutuş|.12 catch hs o;.16 hold hs fw;.4 hold s o|
 gtutz|Zıplayıp tutuş|.12 up hs o j.3;.18 up jb o j.7;.2 hold hs fw;.4 hold s o|
 gtuty|Yerden tutuş|.12 catchl lu ff;.14 catchl k1 ff;.35 hold k1 fw;.3 hold s o|
 gkap|Üstüne kapanma|.12 catchl hs ff;.18 catchl ly pr2;.6 hold lyb pn;.35 hold k1 fw|
-guz|Alçak uçuş|.08 up gkl ltl;.5 up ly sd;.5 up lyb sd;.35 pln k1 fw|
+guz|Alçak uçuş|.07 gkw gk ltl;.15 wup lyb sd;.3 up ly sd;.56 up lyb sd;.35 pln k1 fw|
 guzo|Orta uçuş|.08 up gkl ltl;.5 up jb sd;.5 up lyb sd;.35 pln k1 fw|
 guzy|Köşeye uçuş|.08 up sq ltl;.5 up r1 sd;.5 up lyb sd;.35 pln k1 fw|
 gcel|Üst direkten çelme|.1 gkw hs o;.2 ov1 jb bbb j.9;.35 sup lyb su;.35 pln sq fw|
@@ -329,7 +329,17 @@ nisan2|Topa bakıp adım sayma|.5 hip s hd;.5 hip s lk;.6 n st1 fw|
 akro|Havada makasla uzaklaştırma|.12 bk hs bb;.16 ww bkO ln j.5;.2 ww bkO2 bb j.3;.3 wdn dzt fw|
 saksaga|Topukla geriden alma|.12 ww cx fw;.14 bkw heel trs;.14 wdn side twl;.12 bk r1 ff|u
 selam|Tribünü selamlama|.3 wav s lk;.25 wav2 s lk;.25 wav s lk;.25 wav2 s hu;.3 n s o|b
-yavas|Topa basıp durma|.14 wdn pa bb @aR-20;.22 hip1 pa lk @aR-20;.14 wdn r1 fw|u`;
+yavas|Topa basıp durma|.14 wdn pa bb @aR-20;.22 hip1 pa lk @aR-20;.14 wdn r1 fw|u
+kayt1|Ayağı kayıp dengede kalma|.1 wup lu bb;.16 ww uz ltl;.18 wup bl fw;.2 wdn st1 o|u
+kayt2|Kayıp eliyle destek alma|.12 ww sld bb;.18 pln k1 ff;.22 pln k1 fw;.2 wdn st1 o|
+kayd1|Ayakları kayıp sırtüstü düşme|.12 wup kf bbb;.18 bkw bi bck j.22;.24 sup bi su;.5 sup lyb su|
+kayd2|Yana kayıp düşme|.12 wup side ltl;.2 pln sld sd;.5 pln sld sd;.4 slp lyb sd|
+kayd3|Dizlerinin üstünde kayma|.12 ww lu ff;.18 pln kw fw;.5 pln kw ff;.3 pln kn bw|
+kalks1|Kayınca ağır doğrulma|.4 itm kn bw;.4 yrk k1 ff;.35 yrk k1 fw;.35 dze dzt dzp;.3 wdn st1 o|
+kalks2|Ellerini silkeleyerek kalkma|.4 sup sit bb;.4 yrk krk ff;.35 yrk k1 fw;.3 clpo st1 hd;.2 clp s hd;.2 n s o|
+gset|Kaleci yaylanıp kurulma|.1 gkr sq gkf;.1 gkw gk gkf j.1;.3 gkr gk gkf|
+gkalk|Topu göğsünde saklayıp kalkma|.25 hold lyb sd;.35 hold k1 ff;.3 hold k1 fw;.3 hold s o|
+gfir|Kaleci çabuk toparlanma|.12 pln lyb sd;.2 pln sq ff;.22 gkr gk gkf|`;
 
 const TEPKI = `ka1|Eller başta|.3 head s bb;1.5 head s hu|miss
 ka2|Yüzünü kapatma|.3 face s hd;1.4 face s hd|miss
@@ -413,6 +423,20 @@ td11|Hoca yardımcıya sarılma|.3 ww st1 o;1.2 hug w fw|coachgoal
 td12|Hoca başını tutma|.35 head s bb;1.3 head s hu|coachsad
 td13|Hoca şişe tekmesi|.25 bkw kb fw;.2 ww kf bb;.8 hip s shk|coachsad
 td14|Hoca çömelme|.4 pry sq fw;1.6 pry sq hd|coachsad
+td15|Hoca ceketini savurma|.25 swg w bb;.2 ww st1 ff;.3 shr s hd;.9 hip s shk|coachsad
+td16|Hoca dizlerinin üstünde haykırma|.2 pump2 hs fw;.25 ww kn bb;1.2 roar kn bbb|coachgoal
+td17|Hoca kollarını açıp itiraz|.25 shr w bb;.5 beg w fw;.25 shr! w bb;.5 beg st1 fw|coachitiraz
+td18|Hoca dördüncü hakeme söylenme|.3 ptf w twl;.35 beg w fw;.3 ptf! w twl;.5 hip s shk|coachitiraz
+td19|Hoca alkışlama|.2 clpo w fw;.16 clp w fw;.2 clpo w fw;.16 clp w fw;.2 clpo w o;.16 clp w fw|coachalk
+td20|Hoca baş parmağını kaldırma|.3 thr s o;.8 ptd s nod;.3 n s o|coachalk
+td21|Hoca kaçan gole dövünme|.14 up jb bb j.25;.2 head hs bb;.7 head kw bbb;.5 face w hd|coachkac
+td22|Hoca ellerini ovuşturma|.2 clp s fw;.2 pry s fw;.2 clp s fw;.2 pry s fw;.4 mic s fw|coachsog
+td23|Hoca arkasını dönüp eliyle yüzünü kapama|.3 face s twl;1 face s hd|coachkac
+td24|Hoca parmaklarıyla diziliş gösterme|.3 cak s o;.4 wav s lk;.3 cak! s o;.4 stp s nod|coach
+td25|Hoca ıslık çalma|.25 mic s o;.5 mic s ff;.4 ptf w fw|coach
+td26|Hoca ileri çıkın işareti|.25 push w fw;.2 itm w ff;.25 push w fw;.2 itm w ff;.3 pt s o|coach
+td27|Hoca sakin olun işareti|.35 pln s o;.35 catchl s o;.35 pln s o;.3 stp s nod|coach
+td28|Hoca yumruğunu çizgiye sallama|.2 roar w ff;.3 fist w fw;.2 roar w ff;.5 fist! w bb|coachgoal
 bk1|Çorap çekme|.4 catchl k1 bw;.8 catchl k1 bw;.3 n s o|idle
 bk2|Saç düzeltme|.35 head s o;.5 head s tl;.3 n s o|idle
 bk3|Omuz ısıtma|.3 ww s o;.3 up s o;.3 bkw s o|idle

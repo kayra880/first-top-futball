@@ -6,12 +6,12 @@ const Net = {
   num: (v, a, b) => (typeof v === 'number' && isFinite(v) ? clamp(v, a, b) : 0),
   async open(code, host) {
     this.close(); const api = await this.load(); if (!api) throw new Error('yok'); const id = ++this.start, ad = 'ftf-' + code.toLowerCase(), room = await (api.p2p ? api.join(ad, host) : api.join(ad)); if (id !== this.start) { room.leave(); return; }
-    this.code = code; this.guest = !host; this.room = room; this.me = { v: 5, n: S.name || 'Oyuncu', side: host ? 0 : 1, host: host ? 1 : 0, go: 0 }; if (host) this.me.cfg = this.cfg; this.offP = room.onPeers(({ peers }) => { this.peers = peers.slice(); this.changed(); }); this.put({});
+    this.code = code; this.guest = !host; this.room = room; this.me = { v: 6, n: S.name || 'Oyuncu', side: host ? 0 : 1, host: host ? 1 : 0, go: 0 }; if (host) this.me.cfg = this.cfg; this.offP = room.onPeers(({ peers }) => { this.peers = peers.slice(); this.changed(); }); this.put({});
   },
   put(p) { if (!this.room) return; Object.assign(this.me, p); try { const r = this.room.presence(this.me); if (r && r.catch) r.catch(() => { }); } catch (e) { } },
   reset() { this.buf = []; this.ev = []; this.q = []; this.qn = this.en = 0; this.seen = -1; this.evSeen = 0; this.off = null; this.tx = 0; this.applied = {}; this.ij = ''; this.lastS = performance.now(); },
   close() { this.start++; this.hid = null; this.msg = ''; if (this.room) { try { if (typeof this.offP === 'function') this.offP(); const r = this.room.leave(); if (r && r.catch) r.catch(() => { }); } catch (e) { } } this.room = null; this.peers = []; G.net = null; this.k = 0; this.played = 0; this.reset(); },
-  list() { const seen = new Set(), L1 = []; for (const p of this.peers) { const d = p.presence; if (d && d.v && d.v !== 5 && !this.eskiS) { this.eskiS = 1; G.toast('Oyun sürümleri farklı', 'Birlikte oynamak için ikiniz de en son sürümü indirin.'); } if (!d || d.v !== 5 || seen.has(p.peer)) continue; seen.add(p.peer); L1.push({ id: p.peer, me: !!p.isMe, n: String(d.n || 'Oyuncu').slice(0, 16), side: d.side ? 1 : 0, host: !!d.host, d }); } return L1; },
+  list() { const seen = new Set(), L1 = []; for (const p of this.peers) { const d = p.presence; if (d && d.v && d.v !== 6 && !this.eskiS) { this.eskiS = 1; G.toast('Oyun sürümleri farklı', 'Birlikte oynamak için ikiniz de en son sürümü indirin.'); } if (!d || d.v !== 6 || seen.has(p.peer)) continue; seen.add(p.peer); L1.push({ id: p.peer, me: !!p.isMe, n: String(d.n || 'Oyuncu').slice(0, 16), side: d.side ? 1 : 0, host: !!d.host, d }); } return L1; },
   hostP() { return this.list().find(p => p.host); }, myId() { const m = this.list().find(p => p.me); return m && m.id; },
   changed() {
     if (this.guest) {
@@ -41,7 +41,7 @@ const Net = {
 
   // ---------- kuran taraf ----------
   enc(d) { const M = G.M, f = v => (v && v.src && v.role ? '#' + M.all.indexOf(v) : typeof v === 'number' ? Math.round(v * 100) / 100 : v && typeof v === 'object' ? (v.p && v.mv !== undefined ? 0 : Object.fromEntries(Object.entries(v).filter(([, x]) => typeof x !== 'object' && typeof x !== 'function').map(([a, x]) => [a, f(x)]))) : v); return d && typeof d === 'object' ? Object.fromEntries(Object.entries(d).map(([a, v]) => [a, f(v)])) : d; },
-  event(k, d) { if (this.guest || ['gain', 'bounce', 'select', 'burst', 'touch', 'heavy', 'slip', 'clear'].includes(k)) return; this.ev.push([++this.en, k, k === 'sub' ? { t: d.t, p: '#' + G.M.all.indexOf(d.p), oi: d.out.id, ii: d.in.id } : this.enc(d)]); if (this.ev.length > 10) this.ev.shift(); },
+  event(k, d) { if (this.guest || ['gain', 'bounce', 'select', 'burst', 'touch', 'heavy', 'bayrak', 'slip', 'clear'].includes(k)) return; this.ev.push([++this.en, k, k === 'sub' ? { t: d.t, p: '#' + G.M.all.indexOf(d.p), oi: d.out.id, ii: d.in.id } : this.enc(d)]); if (this.ev.length > 10) this.ev.shift(); },
   FL: ['sprint', 'contain', 'call', 'rush', 'shield', 'dur'],
   host(dt) {
     const M = G.M, n = this.num, my = this.myId(); for (const p of this.list()) {
