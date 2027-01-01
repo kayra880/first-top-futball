@@ -1,4 +1,4 @@
-// Ses: her şey anında üretilir, dosya yok. Üç ayrı kol: efektler (snd), tribün (tri), menü müziği (mus).
+// Ses: çoğu anında üretilir, ses/ klasöründe iki kayıt var (stad, hoca). Üç ayrı kol: efektler (snd), tribün (tri), menü müziği (mus).
 const Snd = {
   c: null, vol: 1, on: false, base: 0, dan: 0, dt0: 0, apT: 25, sonUi: 0,
   start(vol) {
@@ -15,7 +15,18 @@ const Snd = {
   },
   // ayarlardaki üç ses düzeyi
   ayar() { if (!this.c) return; const T = this.c.currentTime; this.vol = S.set.snd; this.m.gain.setTargetAtTime(S.set.snd, T, .05); this.km.gain.setTargetAtTime(S.set.tri ?? 1, T, .05); },
-  crowd(v, t = .5) { this.lvl = v = Math.min(v, 1.05); if (this.c) { const T = this.c.currentTime; this.lo.gain.setTargetAtTime(v * .62, T, t); this.hi.gain.setTargetAtTime(v * v * .6, T, t); } },
+  crowd(v, t = .5) { this.lvl = v = Math.min(v, 1.05); if (this.c) { const T = this.c.currentTime, k = this.sg ? .55 : 1; this.lo.gain.setTargetAtTime(v * .62 * k, T, t); this.hi.gain.setTargetAtTime(v * v * .6 * k, T, t); if (this.sg) this.sg.gain.setTargetAtTime(this.onc ? 0 : Math.min(1, Math.max(0, (v - .06) * 5.6)) * (.2 + v * .9) * (this.ic ? .15 : 1), T, t); } },
+  // ---------- kayıtlar (ses/ klasörü) ----------
+  kay: {}, sNo: 0,
+  al(ad) { const K = this.kay, c = this.c; if (!c) return Promise.resolve(null); return K[ad] || (K[ad] = fetch('ses/' + ad + '.m4a').then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then(b => c.decodeAudioData(b)).then(b => (K[ad].buf = b)).catch(() => { delete K[ad]; return null; })); },
+  hazir(ad) { return !!(this.c && this.c.state === 'running' && S.set.snd && this.kay[ad] && this.kay[ad].buf); },
+  // tribün kaydından dikişsiz döngü: iki parça uç uca, geçişlerde üst üste biner. 6-9. saniyedeki tek kişilik ses tekrar edip dikkat çekmesin diye dışarıda
+  dongu(b) { const sr = b.sampleRate, P = [[.9, 6.2], [9.4, 17.7]].map(p => p.map(x => Math.round(x * sr))), x = Math.round(.6 * sr), n = P.reduce((a, p) => a + p[1] - p[0] - x, 0), o = this.c.createBuffer(b.numberOfChannels, n, sr); for (let ch = 0; ch < b.numberOfChannels; ch++) { const d = b.getChannelData(ch), q = o.getChannelData(ch); let w = 0; for (const [s, e] of P) { const k = e - s; for (let i = 0; i < k; i++) q[(w + i) % n] += (d[s + i] || 0) * (i < x ? Math.sin(i / x * Math.PI / 2) : i >= k - x ? Math.cos((i - k + x) / x * Math.PI / 2) : 1); w += k - x; } } return o; },
+  // maç başlarken: gir() doğruysa takımlar sahaya çıkarken kaydın tamamı çalar, sonra maç boyu döngü sürer
+  async stad(gir) { this.onBit(.3); const no = ++this.sNo, b = await this.al('stad'); if (!b || no !== this.sNo) return; const c = this.c, T = c.currentTime; if (!this.sg) { const s = c.createBufferSource(), g = c.createGain(); g.gain.value = 0; s.buffer = this.dongu(b); s.loop = true; s.connect(g); g.connect(this.km); s.start(); this.sg = g; } if (gir && gir()) { const s = c.createBufferSource(), g = c.createGain(); s.buffer = b; g.gain.setValueAtTime(0, T); g.gain.linearRampToValueAtTime(.85, T + 1); s.connect(g); g.connect(this.km); s.start(T, .64, 17.2); const o = this.onc = { s, g }; s.onended = () => this.onc === o && this.onBit(); } this.crowd(this.lvl || 0, .6); },
+  onBit(t = 2) { const o = this.onc; if (!o) return; this.onc = null; const T = this.c.currentTime, v = o.g.gain.value; o.s.onended = null; o.g.gain.cancelScheduledValues(T); o.g.gain.setValueAtTime(v, T); o.g.gain.linearRampToValueAtTime(0, T + t); try { o.s.stop(T + t + .05); } catch (e) { } this.crowd(this.lvl || 0, t / 3); },
+  // konuşma kaydı, biraz oda yankısıyla. Durduran işlevi döndürür
+  oynat(ad, bas, sure) { const c = this.c, b = this.kay[ad].buf, T = c.currentTime, s = c.createBufferSource(), g = c.createGain(), w = c.createGain(); s.buffer = b; g.gain.value = 1; w.gain.value = .22; s.connect(g); g.connect(this.m); g.connect(w); w.connect(this.bus); s.start(T, bas, sure); let dur = 0; s.onended = () => { dur = 1; g.disconnect(); w.disconnect(); }; return () => { if (dur) return; dur = 1; const t = c.currentTime; g.gain.setTargetAtTime(0, t, .05); s.stop(t + .3); }; },
   surge(v, d = 1.4, a = .12) { this.crowd(v, a); this.sgT = (this.c ? this.c.currentTime : 0) + d; },
   weather(w) { this.hava = w; if (!this.c) return; const T = this.c.currentTime; this.rain.gain.setTargetAtTime(w === 'yagmur' ? .014 : 0, T, .8); this.wind.gain.setTargetAtTime(w === 'kar' ? .2 : w === 'firtina' ? .28 : 0, T, .8); },
   tone(f, t, v, type = 'sine', f2 = f, at = 0, bus = this.m) { if (!this.c) return; const c = this.c, o = c.createOscillator(), g = c.createGain(), T = c.currentTime + at; o.type = type; o.frequency.setValueAtTime(f, T); o.frequency.exponentialRampToValueAtTime(Math.max(20, f2), T + t); g.gain.setValueAtTime(.0001, T); g.gain.linearRampToValueAtTime(v, T + .003); g.gain.exponentialRampToValueAtTime(.0008, T + t); o.connect(g); g.connect(bus || this.m); o.start(T); o.stop(T + t + .02); },
@@ -38,7 +49,7 @@ const Snd = {
   goal(ev = 1) { if (!this.c) return; if (ev) { this.roar(0, .22, 5.2, .85, 1.1); this.roar(.4, 1, 6.5, .42, .9); this.applause(1.4, 7, .38); } else { this.roar(0, .3, 2.6, .26, 1.15); this.crowd(.1, .4); } },
   // maç boyunca: uğultu, topun kaleye yakınlığıyla yükselir; ara sıra kısa bir alkış
   tick(dt, tehlike) { if (!this.c) return 0; this.dan += (tehlike - this.dan) * Math.min(1, dt * 1.6); if ((this.dt0 -= dt) < 0) { this.dt0 = .3; if (this.c.currentTime > (this.sgT || 0)) this.crowd(this.base + this.dan * .34, .45); } if ((this.apT -= dt) < 0) { this.apT = 40 + Math.random() * 45; if (this.dan > .25) { this.applause(0, 3.4, .13); return 1; } this.apT = 6; } return 0; },
-  sus() { this.base = 0; this.sgT = 0; this.crowd(0, .3); this.weather(''); }
+  sus() { this.sNo++; this.onBit(.4); this.base = 0; this.sgT = 0; this.crowd(0, .3); this.weather(''); }
 };
 
 // ---------- menü müziği ----------

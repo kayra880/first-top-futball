@@ -57,6 +57,7 @@ Sonra tarayıcıda `http://localhost:8765` adresini aç.
 | `takvim.js` | Takvim, gün gün simülasyon, yönetim kurulu |
 | `kol.js` | Oyun koluyla menü |
 | `milli.js` | Milli takımlar ve turnuvalar |
+| `ses/` | Tribün ve teknik direktör ses kayıtları |
 | `d/` | Kulüp, oyuncu ve sezon verileri |
 
 ## Haklar
