@@ -19,11 +19,12 @@ class Cam {
 }
 
 // ---------- iskelet ----------
-const BN = { hip: 0, spine: 1, chest: 2, head: 3, uL: 4, fL: 5, uR: 6, fR: 7, tL: 8, sL: 9, aL: 10, tR: 11, sR: 12, aR: 13 };
-const BPAR = [-1, 0, 1, 2, 2, 4, 2, 6, 0, 8, 9, 0, 11, 12];
-const BJ = [[0, .93, 0], [0, 1.05, 0], [0, 1.22, 0], [0, 1.5, 0], [.185, 1.41, 0], [.214, 1.13, 0], [-.185, 1.41, 0], [-.214, 1.13, 0], [.09, .9, 0], [.092, .5, 0], [.092, .09, 0], [-.09, .9, 0], [-.092, .5, 0], [-.092, .09, 0]];
+// 14 ve 15 eller
+const BN = { hip: 0, spine: 1, chest: 2, head: 3, uL: 4, fL: 5, uR: 6, fR: 7, tL: 8, sL: 9, aL: 10, tR: 11, sR: 12, aR: 13, eL: 14, eR: 15 };
+const BPAR = [-1, 0, 1, 2, 2, 4, 2, 6, 0, 8, 9, 0, 11, 12, 5, 7];
+const BJ = [[0, .93, 0], [0, 1.05, 0], [0, 1.22, 0], [0, 1.5, 0], [.185, 1.41, 0], [.214, 1.13, 0], [-.185, 1.41, 0], [-.214, 1.13, 0], [.09, .9, 0], [.092, .5, 0], [.092, .09, 0], [-.09, .9, 0], [-.092, .5, 0], [-.092, .09, 0], [.214, .84, 0], [-.214, .84, 0]];
 const BOFF = BJ.map((j, i) => (i ? j.map((v, k) => v - BJ[BPAR[i]][k]) : j));
-const BM = new Float64Array(14 * 9), BP = new Float64Array(14 * 3), RL = new Float64Array(9);
+const BM = new Float64Array(16 * 9), BP = new Float64Array(16 * 3), RL = new Float64Array(9);
 function eul(x, y, z, yxz) {
   const a = Math.cos(x), b = Math.sin(x), c = Math.cos(y), d = Math.sin(y), e = Math.cos(z), f = Math.sin(z), m = RL;
   if (yxz) { m[0] = c * e + d * f * b; m[1] = d * e * b - c * f; m[2] = a * d; m[3] = a * f; m[4] = a * e; m[5] = -b; m[6] = c * f * b - d * e; m[7] = d * f + c * e * b; m[8] = a * c; }
@@ -34,41 +35,59 @@ function bone(i, x, y, z) {
   for (let r = 0; r < 3; r++) { const A = BM[p + r * 3], B = BM[p + r * 3 + 1], C = BM[p + r * 3 + 2]; BM[o + r * 3] = A * R[0] + B * R[3] + C * R[6]; BM[o + r * 3 + 1] = A * R[1] + B * R[4] + C * R[7]; BM[o + r * 3 + 2] = A * R[2] + B * R[5] + C * R[8]; BP[q + r] = BP[w + r] + A * f[0] + B * f[1] + C * f[2]; }
 }
 // çizim noktaları: [kemik, x, y, z]
-const PT = { hip: 0, chT: 1, hd: 2, shL: 3, shR: 4, elL: 5, elR: 6, wrL: 7, wrR: 8, thL: 9, thR: 10, knL: 11, knR: 12, anL: 13, anR: 14, toL: 15, toR: 16, heL: 17, heR: 18, waL: 19, waR: 20, chC: 21, hdF: 22, hdU: 23, chF: 24, hdS: 25 };
-const PD = [[0, 0, -.02, 0], [2, 0, .25, 0], [3, 0, .165, .012], [4, 0, 0, 0], [6, 0, 0, 0], [5, 0, 0, 0], [7, 0, 0, 0], [5, 0, -.29, 0], [7, 0, -.29, 0], [8, 0, 0, 0], [11, 0, 0, 0], [9, 0, 0, 0], [12, 0, 0, 0], [10, 0, 0, 0], [13, 0, 0, 0], [10, 0, -.05, .16], [13, 0, -.05, .16], [10, 0, -.05, -.045], [13, 0, -.05, -.045], [0, .115, .0, 0], [0, -.115, .0, 0], [2, 0, .08, 0], [3, 0, .165, 1.012], [3, 0, 1.165, .012], [2, 0, .08, 1], [3, 1, .165, .012]];
-const NP = PD.length, LOWR = [.12, 0, .13, 0, 0, .045, .045, .04, .04, 0, 0, .06, .06, .05, .05, .03, .03, .03, .03, 0, 0, .13, 0, 0, 0, 0];
+const PT = { hip: 0, chT: 1, hd: 2, shL: 3, shR: 4, elL: 5, elR: 6, wrL: 7, wrR: 8, thL: 9, thR: 10, knL: 11, knR: 12, anL: 13, anR: 14, toL: 15, toR: 16, heL: 17, heR: 18, waL: 19, waR: 20, chC: 21, hdF: 22, hdU: 23, chF: 24, hdS: 25, haL: 26, haR: 27 };
+const PD = [[0, 0, -.02, 0], [2, 0, .25, 0], [3, 0, .165, .012], [4, 0, 0, 0], [6, 0, 0, 0], [5, 0, 0, 0], [7, 0, 0, 0], [5, 0, -.29, 0], [7, 0, -.29, 0], [8, 0, 0, 0], [11, 0, 0, 0], [9, 0, 0, 0], [12, 0, 0, 0], [10, 0, 0, 0], [13, 0, 0, 0], [10, 0, -.05, .16], [13, 0, -.05, .16], [10, 0, -.05, -.045], [13, 0, -.05, -.045], [0, .115, .0, 0], [0, -.115, .0, 0], [2, 0, .08, 0], [3, 0, .165, 1.012], [3, 0, 1.165, .012], [2, 0, .08, 1], [3, 1, .165, .012], [14, 0, -.1, 0], [15, 0, -.1, 0]];
+const NP = PD.length, LOWR = [.12, 0, .13, 0, 0, .045, .045, .04, .04, 0, 0, .06, .06, .05, .05, .03, .03, .03, .03, 0, 0, .13, 0, 0, 0, 0, .03, .03];
 
-function mirror(T) { for (let i = 0; i < 3; i++) { let a = T[i]; T[i] = T[3 + i]; T[3 + i] = a; a = T[6 + i]; T[6 + i] = T[9 + i]; T[9 + i] = a; } for (const i of [13, 14, 16, 17, 19]) T[i] = -T[i]; }
+function mirror(T) { for (let i = 0; i < 3; i++) { let a = T[i]; T[i] = T[3 + i]; T[3 + i] = a; a = T[6 + i]; T[6 + i] = T[9 + i]; T[9 + i] = a; } for (const [i, j] of CIFT) { const a = T[i]; T[i] = T[j]; T[j] = a; } for (const i of [13, 14, 16, 17, 19, 21]) T[i] = -T[i]; }
+const CIFT = [[22, 24], [23, 25], [26, 28], [27, 29], [30, 31]];
 
 const SKIN = ['#f3cfb0', '#e8b88f', '#d29a6c', '#a86f47', '#7a4a2c', '#54321f'], dkSkin = {}, dkOf = c => dkSkin[c] || (dkSkin[c] = shade(c, -.2)), ltOf = c => dkSkin['+' + c] || (dkSkin['+' + c] = shade(c, .16));
 const ptNum = {};
 
+// oyuncunun kendine has koşusu: adım boyu, kol savurma, dirsek, öne eğim, topuk, ayak açısı
+function tarz(p) { const R = seeded((p.name || '') + 'koşu'); return { adim: .93 + R() * .15, kol: .78 + R() * .5, dirsek: 1.05 + R() * .45, egim: -.03 + R() * .1, topuk: .86 + R() * .3, omuz: R() * .14, ayak: -.05 + R() * .16 }; }
+
 class Figure {
   // p: motor oyuncusu, kit: {c1,c2,c3,sock,pat,...}, lk: görünüş, gk: eldivenli mi
   constructor(p, kit, lk, gk) {
-    this.p = p; this.kit = kit; this.lk = lk; this.gk = gk; this.cur = new Float32Array(CH); this.cur.set(ZERO); this.tg = new Float32Array(CH); this.lo = new Float32Array(CH); this.ph = Math.random() * 6; this.idle = Math.random() * 9; this.foot = 0; this.hy = 0; this.P = new Float32Array(NP * 3); this.G = new Float32Array(NP * 3); this.sc = FIGS * (lk.h || 181) / 181; this.wd = lk.w || 1; this.vis = true; this.vf = p.face || 0; this.af = this.al = 0; this.setKit(kit);
+    this.p = p; this.kit = kit; this.lk = lk; this.gk = gk; this.cur = new Float32Array(CH); this.cur.set(ZERO); this.tg = new Float32Array(CH); this.lo = new Float32Array(CH); this.ph = Math.random() * 6; this.idle = Math.random() * 9; this.foot = 0; this.hy = 0; this.ek = new Float32Array(6); this.tz = tarz(p); this.yor = 0; this.P = new Float32Array(NP * 3); this.G = new Float32Array(NP * 3); this.sc = FIGS * (lk.h || 181) / 181; this.wd = lk.w || 1; this.vis = true; this.vf = p.face || 0; this.af = this.al = 0; this.setKit(kit);
   }
   setKit(k) { const w = luma(k.c1), s = ['stripes', 'half', 'hoops', 'check'].includes(k.pat); this.kit = k; this.ink = k.ink || (s ? (w + luma(k.c2) > 1.1 ? '#101418' : '#ffffff') : w > .55 ? (luma(k.c2) < .5 ? k.c2 : '#14203a') : luma(k.c2) > .5 ? k.c2 : '#ffffff'); this.inkE = luma(this.ink) > .5 ? 'rgba(0,0,0,.6)' : 'rgba(255,255,255,.75)'; this.d1 = shade(k.c1, -.2); this.sh = k.c3 || k.c1; this.shd = shade(this.sh, -.18); this.sk = k.sock || k.c1; this.sl = k.pat === 'sleeve' ? k.c2 : k.c1; }
   // yürüme ve koşu döngüsü hızdan üretilir
   loco(dt, v) {
     const p = this.p, L1 = this.lo, k = clamp(v / 9, 0, 1), dir = Math.atan2(p.vy, p.vx) - this.vf, fw = v > .4 ? Math.cos(dir) : 1, sd = v > .4 ? Math.sin(dir) : 0; this.idle += dt; const ph0 = this.ph; this.ph += v * dt / (1.55 + v * .24) * TAU * (fw < -.3 ? -1 : 1);
-    if (Math.floor(ph0 / Math.PI) !== Math.floor(this.ph / Math.PI)) this.foot = 1; L1.set(ZERO); const on = clamp(v / 1.6, 0, 1), A = (.3 + .62 * k) * on, st = 1 - (p.st ?? 1);
+    if (Math.floor(ph0 / Math.PI) !== Math.floor(this.ph / Math.PI)) this.foot = 1; L1.set(ZERO); const Z = this.tz, on = clamp(v / 1.6, 0, 1), ym = clamp((.74 - (p.st ?? 1)) * 2.1, 0, 1); this.yor += (Math.min(1, ym + (p.gas ? .35 : 0)) - this.yor) * Math.min(1, dt * 1.5); const Y = this.yor, A = (.3 + .62 * k) * on * Z.adim * (1 - Y * .14), sk = p.inj ? (p.inj > 1 ? 1 : .5) : 0;
     if (dt > 0) { const q = 1 - Math.exp(-9 * dt), ax = (p.vx - (this.lvx ?? p.vx)) / dt, ay = (p.vy - (this.lvy ?? p.vy)) / dt, c = Math.cos(this.vf), s = Math.sin(this.vf), m = p.slide > 0 || p.down > 0 ? 0 : 1; this.lvx = p.vx; this.lvy = p.vy; this.af += (clamp(ax * c + ay * s, -30, 30) * m - this.af) * q; this.al += (clamp(ay * c - ax * s, -30, 30) * m - this.al) * q; }
-    for (const i of [0, 1]) { const f = this.ph + i * Math.PI, s = Math.sin(f), c = Math.cos(f), leg = 6 + i * 3, arm = i * 3; L1[leg] = -A * s * (s > 0 ? 1.1 : .74) * Math.max(.35, Math.abs(fw)) - .13 * k * on; L1[leg + 1] = .07 + (i ? -1 : 1) * sd * A * .5 * s + (1 - on) * .06; L1[leg + 2] = .07 + (.3 + 1.6 * k) * Math.max(0, Math.cos(f + .42)) ** 1.25 * on + (.1 + .14 * Math.max(0, -c)) * k; L1[arm] = .07 + A * 1.05 * s - .1 * k; L1[arm + 1] = .16 + .1 * k; L1[arm + 2] = .25 + (1.3 - .3 * s) * k * on; }
-    // yorulunca nefes nefese kalır, öne eğilir
-    const br = Math.sin(this.idle * (1.7 + st * 3)) * (1 - on); L1[12] = .02 + .13 * k * fw + st * .1 + clamp(this.af * .0125, -.26, .3); L1[13] = -sd * .08 * k - clamp(this.al * .0155, -.34, .34) * on; L1[14] = -Math.sin(this.ph) * .09 * k; L1[15] = .03 + br * (.02 + st * .07) + .06 * k + st * .16 * (1 - on); L1[16] = Math.sin(this.ph) * .16 * on; L1[17] = Math.sin(this.idle * .6) * .02 * (1 - on); L1[18] = -.14 * k; L1[20] = Math.abs(Math.cos(this.ph)) * (.02 + .085 * k) * on; return L1;
+    const yan = Math.abs(sd) * on * (1 - k * .5);
+    for (const i of [0, 1]) {
+      const f = this.ph + i * Math.PI, s = Math.sin(f), c = Math.cos(f), leg = 6 + i * 3, arm = i * 3, ank = 22 + i * 2, el = 26 + i * 2, bad = sk && i === p.sakB ? sk : 0, a = A * (1 - bad * .42);
+      L1[leg] = -a * s * (s > 0 ? 1.1 : .74) * Math.max(.35, Math.abs(fw)) - .13 * k * on - yan * .22; L1[leg + 1] = .07 + (i ? -1 : 1) * sd * a * .5 * s + (1 - on) * .06 + yan * .16; L1[leg + 2] = .07 + (.3 + 1.6 * k * Z.topuk) * Math.max(0, Math.cos(f + .42)) ** 1.25 * on * (1 - bad * .5) + (.1 + .14 * Math.max(0, -c)) * k + yan * .42 + Y * .1;
+      // ayak: topukla iner, düz basar, parmak ucuyla iter, havada toparlanır
+      L1[ank] = on * (-.3 * Math.max(0, s) * (c < 0 ? 1 : .5) + (.34 + .5 * k) * Math.max(0, -s) ** 1.6 * (1 - bad * .6)); L1[ank + 1] = .14 + .05 * on * Math.max(0, -s) + Z.ayak; L1[30 + i] = on * .1 * Math.max(0, c);
+      // kol: dirsek önde kapanır, arkada açılır; bilek koldan geç gelir
+      L1[arm] = .07 + A * 1.05 * s * Z.kol * (1 - Y * .28) - .1 * k; L1[arm + 1] = .16 + .1 * k + Z.omuz + yan * .55 - .12 * Math.max(0, -s) * k; L1[arm + 2] = .25 + (Z.dirsek - .34 * s) * k * on * (1 - Y * .3) + yan * .5; L1[el] = .14 + .3 * Math.sin(f - .9) * k + Y * .25; L1[el + 1] = .12 + .2 * Math.sin(f - 1.1) * k;
+    }
+    // gövde: yorulunca öne çöker, omuzlar kalkıp iner, baş düşer, adım sağa sola savrulur. Sakat ayakta topallar
+    const br = Math.sin(this.idle * (1.7 + Y * 3.6)), dur = 1 - on, ag = Math.sin(this.idle * .31 + Z.adim * 9) * dur, kuru = sk ? Math.max(0, Math.sin(this.ph + (p.sakB ? 0 : Math.PI) + .6)) * sk * on : 0;
+    L1[12] = .02 + (.13 * k + Z.egim * on) * fw + Y * (.05 + .09 * on) + clamp(this.af * .0135, -.3, .34) + yan * .1; L1[13] = -sd * .08 * k - clamp(this.al * .0175, -.38, .38) * on + Math.sin(this.ph) * (.018 + Y * .045) * on + ag * .035 + kuru * .2 * (p.sakB ? -1 : 1); L1[14] = -Math.sin(this.ph) * .1 * k;
+    L1[15] = .03 + br * (.018 + Y * .075) * (dur + Y * .35) + .06 * k + Y * .13 + kuru * .12; L1[16] = Math.sin(this.ph) * .19 * on; L1[17] = Math.sin(this.idle * .6) * .02 * dur - ag * .05; L1[18] = -.14 * k + Y * .2 + br * Y * .1 + Math.cos(this.ph * 2) * .025 * k; L1[21] = -L1[13] * .6 - L1[17] * .4; L1[0] += br * Y * .05 * dur; L1[3] += br * Y * .05 * dur; if (dur > .5) { L1[ag > 0 ? 8 : 11] += Math.abs(ag) * .2; L1[ag > 0 ? 6 : 9] -= Math.abs(ag) * .1; }
+    L1[20] = Math.abs(Math.cos(this.ph)) * (.02 + .085 * k) * on * (1 - Y * .35) * (1 - sk * .5); return L1;
   }
   update(dt, look) {
     const p = this.p, v = hyp(p.vx, p.vy); { const d = adiff(p.face, this.vf), h = p.dv || Math.abs(d) > 2.6 && v < 1 ? 60 : p.an && CLIP[p.an].kind === 'hareket' ? 26 : 15; this.vf = dt > 0 ? this.vf + d * (1 - Math.exp(-h * dt)) : p.face; }
     const T = this.tg, L1 = this.loco(dt, p.slide > 0 ? 0 : v), c = p.an && CLIP[p.an]; let kk = 16;
-    if (c) { sample(c, Math.max(0, p.at), T); if (p.am) mirror(T); const up = c.up && v > 2.5 && c.K[1] ? clamp(1 - (p.at - c.K[1].t) * 5, 0, 1) : 1, end = c.loop < 0 && c.up ? clamp((c.T - p.at) * 7, 0, 1) : 1; if (c.mv && c.loop >= 0 && v > 2 && Math.abs(c.mv) > 2) for (let i = 6; i < 12; i++) T[i] = L1[i]; for (let i = 0; i < CH; i++) { const w = (i > 5 && i < 12 || i === 20 ? up : 1) * end; T[i] = L1[i] + (T[i] - L1[i]) * w; } kk = c.kind === 'hareket' ? 30 : 20; } else T.set(L1);
+    if (c) { sample(c, Math.max(0, p.at), T); if (p.am) mirror(T); const up = c.up && v > 2.5 && c.K[1] ? clamp(1 - (p.at - c.K[1].t) * 5, 0, 1) : 1, end = c.loop < 0 && c.up ? clamp((c.T - p.at) * 7, 0, 1) : 1; if (c.ust ? v > .4 : c.mv && c.loop >= 0 && v > 2 && Math.abs(c.mv) > 2) { for (let i = 6; i < 12; i++) T[i] = L1[i]; for (const i of [22, 23, 24, 25, 30, 31]) T[i] = L1[i]; T[20] = L1[20]; if (c.ust) for (let i = 12; i < 17; i++) T[i] = L1[i]; } for (let i = 0; i < CH; i++) { const w = (i > 5 && i < 12 || i === 20 || i > 21 && i < 26 || i > 29 ? up : 1) * end; T[i] = L1[i] + (T[i] - L1[i]) * w; } kk = c.kind === 'hareket' ? 30 : 20; } else T.set(L1);
     const C = this.cur, k = dt > 0 ? 1 - Math.exp(-kk * dt) : 0; for (let i = 12; i < 15; i++) { const d = T[i] - C[i]; if (Math.abs(d) > Math.PI) C[i] += TAU * Math.round(d / TAU); } for (let i = 0; i < CH; i++) C[i] += (T[i] - C[i]) * k;
     if (p.tilt > .05 && dt > 0) { const q = 1 - Math.exp(-34 * dt), m = p.tilt > 1 ? 1 : p.tilt; for (let i = 0; i < 6; i++) C[i] += ([-3, .12, .1][i % 3] - C[i]) * q; C[13] = (p.am ? -1 : 1) * p.tilt; C[12] *= 1 - q; C[14] *= 1 - q; C[20] = 0; for (const i of [15, 16, 17]) C[i] *= 1 - q * m; }
     let hy = C[19]; this.hx = C[18]; if (look && !(c && c.kind !== 'hareket') && Math.abs(C[12]) < .6 && Math.abs(C[13]) < .5) { let a = Math.atan2(look.y - p.y, look.x - p.x) - this.vf; while (a > Math.PI) a -= TAU; while (a < -Math.PI) a += TAU; if (Math.abs(a) < 1.9) hy += clamp(a, -1.1, 1.1) * .8; this.hx += clamp(.32 - hyp(look.x - p.x, look.y - p.y) * .02, 0, .32); } this.hy += (hy - this.hy) * .2;
+    // uçlar gövdeden geç gelir: el bileği ve baş, kol ve gövde hızına göre savrulup geri oturur
+    if (dt > 0) { const X = this.ek, q = 1 - Math.exp(-15 * dt), g = this.on || (this.on = new Float32Array(4)), w = (i, v, s, m) => { const d = clamp((v - g[i]) / dt * s, -m, m); g[i] = v; X[i] += (d - X[i]) * q; }; w(0, C[0] - C[2], .035, .6); w(1, C[3] - C[5], .035, .6); w(2, C[12] + C[15], -.03, .22); w(3, C[13] + C[17], -.05, .25); }
   }
   // iskeleti çöz, sahadaki noktaları G'ye yaz (x, y, z metre)
   pose() {
-    const C = this.cur, p = this.p, G = this.G; bone(0, C[12], C[14], C[13]); bone(1, C[15] * .45, C[16] * .5, C[17] * .45); bone(2, C[15] * .55, C[16] * .5, C[17] * .55); bone(3, this.hx || 0, this.hy, 0); bone(4, C[0], 0, C[1]); bone(5, -C[2], 0, 0); bone(6, C[3], 0, -C[4]); bone(7, -C[5], 0, 0); bone(8, C[6], 0, C[7]); bone(9, C[8], 0, 0); bone(10, clamp(-(C[6] + C[8] + C[12]) * .8, -.7, .55), 0, 0); bone(11, C[9], 0, -C[10]); bone(12, C[11], 0, 0); bone(13, clamp(-(C[9] + C[11] + C[12]) * .8, -.7, .55), 0, 0);
+    const C = this.cur, p = this.p, G = this.G; bone(0, C[12], C[14], C[13]); bone(1, C[15] * .45, C[16] * .5, C[17] * .45); bone(2, C[15] * .55, C[16] * .5, C[17] * .55); const X = this.ek, hz = Math.max(0, 1 - (p.z || 0) * 3); bone(3, (this.hx || 0) + X[2], this.hy, C[21] + X[3]); bone(4, C[0], 0, C[1]); bone(5, -C[2], 0, 0); bone(6, C[3], 0, -C[4]); bone(7, -C[5], 0, 0); bone(14, -C[27] - X[0] * .5, 0, -C[26] - X[0]); bone(15, -C[29] - X[1] * .5, 0, C[28] + X[1]);
+    bone(8, C[6], C[30], C[7]); bone(9, C[8], 0, 0); bone(10, clamp(clamp(-(C[6] + C[8] + C[12]) * .8, -.7, .55) * (.35 + .65 * hz) + C[22], -.95, 1.05), C[23], 0); bone(11, C[9], -C[31], -C[10]); bone(12, C[11], 0, 0); bone(13, clamp(clamp(-(C[9] + C[11] + C[12]) * .8, -.7, .55) * (.35 + .65 * hz) + C[24], -.95, 1.05), -C[25], 0);
     let lo = 9; for (let i = 0; i < NP; i++) { const q = PD[i], o = q[0] * 9, w = q[0] * 3, x = q[1], y = q[2], z = q[3]; G[i * 3] = BP[w] + BM[o] * x + BM[o + 1] * y + BM[o + 2] * z; const Y = G[i * 3 + 1] = BP[w + 1] + BM[o + 3] * x + BM[o + 4] * y + BM[o + 5] * z; G[i * 3 + 2] = BP[w + 2] + BM[o + 6] * x + BM[o + 7] * y + BM[o + 8] * z; if (LOWR[i] && Y - LOWR[i] < lo) lo = Y - LOWR[i]; }
     const t = this.vf + Math.PI / 2, c = Math.cos(t), s = Math.sin(t), k = this.sc * (this.fs || 1), dz = -lo + C[20] + (p.z || 0) / this.sc; for (let i = 0; i < NP; i++) { const x = G[i * 3], y = G[i * 3 + 1], z = G[i * 3 + 2]; G[i * 3] = p.x + (x * c + z * s) * k; G[i * 3 + 1] = p.y + (x * s - z * c) * k; G[i * 3 + 2] = (y + dz) * k; }
   }
@@ -96,7 +115,7 @@ class Figure {
   }
   arm(g, s, u, big) {
     const a = 3 + s, e = 5 + s, h = 7 + s, sk = this.lk.skin, K = this.kit; this.seg(g, a, e, .5, 1, u * .082, this.long || this.gk ? this.sl : sk); this.seg(g, e, h, 0, .88, u * .076, this.gk || this.long ? this.sl : sk); this.seg(g, a, e, 0, .66, u * .118, this.sl, 'round'); if (big) { this.seg(g, a, e, .64, .74, u * .124, K.c2, 'butt'); if (this.p.cap && !s) this.seg(g, a, e, .34, .56, u * .126, '#ffd21f', 'butt'); }
-    const P = this.P; g.fillStyle = this.gk ? '#f3f6f8' : sk; g.beginPath(); g.arc(P[h * 3], P[h * 3 + 1], u * (this.gk ? .068 : .046), 0, TAU); g.fill(); if (this.gk && big) { g.strokeStyle = K.c2; g.lineWidth = u * .018; g.stroke(); }
+    const P = this.P, t = 26 + s, ec = this.gk ? '#f3f6f8' : sk; if (big) { this.seg(g, h, t, 0, .9, u * (this.gk ? .11 : .066), ec); const X = P[h * 3], Y = P[h * 3 + 1], dx = P[t * 3] - X, dy = P[t * 3 + 1] - Y; g.lineWidth = u * (this.gk ? .05 : .03); g.beginPath(); g.moveTo(X + dx * .2, Y + dy * .2); g.lineTo(X + dx * .6 - dy * .45 * (s ? 1 : -1), Y + dy * .6 + dx * .45 * (s ? 1 : -1)); g.stroke(); } g.fillStyle = ec; g.beginPath(); g.arc((P[h * 3] + P[t * 3]) / 2, (P[h * 3 + 1] + P[t * 3 + 1]) / 2, u * (this.gk ? .068 : .044), 0, TAU); g.fill(); if (this.gk && big) { g.strokeStyle = K.c2; g.lineWidth = u * .018; g.stroke(); }
   }
   torso(g, u, w, big, side) {
     const P = this.P, K = this.kit, A = [P[9], P[10]], B = [P[12], P[13]], C = [P[60], P[61]], D = [P[57], P[58]], q = (a, b) => { const X0 = lerp(A[0], B[0], a), Y0 = lerp(A[1], B[1], a), X1 = lerp(D[0], C[0], a), Y1 = lerp(D[1], C[1], a); return [lerp(X0, X1, b), lerp(Y0, Y1, b)]; }, quad = (u0, v0, u1, v1, u2, v2, u3, v3) => { let p = q(u0, v0); g.moveTo(p[0], p[1]); p = q(u1, v1); g.lineTo(p[0], p[1]); p = q(u2, v2); g.lineTo(p[0], p[1]); p = q(u3, v3); g.lineTo(p[0], p[1]); g.closePath(); }, box = (a, b, c, d) => quad(a, b, c, b, c, d, a, d);
@@ -149,5 +168,5 @@ for (const x of `Lionel Messi 1 8 1 h|Cristiano Ronaldo 1 7 0 e|Neymar 2 7 1 e|K
 function lookOf(p) {
   const R = seeded((p.full || p.n || '') + 'g'), o = LOOK[norm(p.full || p.n || '')], g = NATSKIN[NATG[p.nat] || 'a'], sk = o ? o[0] : g[(R() * g.length) | 0], dark = sk > 3, hair = o ? o[1] : dark ? pick2(R, [1, 1, 7, 3, 6, 0, 2, 7]) : pick2(R, [0, 8, 0, 7, 3, 8, 0, 4, 1, 5]);
   const col = o && o[3] || (dark ? '#17100c' : NATG[p.nat] === 'f' ? '#15110f' : pick2(R, ['#1d1512', '#2b1b12', '#3b2417', '#4a2f1c', '#6a4526', '#a07a45', '#20140e']));
-  return { skin: SKIN[sk], sk, hair, col, beard: o ? o[2] : R() < .38 ? 1 : 0, boot: pick2(R, ['#f4f4f4', '#ff4d2e', '#d8ff3a', '#17191f', '#28c3ff', '#ff3fa4']), h: p.h || 176 + R() * 14, w: .94 + R() * .14 };
+  return { skin: SKIN[sk], sk, hair, col, beard: o ? o[2] : R() < .38 ? 1 : 0, boot: pick2(R, ['#f4f4f4', '#ff4d2e', '#d8ff3a', '#17191f', '#28c3ff', '#ff3fa4']), h: p.h || ({ K: 186, D: 181, F: 177 }[p.pos] || 173) + R() * 12, w: .94 + R() * .14 };
 }

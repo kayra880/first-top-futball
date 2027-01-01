@@ -10,16 +10,17 @@ const ARM = {
   wav: [4, 9, 16, -150, 40, 34], wav2: [4, 9, 16, -150, 8, 60], hug: [-74, 34, 38], beg: [-62, 28, 64], cuf: [40, -14, 62], roar: [-60, 52, 96], mic: [4, 9, 16, -62, -8, 128], card: [4, 9, 16, -168, 8, 0], trn: [-20, 14, 88, -62, 14, 88], wg1: [0, 112, 30], wg2: [0, 62, 20], rif: [-86, -8, 20, -70, 30, 118], kar: [-84, 6, 10, 20, 16, 110],
   thrw: [-160, 10, 60], thrw2: [-70, 10, 6], catch: [-96, 2, 34], catchl: [-34, 2, 20], hold: [-52, -6, 84], push: [-88, 12, 8], shld: [-10, 38, 70], swg: [30, 30, 20, -50, 24, 40], tea: [22, 42, 85, -84, 30, 90], prone: [-150, 40, 90], pln: [-90, 12, 6], sup: [30, 30, 10], coat: [-10, 18, 100, -10, -16, 104], ptd: [4, 9, 16, -40, 16, 0], watch: [-58, -10, 100, 4, 9, 16], gkr: [-34, 42, 48], gkw: [-20, 70, 30], ov1: [4, 9, 16, -175, 20, 10],
   fold: [-34, -14, 116], xup: [-58, -34, 122], earw: [4, 9, 16, -84, 74, 122], tmp: [4, 9, 16, -98, 44, 136], msk: [-74, -16, 130], dyb: [4, 9, 16, -80, 8, 130], n34: [-62, -6, 112, -72, 26, 118], ell: [-112, 44, 62], ibk: [4, 9, 16, -122, 26, 118], kr1: [-44, 12, 88, -62, 8, 56], kr2: [-44, 12, 88, -46, -20, 84], fin: [-166, -12, 22], flt: [-58, 14, 112, -72, 24, 116], flt2: [-58, 14, 118, -72, 24, 106],
+  hva: [-64, 58, 62], tas: [-40, -6, 98], koya: [-58, -8, 10], brj: [-24, -22, 36], brj2: [-24, -22, 36, -98, -8, 130], dze: [-50, 6, 16], sil: [-74, -14, 122], yrk: [-30, 10, 6, -48, 8, 60], itm: [-88, 16, 72], den: [12, 78, 22, -24, 62, 40], flp: [-140, 56, 60, 4, 26, 30], kosk: [-20, 24, 92, 36, 22, 84], gogs: [4, 9, 16, -150, 26, 8], cek: [-44, 8, 118], cak: [4, 9, 16, -140, 20, 24], sarb: [-82, 46, 52, -60, 30, 74], omz: [-88, 70, 30, 4, 9, 16], dur: [-70, 24, 40], tkp: [-70, -30, 104],
   pst: [-86, 8, 12], ihy: [12, 12, 70, -44, 8, 14], ihy2: [12, 12, 70, -26, 8, 22], hng: [4, 9, 16, -118, 54, 58], bln: [-76, 2, 124], pnt: [-112, 6, 8, -54, 12, 46]
 };
 const LEG = {
   s: [0, 6, 4], w: [0, 20, 6], wd: [0, 32, 8], hs: [-42, 14, 62], sq: [-88, 22, 122], kn: [4, 10, 96], kw: [6, 26, 98], k1: [-92, 8, 92, 8, 6, 98], sit: [-86, 12, 16], sitc: [-84, 44, 118], ly: [0, 7, 6], lyb: [-42, 8, 82], r1: [-62, 4, 78, 26, 4, 34], st1: [-30, 5, 20, 22, 5, 12], hk: [0, 6, 6, -95, 8, 104], fl: [0, 4, 4, 20, 6, 120],
   kb: [-18, 6, 24, 48, 6, 78], kf: [14, 6, 14, -84, 4, 8], kh: [10, 6, 14, -128, 6, 6], tk: [-112, 12, 126], spl: [-78, 4, 4, 78, 4, 6], ssp: [0, 74, 4], lu: [-74, 8, 78, 34, 8, 20], sld: [-70, 6, 10, -40, 10, 96], cx: [4, -10, 4, -8, -10, 10], bi: [-100, 8, 100, -30, 8, 20], mw: [8, 4, 4, -24, 4, 50], dn: [-26, 22, 44, 0, 22, 6], out: [-24, 32, 40], jb: [16, 12, 62], star: [0, 46, 4],
-  heel: [0, 8, 8, 30, 8, 86], rab: [-10, 6, 20, 24, -26, 60], scp: [0, 6, 12, -50, 6, 46], side: [0, 8, 14, -34, 26, 20], trv: [0, 6, 16, -52, -10, 16], bkO: [-50, 8, 30, -130, 6, 10], bkO2: [-130, 6, 14, -30, 8, 70], vol: [-10, 10, 24, -74, 40, 24], scr: [30, 10, 40, 60, 12, 116], gk: [-36, 20, 52], gkl: [-20, 30, 60, -10, 50, 6], tr: [0, 6, 10, -44, 12, 30], pa: [0, 6, 14, -20, 30, 26], bl: [0, 24, 8, -40, 34, 14]
+  heel: [0, 8, 8, 30, 8, 86], rab: [-10, 6, 20, 24, -26, 60], scp: [0, 6, 12, -50, 6, 46], hvl: [-42, 8, 74, 12, 10, 66], hvs: [16, 10, 54, 6, 12, 60], dzt: [-30, 15, 40], yam: [-24, 8, 46, 0, 7, 6], gns: [0, 25, 3], tpk: [-20, 6, 26, 10, 6, 30], krk: [-96, 20, 118, 2, 8, 92], uz: [-58, 6, 30, 40, 6, 40], side: [0, 8, 14, -34, 26, 20], trv: [0, 6, 16, -52, -10, 16], bkO: [-50, 8, 30, -130, 6, 10], bkO2: [-130, 6, 14, -30, 8, 70], vol: [-10, 10, 24, -74, 40, 24], scr: [30, 10, 40, 60, 12, 116], gk: [-36, 20, 52], gkl: [-20, 30, 60, -10, 50, 6], tr: [0, 6, 10, -44, 12, 30], pa: [0, 6, 14, -20, 30, 26], bl: [0, 24, 8, -40, 34, 14]
 };
 const BOD = {
   o: [], fw: [10, 0, 0, 14], ff: [24, 0, 0, 22], bb: [-10, 0, 0, -14, 0, 0, -18], bbb: [-20, 0, 0, -24, 0, 0, -26], bw: [14, 0, 0, 62, 0, 0, 20], pn: [88], su: [-88], sd: [0, 86], tl: [0, 0, 0, 0, 0, 18], ltl: [0, 16, 0, 0, 0, 6], twl: [0, 0, 0, 0, 34], hu: [0, 0, 0, -6, 0, 0, -36], hd: [0, 0, 0, 12, 0, 0, 36], sad: [4, 0, 0, 24, 0, 0, 38], shk: [0, 0, 0, 0, 0, 0, 0, 34], nod: [0, 0, 0, 0, 0, 0, 26],
-  bf: [-360], fr: [360], sp: [0, 0, 360], sp2: [0, 0, 720], cw: [0, 360], ht: [0, 0, 180], qt: [0, 0, 90], hst: [176], bck: [-62, 0, 0, -20], hor: [70, 0, 0, -10, 0, 0, -30], ln: [-26, 0, 0, 8], scn: [40, 0, 0, -20, 0, 0, -24], volb: [-8, -22, 0, 0, 20], gkf: [12, 0, 0, 12], lk: [0, 0, 0, 0, 10, 0, -10, 24], sld: [-38, 0, 0, 14], tw2: [0, 0, 0, 8, 30, 8], brg: [-34, 0, 0, -46, 0, 0, -40], pr2: [70, 0, 0, -26, 0, 0, -30], lsp: [0, 86, 360]
+  bf: [-360], fr: [360], sp: [0, 0, 360], sp2: [0, 0, 720], cw: [0, 360], ht: [0, 0, 180], qt: [0, 0, 90], hst: [176], bck: [-62, 0, 0, -20], hor: [70, 0, 0, -10, 0, 0, -30], ln: [-26, 0, 0, 8], scn: [40, 0, 0, -20, 0, 0, -24], volb: [-8, -22, 0, 0, 20], gkf: [12, 0, 0, 12], lk: [0, 0, 0, 0, 10, 0, -10, 24], dzp: [30, 0, 0, 30, 0, 0, -34], dzh: [32, 0, 0, 36, 0, 0, 24], egl: [34, 0, 0, 58, 0, 0, 12], hvb: [-12, 0, 0, -24, 0, 0, -16], hvs: [16, 0, 0, 32, 0, 0, 24], hvy: [6, -8, 6, 18, 36, -8, 10, 30, 12], hvc: [-8, 6, -10, -18, -26, 6, -10, -22, -8], trs: [6, 14, 18, 10, 24, 8, 8, 10], kys: [12, -10, 0, 20, 0, -8, 24], frk: [18, 0, 30, 12, 24, 0, 6, -30], sld: [-38, 0, 0, 14], tw2: [0, 0, 0, 8, 30, 8], brg: [-34, 0, 0, -46, 0, 0, -40], pr2: [70, 0, 0, -26, 0, 0, -30], lsp: [0, 86, 360]
 };
 
 const SEVINC = `diz|Diz üstü kayma|.2 bk r1 ff;.25 ww kn bb;1.1 vee kn bbb;.5 up kn bb|m7 fgrass
@@ -164,7 +165,21 @@ balon|Balon şişirme|.3 bln s fw;.35 bln s bb;.3 bln s fw;.35 bln s bb;.3 thr2 
 panter|Panter yürüyüşü|.3 roar lu fw;.3 pln kn bw;.32 pnt kn bw;.32 pnt! kn bw;.32 pnt kn bw;.8 roar kn bb|m1.6 fgrass
 yerdon|Yan yatıp dönme|.3 ww r1 fw;.3 pln lyb sd;.6 pln lyb lsp;.6 pln lyb lsp;.3 pln lyb sd
 dans|Gol dansı|.16 wdn dn tl;.16 clp dn! tl!;.16 wup dn tl;.16 clp dn! tl!|l0 fnote
-formasal|Forma sallama|.2 lso r1 o;.2 ov1 r1! tl|l0 m3`;
+formasal|Forma sallama|.2 lso r1 o;.2 ov1 r1! tl|l0 m3
+omuzda|Omuz titretme|.1 shr w ltl;.1 shr w ltl!;.1 shr hs ltl;.1 shr hs ltl!|l0 fnote
+tekdiz|Tek diz, tek parmak|.25 bk r1 ff;.35 gogs k1 hu;1.6 gogs k1 hu|m5 fgrass
+bayraktek|Köşe bayrağına uçan tekme|.2 swg r1 fw;.24 ww kh ln j.7;.24 wdn lu fw;.9 flex w hu|m4
+ayna|Ayna karşısında saç düzeltme|.35 stp s lk;.35 head s tl;.4 head s tl!;.6 hip w hu|
+satranc|Satranç hamlesi|.4 tmp sitc hd;.6 tmp sitc nod;.3 thr2 sitc fw;.9 xar sitc hu|
+camera|Kameraya koşup öpücük|.2 wdn r1 fw;.2 wdn r1! fw;.3 kis w fw;.3 kiso w fw;.5 pt w fw|m3 fheart
+dansci|Topuk dansı|.13 wdn dn tl;.13 ww heel tl!;.13 wdn dn! tl;.13 ww heel! tl!|l0 fnote
+kollekalp|Kalp ve tribüne işaret|.3 hrt w o;.7 hrt w tl;.25 ptf w fw;.5 ptf! w twl|fheart
+nefes|Gözünü kapatıp nefes|.5 ww s hu;1 ww s hu;.4 hip s hd;.5 fist s hu|
+yerop|Çimi öpme|.35 n kn fw;.4 itm kn bw;.5 pln kn bw;.5 beg kn hu;.5 up kn hu|fgrass
+kaykay|Kaykay|.3 ww out ltl;.25 wdn hs ltl!;.3 ww jb o j.6;.3 ww out ltl;.6 flex w o|m3
+makine|Makineli dans|.14 rob2 hs twl;.14 rob2! hs twl!;.14 rob1 dn tl;.14 rob1! dn! tl!|l0 fnote
+mektup|Mektup okuma|.35 cek s hd;.6 cek s nod;.3 cek s hd;.8 ww w hu|
+kepce|Kepçe gibi kaldırma|.3 catchl sq fw;.3 clpuo hs bb;.3 catchl sq fw;.4 up w hu|l0`;
 // Futbolcuların kendi sevinçleri: d/ klasöründeki oyuncu sıra numarası → sevinç
 const IKON = {
   2: 'don', 1: 'gok', 6: 'kollar', 29: 'medit', 16: 'secde', 25: 'telefon', 3: 'hang', 73: 'samba', 34: 'kalp', 66: 'kalp', 61: 'ok', 13: 'opucuk', 78: 'haklar', 17: 'capraz', 9: 'haklar', 223: 'kulak2', 1506: 'panter', 41: 'kas', 382: 'robotdans', 436: 'robot', 24: 'nakavt', 47: 'formasal', 43: 'ok', 22: 'onsalto', 134: 'maske', 128: 'salto', 653: 'salto', 229: 'perendetakla', 231: 'boks2', 439: 'kulakel', 7: 'emzik', 82: 'gladya', 84: 'foto', 54: 'sakak', 30: 'yuzuk', 71: 'yuzuk', 36: 'dab', 462: 'flut',
@@ -282,7 +297,37 @@ gdeg|Degaj|.2 catch s o;.14 bkw kb bb;.1 ww kh bbb;.26 wdn kf bb|
 gbag|Savunmaya bağırma|.2 mic! w bb;.3 pt w bb;.3 pt! w twl|
 gbar|Baraj kurma|.3 pt s lk;.4 wav s twl;.3 wav! s twl!|
 gsev|Kaleci yumruğu|.18 pump2 hs bb;.2 fist w bb;.4 pump w bb|
-gvur|Direğe dokunma|.3 ww s lk;.3 ww! s o;.3 clp hs fw|`;
+gvur|Direğe dokunma|.3 ww s lk;.3 ww! s o;.3 clp hs fw|
+hvz|Havaya yükselme|.1 catchl dzt fw;.15 hva hvl hvb;.34 hva hvl hvb @hx-8|
+hvd|Kafaya hazırlanma|.13 bkw hs hvb;.2 bkw st1 hvb|u
+hvf|Kafayı ileri vurma|.08 bk hvs hvs;.12 bkw hvs hvs;.24 wdn dzt fw;.2 wdn hs o|
+hvy|Kafayı yana vurma|.08 hva hvs hvy;.13 ww hvs hvy;.24 wdn dzt fw;.2 n hs o|
+hvg|Geriye sektirme|.09 ww hvl bbb;.14 wdn hvs bb;.24 wdn dzt fw;.2 n hs o|
+hvk|Havada itilme|.13 wup hvs ltl;.2 den dzt ltl;.22 den st1 kys;.2 wdn st1 fw;.16 n s o|
+hvk2|Dengesiz iniş|.14 ww jb trs;.18 den dzt trs;.24 yrk k1 fw;.3 yrk dzt fw;.2 n s o|
+tasi|Topu elinde taşıma|.35 tas s hd;.35 tas s o|l1 b
+koy|Topu yere koyma|.16 tas hs fw;.26 koya sq egl;.14 koya sq egl;.3 wdn hs fw|
+baraj|Barajda bekleme|.25 brj s o;1.1 brj s lk;.4 brj hs o;.9 brj2 s o;.4 brj s fw|l1
+barajz|Barajda zıplama|.1 brj dzt fw;.16 brj jb o;.28 brj jb kys;.22 n dzt fw;.2 n s twl|
+aldan|Açıkta kalma|.12 ww lu! ltl!;.2 den lu trs;.2 den st1 frk;.18 wdn st1 o|u
+sendel2|Ayakları dolanma|.12 den cx ltl;.14 ww cx! ltl!;.16 pln lu ff;.18 swg r1 fw;.16 wdn st1 o|u
+kalky|Ağır ağır kalkma|.55 itm kn bw;.45 itm kn bw @hx-10;.5 yrk k1 ff;.45 yrk k1 fw;.45 dze dzt dzp;.55 dze dzt dzh;.4 hip s o|
+kalky2|Oturup doğrulma|.5 sup sit bb;.7 catchl sit bw;.5 yrk krk ltl;.5 yrk k1 fw;.5 dze dzt dzp;.4 wdn st1 o|
+kalky3|Yana dönüp kalkma|.45 flp lyb sd;.5 itm kn bw;.5 yrk k1 fw;.4 dze dzt dzh;.5 dze dzt dzp;.35 hip fl o;.3 hip s o|
+kalky4|Bileğini yoklayarak kalkma|.5 catchl sit bw;.5 yrk krk ff;.5 hip1 st1 fw;.3 hip fl hd @aR40;.3 hip hk hd @aR-25;.3 hip fl hd @aR35;.35 hip s o|
+yigil|Yere yığılma|.35 hip st1 kys;.35 dze dzt dzh;.4 pln kn bw;.4 itm kn bw;.5 catchl lyb sd|
+omuzk|Omuz koyma|.12 cuf r1 kys;.16 shld st1 kys;.16 wdn r1 fw|u
+yatay|Uzun adımlı koşu çıkışı|.13 swg uz ff;.13 swg! uz! ff;.12 swg uz fw|u
+donus|Keskin dönüş|.13 den lu frk;.15 ww st1! kys;.14 swg r1 fw|u
+ilkt|Yumuşak ilk dokunuş|.13 wdn tr hd @aR-18 @yR40;.16 wdn side fw @aR-8;.14 wdn st1 o|u
+icd|Ayak içiyle açma|.13 ww tr tl;.16 ww side! ltl!;.14 wdn r1 fw|u
+bekle|Yan yan karşılama|.16 dur hs fw;.16 dur gk fw|l0 b
+elk|Korner işareti|.35 cak s o;.8 cak s lk;.3 n s o|
+nisan|Geniş duruşla nefes|.5 wdn gns o;.7 wdn gns hu;.6 wdn gns hd;.9 wdn gns o|
+nisan2|Topa bakıp adım sayma|.5 hip s hd;.5 hip s lk;.6 n st1 fw|
+akro|Havada makasla uzaklaştırma|.12 bk hs bb;.16 ww bkO ln j.5;.2 ww bkO2 bb j.3;.3 wdn dzt fw|
+saksaga|Topukla geriden alma|.12 ww cx fw;.14 bkw heel trs;.14 wdn side twl;.12 bk r1 ff|u
+yavas|Topa basıp durma|.14 wdn pa bb @aR-20;.22 hip1 pa lk @aR-20;.14 wdn r1 fw|u`;
 
 const TEPKI = `ka1|Eller başta|.3 head s bb;1.5 head s hu|miss
 ka2|Yüzünü kapatma|.3 face s hd;1.4 face s hd|miss
@@ -391,41 +436,80 @@ kp2|Forma ile yüz silme|.4 face s hd;.8 face s nod;.5 hip s hd|lose
 kp3|Çimde oturma|.4 catchl sitc sad;1.6 catchl sitc sad|lose
 kp4|Tribünü alkışlama|.3 clpuo s o;.2 clpu s o;.3 clpuo s o;.2 clpu s o;.6 n s sad|lose
 kp5|Yalnız yürüyüş|.35 cuf st1 sad;.35 cuf st1! sad|lose
-kp6|Rakibi kutlama|.3 stp s o;.6 ptd s nod;.5 clp s o|lose`;
+kp6|Rakibi kutlama|.3 stp s o;.6 ptd s nod;.5 clp s o|lose
+yo1|Elleri dizinde soluklanma|.45 dze dzt dzp;.7 dze dzt dzh;.7 dze dzt dzp;.7 dze dzt dzh;.4 hip s o|tired
+yo2|Eller belde derin nefes|.45 hip w hu;.6 hip w o;.6 hip w hu;.6 hip w hd;.3 n s o|tired
+yo3|Yüzünü formasıyla silme|.4 sil hs hd;.5 sil hs nod;.45 cek s hd;.4 hip s o|tired
+yo4|Çömelip dinlenme|.5 catchl sq hd;1.1 catchl sq hd;.5 dze dzt dzp;.4 n s o|tired
+yo5|Başını geriye atma|.45 head s hu;.9 head s hu;.4 hip s bb;.4 hip s hd|tired
+sk1|Ayağını silkeleme|.3 hip fl o @aR40;.22 hip hk o @aR-25;.22 hip fl o @aR40;.22 hip hk o @aR-25;.3 hip s hd|limp
+sk2|Baldırını sıkma|.45 catchl krk bw;.9 catchl krk bw;.5 dze dzt dzp;.35 n s o|limp
+sk3|Kulübeye işaret|.35 wav w o;.4 wav2 w o;.35 wav w hd;.5 dze dzt dzh|limp
+yerde|Yerde yatma|.9 catchl bi su;.9 face yam su;.9 flp yam su;.8 catchl bi su|yerde l0
+gk1|Sarılma|.3 sarb st1 fw;.9 sarb w fw;.3 cak w hu;.6 clpo w o|grup
+gk2|Arkadan sarılma|.25 up st1 fw;1 sarb hs kys;.5 fist w hu|grup
+gk3|Beşlik çakma|.25 cak st1 o;.15 cak w bb;.3 cak! w o;.15 cak! w bb;.6 hug w fw|grup
+gk4|Sırtına atlama|.2 up hs fw;.3 sarb jb fw j.7;.9 sarb jb fw j.55;.4 vee w hu|grup
+gk5|Üstüne yığılma|.25 pln r1 ff;.3 pln ly pr2 j.5;1.6 prone ly pn;.5 itm kn bw|grup
+gk6|Kafa kafaya|.35 sarb hs kys;1.2 sarb hs kys;.5 fist w hu|grup
+gs1|Kollar açık koşu|.15 ww r1 fw;.15 ww r1! fw|l0 m8 goskos
+gs2|Yumruk sallayarak koşu|.15 kosk r1 fw;.15 pump r1! hu|l0 m8 goskos
+gs3|Parmağıyla göğü göstererek koşu|.15 gogs r1 hu;.15 gogs r1! hu|l0 m8 goskos
+gs4|Armasını çekerek koşu|.15 cek r1 fw;.15 tkp r1! fw|l0 m8 goskos
+gs5|Kollarını savurarak koşu|.15 wup r1 ltl;.15 wdn r1! ltl!|l0 m8 goskos
+gs6|Bağırarak koşu|.15 roar r1 bb;.15 roar r1! bb|l0 m8 goskos
+gi1|İlk sevinç: yumruk|.18 pump2 hs fw;.3 fist w bb|ilk
+gi2|İlk sevinç: haykırma|.16 roar hs fw;.35 roar w bbb|ilk
+gi3|İlk sevinç: eller başta|.2 head w bb;.3 head w hu|ilk
+gi4|İlk sevinç: sıçrama|.14 catchl hs fw;.34 up jb bb j.6|ilk`;
 
-const CH = 22, D2R = Math.PI / 180; // 6 kol, 6 bacak, 8 gövde, 1 zıplama, 1 boş
-const full6 = a => (a.length === 3 ? [...a, ...a] : a), mir6 = a => [a[3], a[4], a[5], a[0], a[1], a[2]], mirB = a => a.map((v, i) => ([1, 2, 4, 5, 7].includes(i) ? -v : v));
+// 6 kol, 6 bacak, 8 gövde, 20 zıplama, 21 baş yatırma, 22-25 ayak bileği (sol burun aşağı, sol dışa, sağ...), 26-29 el bileği (sol bükme, sol öne, sağ...), 30-31 kalçadan dışa dönüş
+const CH = 32, D2R = Math.PI / 180;
+// pozların bilek, el ve kalça karşılığı. Bacak: [sol burun, sol dışa, sağ burun, sağ dışa, sol kalça, sağ kalça], kol: [bükme, öne] ya da iki el ayrı
+const AYAK = { kb: [-4, 10, 34, 4], kf: [-4, 12, 50, 4], kh: [18, 10, 44, 2], scp: [0, 8, -24, 4], side: [-2, 6, -10, 58, 0, 34], trv: [0, 12, 30, -34, 0, -24], heel: [0, 8, -22, 0], rab: [4, 6, 34, -20], tr: [0, 8, -14, 46, 0, 26], pa: [0, 8, -26, 16], bkO: [26, 0, 48, 0], bkO2: [46, 0, 20, 0], vol: [0, 14, 44, 12, 0, 20], scr: [8, 8, -22, 0], jb: [40, 0], star: [34, 6], r1: [-16, 2, 42, 4], uz: [-20, 2, 48, 4], st1: [-12, 6, 22, 6], lu: [-8, 4, 30, 4], tk: [34, 0], fl: [0, 8, 38, 0], hk: [0, 8, 14, 2], ly: [38, 4], lyb: [18, 4], sld: [-22, 4, 20, 20], ssp: [10, 16], spl: [30, 0], sq: [-14, 14], sit: [-16, 10], sitc: [10, 30], kn: [44, 2], kw: [44, 10], k1: [-4, 6, 42, 2], krk: [-6, 10, 42, 2], gk: [-10, 18], gkl: [-6, 10, 26, 20], hvl: [22, 0, 40, 0], hvs: [44, 0], w: [0, 12], wd: [0, 16], dn: [6, 24, 0, 8], out: [0, 26], bi: [20, 0, 6, 0], mw: [0, 6, 30, 4], bl: [0, 10, -12, 24], gns: [0, 16], cx: [0, 14], dzt: [-8, 12] };
+const EL = { ww: [-22, 4], up: [-14, 0], vee: [-24, 4], wup: [-26, 6], wdn: [-14, 6], bk: [-38, 0], bkw: [-42, 0], flex: [56, 0], flex1: [8, 6, 56, 0], fist: [8, 6, 18, 0], sky: [-8, 0], stp: [8, 6, -74, 0], wav: [8, 6, -30, 24], wav2: [8, 6, 26, -20], catch: [-34, 18], catchl: [-20, 20], hold: [34, 24], tas: [30, 22], koya: [18, 14], pln: [-52, 0], push: [-72, 0], itm: [-80, 0], head: [30, 0], face: [26, 0], hip: [-46, 0], hip1: [8, 6, -46, 0], clp: [-12, 16], clpo: [-26, 16], clpu: [-10, 10], swg: [-30, 0, 18, 10], thrw: [-36, 0], thrw2: [34, 0], sup: [-64, 0], prone: [-20, 0], dze: [-34, 0], sil: [34, 0], brj: [24, 0], gkr: [-34, 14], gkw: [-36, 14], roar: [44, 0], beg: [-50, 0], bfly: [44, 0], egy: [-70, 0, -70, 0], shr: [-46, 0], hva: [-20, 0], den: [-34, 0, 20, 0], bab: [30, 0], sal: [8, 6, 0, 10], dab: [-10, 0, 26, 0], tmp: [8, 6, 10, 0], ibk: [8, 6, -30, 0], yrk: [-76, 0, -30, 0], cak: [8, 6, -28, 0], sarb: [30, 0], n: [10, 8] };
+const full6 = a => (a.length === 3 ? [...a, ...a] : a), mir6 = a => [a[3], a[4], a[5], a[0], a[1], a[2]], mirB = a => a.map((v, i) => ([1, 2, 4, 5, 7, 8].includes(i) ? -v : v));
+const yay = (a, n) => (!a ? [] : a.length === n ? a : n === 4 ? [...a, ...a] : a.length === 2 ? [...a, ...a, 0, 0] : [...a, 0, 0]), KOD = { aL: 22, yL: 23, aR: 24, yR: 25, wL: 26, vL: 27, wR: 28, vR: 29, kL: 30, kR: 31, hx: 18, hy: 19, hr: 21 }, TEKME = ['kb', 'kf', 'kh', 'side', 'trv', 'scp', 'vol', 'tr', 'pa', 'rab'];
 ARM.bow2 = [-90, 14, 0, -70, 40, 90]; ARM.zen2 = ARM.zen;
+const ZERO = new Float32Array(CH); for (let i = 0; i < 6; i++) { ZERO[i] = full6(ARM.n)[i] * D2R; ZERO[6 + i] = full6(LEG.s)[i] * D2R; } ZERO[23] = ZERO[25] = .14; ZERO[26] = ZERO[28] = .17; ZERO[27] = ZERO[29] = .14;
 const CLIP = {};
+// her karede, her kanalın hızı: komşu iki aralığın harmonik ortalaması. Eklemler karelerde durup kalkmaz, akar
+function egim(o) {
+  const K = o.K, n = K.length; for (let i = 0; i < n; i++) { const m = K[i].m = new Float32Array(CH), a = i ? K[i - 1] : o.loop === 0 ? K[n - 1] : null, b = i < n - 1 ? K[i + 1] : o.loop === 0 ? K[0] : null; if (!b) continue; const A = a ? a.v : ZERO, h0 = K[i].t - (i ? K[i - 1].t : 0), h1 = i < n - 1 ? K[i + 1].t - K[i].t : K[0].t; for (let c = 0; c < CH; c++) { let p = K[i].v[c] - A[c], q = b.v[c] - K[i].v[c]; if (c > 11 && c < 15) { const w = 2 * Math.PI; if (!i && a) p -= Math.round(p / w) * w; if (i === n - 1) q -= Math.round(q / w) * w; } const d0 = p / h0, d1 = q / h1; m[c] = d0 * d1 <= 0 ? 0 : 3 * (h0 + h1) / ((2 * h1 + h0) / d0 + (h1 + 2 * h0) / d1); } }
+}
 function parseClips(src, kind) {
   const ids = [];
   for (const line of src.split('\n')) {
-    const [id, name, fr, opt = ''] = line.split('|'); let a = full6(ARM.n), l = full6(LEG.s), b = BOD.o, T = 0; const K = [], off = [0, 0, 0];
+    const [id, name, fr, opt = ''] = line.split('|'); let a = full6(ARM.n), l = full6(LEG.s), b = BOD.o, T = 0, an = yay(0, 6), el = yay(EL.n, 4); const K = [], off = [0, 0, 0];
     for (const f of fr.split(';')) {
-      let j = 0, d = .3; for (const tk of f.trim().split(' ')) {
-        const m = tk.endsWith('!'), k = m ? tk.slice(0, -1) : tk; if (/^[\d.]/.test(tk)) d = +tk; else if (/^j[\d.]/.test(tk)) j = +tk.slice(1);
-        else if (ARM[k]) a = m ? mir6(full6(ARM[k])) : full6(ARM[k]); else if (LEG[k]) l = m ? mir6(full6(LEG[k])) : full6(LEG[k]); else if (BOD[k]) b = m ? mirB(BOD[k]) : BOD[k]; else throw new Error('poz yok: ' + id + ' ' + tk);
+      let j = 0, d = .3, bk = ''; const ek = []; for (const tk of f.trim().split(' ')) {
+        const m = tk.endsWith('!'), k = m ? tk.slice(0, -1) : tk; if (tk[0] === '@') ek.push(tk); else if (/^[\d.]/.test(tk)) d = +tk; else if (/^j[\d.]/.test(tk)) j = +tk.slice(1);
+        else if (ARM[k]) { a = m ? mir6(full6(ARM[k])) : full6(ARM[k]); const e = yay(EL[k] || EL.n, 4); el = m ? [e[2], e[3], e[0], e[1]] : e; } else if (LEG[k]) { l = m ? mir6(full6(LEG[k])) : full6(LEG[k]); const e = yay(AYAK[k], 6); an = m ? [e[2], e[3], e[0], e[1], e[5], e[4]] : e; bk = k; } else if (BOD[k]) b = m ? mirB(BOD[k]) : BOD[k]; else throw new Error('poz yok: ' + id + ' ' + tk);
       }
-      const v = new Float32Array(CH); for (let i = 0; i < 6; i++) { v[i] = a[i] * D2R; v[6 + i] = l[i] * D2R; } for (let i = 0; i < 8; i++) v[12 + i] = (b[i] || 0) * D2R;
+      const v = new Float32Array(CH); for (let i = 0; i < 6; i++) { v[i] = a[i] * D2R; v[6 + i] = l[i] * D2R; } for (let i = 0; i < 8; i++) v[12 + i] = (b[i] || 0) * D2R; for (let i = 0; i < 4; i++) { v[22 + i] = (an[i] || 0) * D2R; v[26 + i] = (el[i] || 0) * D2R; } v[30] = (an[4] || 0) * D2R; v[31] = (an[5] || 0) * D2R;
+      // baş gövdeden ayrı çalışır: gövde yatınca dik kalmaya, dönünce hedefe bakmaya çalışır; vuruşta göz topta
+      if (Math.abs(b[1] || 0) < 45 && Math.abs(b[2] || 0) < 95) { v[21] = clamp(-((b[1] || 0) + (b[5] || 0)) * .55 + (b[8] || 0), -26, 26) * D2R; v[19] += clamp(-((b[2] || 0) + (b[4] || 0)) * .32, -22, 22) * D2R; } if (kind === 'hareket' && TEKME.includes(bk) && Math.abs(b[0] || 0) < 45) v[18] += 13 * D2R; for (const q of ek) { const m = q.match(/^@(\w\w)(-?\d+)$/); v[KOD[m[1]]] += +m[2] * D2R; }
       // tam turlar birikir ki karakter geri dönmesin
       for (let i = 0; i < 3; i++) { const t = b[i] || 0; v[12 + i] += off[i]; if (Math.abs(t) >= 360) off[i] += t * D2R; }
-      if (Math.abs(b[0]) >= 360 || Math.abs(b[1]) >= 360 || Math.abs(b[2]) >= 360) b = BOD.o; v[20] = j; T += d; K.push({ t: T, v });
+      if (Math.abs(b[0]) >= 360 || Math.abs(b[1]) >= 360 || Math.abs(b[2]) >= 360) b = BOD.o; v[20] = j; T += d; K.push({ t: T, v, m: null });
     }
-    const o = { id, name, kind, K, T, tag: '', loop: -1, mv: 0, fx: '', up: 0 }; for (const w of opt.split(' ')) if (/^l\d+$/.test(w)) o.loop = +w.slice(1); else if (/^m-?[\d.]+$/.test(w)) o.mv = +w.slice(1); else if (w === 'u') o.up = 1; else if (/^f(grass|fire|heart|zzz|flash|note|smoke|money|snow)$/.test(w)) o.fx = w.slice(1); else o.tag = w;
-    if (kind === 'tepki' && ['idle', 'win'].includes(o.tag) && /kz2|kz3|kz6|kz7|bk4|bk12/.test(id)) o.loop = 0;
+    const o = { id, name, kind, K, T, tag: '', loop: -1, mv: 0, fx: '', up: 0, ust: 0 }; for (const w of opt.split(' ')) if (/^l\d+$/.test(w)) o.loop = +w.slice(1); else if (/^m-?[\d.]+$/.test(w)) o.mv = +w.slice(1); else if (w === 'u') o.up = 1; else if (w === 'b') o.ust = 1; else if (/^f(grass|fire|heart|zzz|flash|note|smoke|money|snow)$/.test(w)) o.fx = w.slice(1); else o.tag = w;
+    if (kind === 'tepki' && ['idle', 'win'].includes(o.tag) && /kz2|kz3|kz6|kz7|bk4|bk12/.test(id)) o.loop = 0; egim(o);
     CLIP[kind[0] + ':' + id] = o; ids.push(kind[0] + ':' + id);
   } return ids;
 }
 const ANIMS = { s: parseClips(SEVINC, 'sevinc'), h: parseClips(HAREKET, 'hareket'), t: parseClips(TEPKI, 'tepki') };
 const tagged = tag => ANIMS.t.filter(i => CLIP[i].tag === tag);
 const pickR = tag => pick(tagged(tag));
-const ZERO = new Float32Array(CH); for (let i = 0; i < 6; i++) { ZERO[i] = full6(ARM.n)[i] * D2R; ZERO[6 + i] = full6(LEG.s)[i] * D2R; }
 // klibi t anında out'a yazar
 function sample(c, t, out) {
   const K = c.K; let n = K.length;
-  if (c.loop >= 0) { const s = c.loop ? K[c.loop - 1].t : 0, D = c.T - s; if (t > s) { t = s + (t - s) % D; } if (t < K[0].t && c.loop === 0) return mix(K[n - 1].v, K[0].v, sm(t / K[0].t), out, 1); }
+  if (c.loop >= 0) { const s = c.loop ? K[c.loop - 1].t : 0, D = c.T - s; if (t > s) { t = s + (t - s) % D; } if (t < K[0].t && c.loop === 0) return akis(K[n - 1], K[0], t / K[0].t, K[0].t, out, 1); }
   if (t >= c.T) { out.set(K[n - 1].v); return out; } let i = 0; while (K[i].t < t) i++;
-  const a = i ? K[i - 1] : null, b = K[i], t0 = a ? a.t : 0; return mix(a ? a.v : ZERO, b.v, sm((t - t0) / (b.t - t0)), out);
+  const a = i ? K[i - 1] : null, b = K[i], t0 = a ? a.t : 0; return akis(a || BAS, b, (t - t0) / (b.t - t0), b.t - t0, out);
 }
+const BAS = { v: ZERO, m: new Float32Array(CH) };
+// iki kare arasında Hermite eğrisi
+function akis(a, b, u, h, out, wrap) { const u2 = u * u, u3 = u2 * u, c0 = 2 * u3 - 3 * u2 + 1, c1 = (u3 - 2 * u2 + u) * h, c2 = 3 * u2 - 2 * u3, c3 = (u3 - u2) * h, A = a.v, B = b.v, M = a.m, N = b.m; for (let i = 0; i < CH; i++) { let p = A[i]; const q = B[i]; if (wrap && i > 11 && i < 15) p -= Math.round((p - q) / (2 * Math.PI)) * 2 * Math.PI; out[i] = c0 * p + c1 * M[i] + c2 * q + c3 * N[i]; } return out; }
 const sm = x => x * x * (3 - 2 * x);
 function mix(a, b, u, out, wrap) { for (let i = 0; i < CH; i++) { let p = a[i], q = b[i]; if (wrap && i > 11 && i < 15) { const w = 2 * Math.PI; p -= Math.round((p - q) / w) * w; } out[i] = p + (q - p) * u; } return out; }
