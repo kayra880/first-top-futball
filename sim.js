@@ -316,7 +316,7 @@ class Match {
     if (this.later && (this.later.T -= dt) <= 0) { const c = this.later.c; this.later = null; if (['play', 'dead', 'set', 'goal'].includes(this.state)) { this.startVar(c); return; } }
     this.aiCoach(); if (this.state === 'var') return this.stepVar(dt);
     if (this.wind) { const p = this.wind.p; this.kosuVur(dt); if (this.state === 'set') { this.idle(p, dt); return; } }
-    if (this.state === 'kickoff') { for (const p of this.all) { p.vx = p.vy = 0; } if ((this.st -= dt) <= 0) { const k = this.taker; this.state = 'play'; this.gain(k); k.prot = 1.1; this.kickTeam = 1 - this.kickTeam; this.emit('whistle', 1); } return; }
+    if (this.state === 'kickoff') { if (this.gir && this.girAdim(dt)) return; for (const p of this.all) { p.vx = p.vy = 0; } if ((this.st -= dt) <= 0) { const k = this.taker; this.state = 'play'; this.gain(k); k.prot = 1.1; this.kickTeam = 1 - this.kickTeam; this.emit('whistle', 1); } return; }
     if (this.state === 'dead') {
       if (!this.olu(dt)) return;
       const s = this.sp, p = this.taker; this.freeBall(s.x, s.y); p.vx = p.vy = 0; p.down = p.z = p.tilt = 0; p.dv = null; p.sira = null; p.an = null; b.last = p.t; if (s.kind === 'throw') b.z = 2.4; for (const c of this.ctl) if (c.t === p.t && !c.lock && !this.ctlOf(p)) c.p = p; this.state = 'set'; this.wait = 0; this.st = { throw: .35, goalkick: .5 }[s.kind] || 1; p.face = Math.atan2(this.teams[p.t].dir * L - s.y, -s.x); if (s.kind === 'throw') p.face = Math.atan2(0, -s.x); for (const t of [0, 1]) if (!this.teams[t].human) this.aiSubs(t); this.emit('set', s); return;

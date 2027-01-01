@@ -327,6 +327,7 @@ nisan|Geniş duruşla nefes|.5 wdn gns o;.7 wdn gns hu;.6 wdn gns hd;.9 wdn gns 
 nisan2|Topa bakıp adım sayma|.5 hip s hd;.5 hip s lk;.6 n st1 fw|
 akro|Havada makasla uzaklaştırma|.12 bk hs bb;.16 ww bkO ln j.5;.2 ww bkO2 bb j.3;.3 wdn dzt fw|
 saksaga|Topukla geriden alma|.12 ww cx fw;.14 bkw heel trs;.14 wdn side twl;.12 bk r1 ff|u
+selam|Tribünü selamlama|.3 wav s lk;.25 wav2 s lk;.25 wav s lk;.25 wav2 s hu;.3 n s o|b
 yavas|Topa basıp durma|.14 wdn pa bb @aR-20;.22 hip1 pa lk @aR-20;.14 wdn r1 fw|u`;
 
 const TEPKI = `ka1|Eller başta|.3 head s bb;1.5 head s hu|miss

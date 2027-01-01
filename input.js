@@ -14,6 +14,7 @@ const In = {
   world(s) { if (!s) return null; const c = G.stage.cam; return { x: s.x * c.rx + s.y * c.ux, y: s.x * c.ry + s.y * c.uy }; },
   m() { const w = this.world(this.stick()); return w ? [w.x, w.y] : null; },
   down(b) {
+    if (typeof G !== 'undefined' && G.M && G.M.gir && !G.demo && b !== 'pause' && b !== 'cam') return void G.M.girBit();
     if (this.held[b]) return; this.held[b] = 1; if (b === 'pause') return G.togglePause(); if (G.rep) return G.endReplay(); if (b === 'cam') return G.nextCam(); if (!G.act()) return; const M = G.M, c = G.me, who = M.aimer(c), st = M.state;
     if (b === 'appeal') return G.send({ k: 'appeal' }); if (b === 'planp' || b === 'planm') return G.shiftPlan(b === 'planp' ? 1 : -1);
     if (who === 'dive') { if (['shoot', 'pass', 'cross', 'thru'].includes(b)) G.send({ k: 'gdive', m: this.m(), up: b === 'thru' || (this.stick() || {}).y > .3 }); return; }

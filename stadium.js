@@ -17,6 +17,8 @@ class Ground {
     if (this.mow === 'duz') for (let i = -12; i < 12; i += 2) g.fillRect(x0, i * st, w, st); else if (this.mow === 'dikey') for (let i = -8; i < 8; i += 2) g.fillRect(i * W / 7, y0, W / 7, h);
     else if (this.mow === 'kare') { g.globalAlpha = .55; for (let i = -12; i < 12; i += 2) g.fillRect(x0, i * st, w, st); for (let i = -8; i < 8; i += 2) g.fillRect(i * W / 7, y0, W / 7, h); g.globalAlpha = 1; } else if (this.mow === 'capraz') { g.save(); g.rotate(.72); for (let i = -16; i < 16; i += 2) g.fillRect(-120, i * 6, 240, 6); g.restore(); } else for (let r = 95; r > 0; r -= 6) { g.fillStyle = (r / 6 | 0) % 2 ? a : b; g.beginPath(); g.arc(0, 0, r, 0, TAU); g.fill(); }
     g.restore();
+    // biçme makinesinin izi: bant içinde ince şeritler
+    if (!sn) { g.globalAlpha = .05; for (let i = 0; i < 2 * L / 1.1; i++) { g.fillStyle = i % 2 ? '#ffffff' : '#0a2a08'; g.fillRect(-W - 2.6, -L - 3 + i * 1.15, 2 * W + 5.2, .5); } g.globalAlpha = 1; }
     // büyük lekeler ve ince doku
     const R = seeded('çim' + this.mow); for (let i = 0; i < 260; i++) { g.fillStyle = sn ? (R() < .3 ? 'rgba(90,130,70,.035)' : 'rgba(255,255,255,.12)') : R() < .5 ? 'rgba(20,60,10,.05)' : 'rgba(190,220,90,.045)'; g.beginPath(); g.ellipse((R() - .5) * 2 * (W + 9), (R() - .5) * 2 * (L + 9), 1 + R() * 6, 1 + R() * 4, R() * 3, 0, TAU); g.fill(); }
     const im = g.getImageData(0, 0, cw, ch), D = im.data, n = this.grass === 'uzun' ? 26 : this.grass === 'kisa' ? 13 : 19; for (let i = 0; i < D.length; i += 4) { const v = (Math.random() - .5) * n; D[i] += v; D[i + 1] += v * 1.1; D[i + 2] += v * .7; } g.putImageData(im, 0, 0);

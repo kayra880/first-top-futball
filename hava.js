@@ -60,6 +60,14 @@ Object.assign(Match.prototype, {
   // topun gideceği yöne göre kafa vuruşu hareketi
   kafaOyna(p, a) { const u = adiff(a, p.face0 ?? p.face); this.play(p, Math.abs(u) > 2 ? 'h:hvg' : Math.abs(u) > .6 ? 'h:hvy' : 'h:hvf', u > 0); p.at = .07; },
 
+  // ---------- sahaya çıkış: iki takım tünelden yan yana gelir, yerlerine koşar ----------
+  girBas() { this.gir = { t: 0, T: 9.5 }; for (const p of this.all) { p.kx = p.x; p.ky = p.y; const s = p.i * .32; p.gt = s; p.x = -W - 7.2 - p.i * .95; p.y = (p.t ? 1 : -1) * .75; p.face = 0; p.an = null; } },
+  girAdim(dt) {
+    const g = this.gir; g.t += dt; let n = 0; for (const p of this.all) { const dis = p.x < -W - 4.6, tx = dis ? -W - 4 : p.kx, ty = dis ? (p.t ? 1 : -1) * .75 : p.ky, dx = tx - p.x, dy = ty - p.y, d = hyp(dx, dy), son = hyp(p.kx - p.x, p.ky - p.y), kal = Math.max(.4, g.T - g.t), v = g.t < p.gt ? 0 : son < .1 ? 0 : Math.min(dis ? 3 : Math.max(4.2, son / kal * 1.08), .4 + son * 2.2), k = ease(5, dt); p.vx += (d > .01 ? dx / d * v - p.vx : -p.vx) * k; p.vy += (d > .01 ? dy / d * v - p.vy : -p.vy) * k; p.x += p.vx * dt; p.y += p.vy * dt; if (son > .25) n++; this.turn(p, son > 1 ? Math.atan2(dy, dx) : Math.atan2(-p.y, -p.x), dt, 7); if (son > .6 && p.i % 3 === 1 && !p.an && g.t > 2 && g.t < 7 && rnd() < dt * .25) this.play(p, 'h:selam', rnd() < .5); if (p.an) this.anim(p, dt); }
+    if (n && g.t < g.T + 3) return true; this.girBit(1); return false;
+  },
+  girBit(son) { if (!this.gir) return; this.gir = null; for (const p of this.all) { if (!son) { p.x = p.kx; p.y = p.ky; } p.vx = p.vy = 0; if (!son) p.face = Math.atan2(-p.y, -p.x); p.an = null; } this.st = .9; if (!son) this.emit('cut'); this.emit('girbit'); },
+
   // ---------- maçın ivmesi ----------
   // mo: -1 (deplasman bastırıyor) .. 1 (ev sahibi bastırıyor). Olaylar iter, zamanla söner, oyuncuların anlık gücüne işler
   ivme(t, v) { this.mo = clamp((this.mo || 0) + (t ? -v : v), -1, 1); },
