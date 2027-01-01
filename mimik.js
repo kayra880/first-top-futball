@@ -1,0 +1,41 @@
+// Oyuncu mimikleri ve küçük tepkiler. Yüz dört sayıyla anlatılır: ağız açıklığı, gülümseme (eksi: üzgün), kaş (eksi: çatık), göz kapağı
+// Öncelik: olayın bıraktığı duygu, sonra oynayan hareket, en altta koşu, yorgunluk ve mücadele. Göz kırpma hep sürer
+const DUYGU = { haykir: [1, .45, .35, .45], sevinc: [.62, 1, .45, .25], gurur: [.08, .75, .2, .1], alay: [0, .55, .45, .15], rahat: [.4, .15, .45, .55], hayal: [.5, -.75, .9, .12], uzgun: [.06, -.85, .55, .3], kizgin: [.42, -.8, -1, .12], dis: [.24, -.45, -.85, .2], aci: [.72, -.8, -.75, .95], saskin: [.72, -.05, 1, -.1], soru: [.3, -.25, .95, 0], yorgun: [.5, -.25, .25, .35], odak: [0, -.12, -.4, .08] };
+const KLIPDUY = [[/^s:|^t:(kz|sm|ku3|gi|gs|gv|td8|td9|td1[016]|td28|ka13)/, 'sevinc'], [/^t:(so2|kp|yed[1378]|yed11|kg5|td1[24]|td2[13]|ka3)/, 'uzgun'], [/^t:(ka|td7)/, 'hayal'], [/^t:(ac|sk)|^h:dus/, 'aci'], [/^t:(ok|is|yed4|kg|td1[3578])/, 'kizgin', 1], [/^t:(td|so4|yed6|hk|bk8)/, 'odak', 1], [/^t:yo/, 'yorgun'], [/^h:(omuz|ikili|formac|ayak|uzan|kes|kay|sars|sendel|kolit|hv)/, 'dis'], [/^h:(volm|sert|plase|falso|uzak)/, 'dis']], KDK = {};
+const klipDuy = id => (id in KDK ? KDK[id] : (KDK[id] = KLIPDUY.find(q => q[0].test(id)) || null));
+const Mimik = {
+  koy(p, k, T = 1.6, gec = 0, kon = 0) { if (p && DUYGU[k]) p.duy = { k, t: -gec, T, kon }; },
+  // her karede, her oyuncu için
+  adim(f, dt, top) {
+    const p = f.p, M = f.mi || (f.mi = new Float32Array(4)), R = Math.random; let a = null, kon = 0, D = p.duy; if (D && (D.t += dt) > D.T) D = p.duy = null; if (D && D.t >= 0) { a = DUYGU[D.k]; kon = D.kon; } else if (p.an) { const q = klipDuy(p.an); if (q) { a = DUYGU[q[1]]; kon = q[2]; } }
+    if (typeof Sin !== 'undefined' && Sin.on) { const s = Sin.on.P && Sin.on.P[Sin.on.i]; if (s && s.soz && s.soz[0] === f) { kon = 1; a = a || DUYGU.odak; } }
+    let w = 14; f.mt = (f.mt || R() * 9) + dt; if (!a) { const y = clamp((.72 - (p.st ?? 1)) * 2.2, 0, 1), h = clamp(hyp(p.vx || 0, p.vy || 0) / 8.5, 0, 1); const yk = top && top.z !== undefined && top.owner !== p && hyp(top.x - p.x, top.y - p.y) < 6; if (p.poke > 0 || p.omC > .25 || p.burst > 0 || yk && h > .45) a = DUYGU.dis; else if (yk) a = DUYGU.odak; else { const s = f.mb || (f.mb = [0, 0, 0, 0]), n = .5 + .5 * Math.sin(f.mt * (2.2 + y * 2.6)); s[0] = Math.max(h * h * .3, y * .4) * (.45 + .55 * n); s[1] = -.15 * h - .2 * y; s[2] = -.35 * h + .35 * y; s[3] = .1 * h + .18 * y; a = s; } w = 9; }
+    if ((f.gk2 = (f.gk2 ?? R() * 4) - dt) < 0) f.gk2 = 1.6 + R() * 3.6; const kir = f.gk2 < .13 ? 1 : 0, q = 1 - Math.exp(-w * dt), ag = kon ? a[0] * .35 + .5 * Math.abs(Math.sin(f.mt * 9.5) * Math.sin(f.mt * 6.1 + 1)) : a[0]; M[0] += (ag - M[0]) * (kon ? 1 - Math.exp(-26 * dt) : q); M[1] += (a[1] - M[1]) * q; M[2] += (a[2] - M[2]) * q; M[3] += ((kir ? 1 : a[3]) - M[3]) * (1 - Math.exp(-(kir || M[3] > a[3] ? 34 : 12) * dt));
+  },
+  // olayların yüzdeki izi. Çevrimiçi konukta da çalışır
+  olay(k, d, M) {
+    const K = (p, q, T, g, c) => this.koy(p, q, T, g, c), yak = (o, t, n, r) => M.teams[t].players.filter(p => p !== o && !p.off && hyp(p.x - o.x, p.y - o.y) < r).sort((a, b) => hyp(a.x - o.x, a.y - o.y) - hyp(b.x - o.x, b.y - o.y)).slice(0, n); if (!M.teams) return; const b = M.ball;
+    switch (k) {
+      case 'goal': for (const p of M.all) { const s = p.t === d.t; K(p, p === d.p ? 'haykir' : s ? 'sevinc' : p.role === 'K' ? 'kizgin' : pick(['uzgun', 'hayal', 'kizgin']), s ? 7 : 5, rnd(.35)); } break;
+      case 'miss': if (d.p && d.p.t !== undefined) { K(d.p, 'hayal', 2.6); for (const q of yak(d.p, d.p.t, 3, 24)) K(q, 'hayal', 1.8, rnd(.25)); for (const q of yak(d.p, 1 - d.p.t, 3, 20)) K(q, 'rahat', 1.6, rnd(.3)); } break;
+      case 'save': K(d.p, rnd() < .5 ? 'haykir' : 'gurur', 2.2, .3); if (b.by && b.by.t !== d.p.t) { K(b.by, 'hayal', 2.4, .1); for (const q of yak(b.by, b.by.t, 2, 20)) K(q, 'hayal', 1.6, rnd(.2, .5)); } break; case 'post': for (const p of M.all) if (hyp(p.x - b.x, p.y - b.y) < 26) K(p, p === b.by ? 'hayal' : 'saskin', 1.8, rnd(.2)); break;
+      case 'kick': if (d.kind === 'shot') K(d.p, 'dis', .7); break; case 'shot': K(d.p, 'dis', .8); break; case 'kafa': case 'zipla': K(d.p, 'dis', .7); break; case 'block': K(d.p, 'aci', .9); break; case 'clear': K(d.p, 'dis', .6); break;
+      case 'tackle': K(d.p, 'gurur', 1.3, .35); if (d.o) K(d.o, pick(['kizgin', 'uzgun', 'soru']), 1.7, .1); break; case 'mucadele': if (d.k === 'bosa') K(d.p, 'saskin', .7); else if (d.k === 'forma') { K(d.p, 'dis', .7); K(d.o, 'kizgin', 1.4, .1, 1); } else { K(d.p, 'dis', .55); K(d.o, 'dis', .55); } break; case 'slide': K(d.p, 'dis', .7); break;
+      case 'trick': if (d.win && !d.kacti) { K(d.p, 'alay', 1.5, .3); const q = yak(d.p, 1 - d.p.t, 1, 3.4)[0]; if (q) K(q, d.tam ? 'saskin' : 'kizgin', 1.2, .1); } else K(d.p, 'uzgun', 1.3); break; case 'heavy': K(d.p, 'kizgin', 1); break; case 'touch': K(d.p, 'dis', .8); break;
+      case 'foul': K(d.o, d.dive ? 'kizgin' : 'aci', 2.6); K(d.p, d.card > 1 ? 'hayal' : d.card ? 'kizgin' : 'soru', 2.8, .5, 1); break; case 'nocall': K(d.o, 'kizgin', 2, .6, 1); break; case 'offside': K(d.p, 'kizgin', 1.8, .2, 1); break; case 'injury': K(d.p, 'aci', 6); break; case 'want': K(d.p, 'odak', .8, 0, 1); break; case 'fall': K(d.p, 'aci', 1.6); break;
+      case 'cancel': for (const p of M.all) K(p, M.call && p.t === M.call.t ? 'kizgin' : 'rahat', 3, rnd(.4), 1); break; case 'pen': for (const p of M.all) K(p, (p.t === d.t) === !!d.ok ? 'sevinc' : 'hayal', 2.6, rnd(.3)); break; case 'end': { const w = M.score[0] === M.score[1] ? -1 : M.score[0] > M.score[1] ? 0 : 1; for (const p of M.all) K(p, w < 0 ? 'yorgun' : p.t === w ? 'sevinc' : 'uzgun', 12, rnd(.8)); break; }
+      case 'gain': if (d.turnover && d.by && d.by.t !== d.p.t && d.tur) { K(d.by, 'uzgun', 1.6, .15); K(d.hedef, 'soru', 1.4, .3, 1); K(d.p, 'gurur', 1); } else if (d.by && d.by !== d.p && d.tur && hyp(d.by.x - d.p.x, d.by.y - d.p.y) > 14) { K(d.by, 'gurur', 1.2); K(d.p, 'odak', .8); } break;
+    }
+  }
+};
+// koşarken de yapılabilen el kol tepkileri. Topa uzak, boştaki oyuncu yapar
+const JEST = { pas: ['t:is10', 't:yed9', 't:yed7', 't:ka1'], alici: ['t:yed9', 't:is1'], iyi: ['t:yed6', 't:bk8', 't:ka14'], kacti: ['t:ka1', 't:ka2', 't:ka6', 't:ka9', 't:ka7'], sitem: ['t:yed9', 't:yed4', 't:is1'], rahat: ['t:yed6', 't:bk6', 't:bk8'] };
+Object.assign(Match.prototype, {
+  jest(p, k, sans, uz = 7) { const b = this.ball; if (!p || p.role === 'K' && k !== 'rahat' || rnd() > sans || p.an || p.off || p.down > 0 || p.lock > 0 || p === b.owner || p === b.recv || p === this.chase[p.t] || hyp(p.x - b.x, p.y - b.y) < uz) return; const c = this.ctlOf(p); if (c && (c.mv || c.to)) return; this.play(p, pick(JEST[k]), rnd() < .5); },
+  // oyuncunun oyun içindeki küçük tepkisi
+  tepki(k, d) {
+    if (this.pens || this.drill) return; const b = this.ball, ark = (o, n, r) => this.teams[o.t].players.filter(p => p !== o && p.role !== 'K' && hyp(p.x - o.x, p.y - o.y) < r).slice(0, n);
+    if (k === 'gain' && d.turnover && d.by && d.by.t !== d.p.t && d.tur) { this.jest(d.by, 'pas', .75, 5); this.jest(d.hedef, 'alici', .6, 5); for (const q of ark(d.by, 1, 20)) this.jest(q, 'sitem', .2); } else if (k === 'gain' && !d.turnover && d.by && d.by.t === d.p.t && d.tur && hyp(d.by.x - d.p.x, d.by.y - d.p.y) > 24) this.jest(d.p === d.by ? null : ark(d.p, 1, 30)[0], 'iyi', .3); else if (k === 'trick' && d.win) { for (const q of ark(d.p, 1, 24)) this.jest(q, 'iyi', .4); } else if (k === 'heavy') { for (const q of ark(d.p, 1, 22)) this.jest(q, 'sitem', .5); } else if (k === 'miss' && d.p && d.p.t !== undefined) for (const q of ark(d.p, 4, 28)) this.jest(q, 'kacti', .8, 0); else if (k === 'save' && b.by && b.by.t !== d.p.t) { for (const q of ark(b.by, 3, 24)) this.jest(q, 'kacti', .35, 4); for (const q of ark(d.p, 2, 22)) this.jest(q, 'rahat', .4, 3); } else if (k === 'post') for (const q of this.all) if (b.by && q.t === b.by.t && hyp(q.x - b.x, q.y - b.y) < 28) this.jest(q, 'kacti', .5, 3); else;
+    else if (k === 'tackle') { for (const q of ark(d.p, 2, 18)) this.jest(q, 'iyi', .45, 5); if (d.o) for (const q of ark(d.o, 1, 16)) this.jest(q, 'sitem', .35, 5); } else if (k === 'clear' || k === 'block') { for (const q of ark(d.p, 2, 16)) this.jest(q, 'iyi', .45, 5); } else if (k === 'offside') this.jest(d.p, 'sitem', .8, 0);
+  }
+});
