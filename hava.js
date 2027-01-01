@@ -77,7 +77,7 @@ Object.assign(Match.prototype, {
 
   // ---------- sakatlık ----------
   sakatla(p, sev, neden) {
-    if (p.role === 'K' || p.off || p.yerde || p.inj >= sev || this.drill || this.opt.sakat === 0) return false; p.inj = sev; p.sakY = pick(SAKYER); p.sakT = p.sakT0 = sev === 1 ? rnd(24, 40) : rnd(36, 58); p.sakB = rnd() < .5 ? 0 : 1; this.stops += .7; this.emit('injury', { p, sev, yer: p.sakY, neden });
+    if (p.role === 'K' || p.off || p.yerde || p.inj >= sev || this.drill || this.opt.sakat === 0) return false; p.inj = sev; p.sakY = pick(SAKYER); p.sakT = p.sakT0 = (sev === 1 ? rnd(24, 40) : rnd(36, 58)) * clamp(this.opt.half / 220, .45, 1); p.sakB = rnd() < .5 ? 0 : 1; this.stops += .7; this.emit('injury', { p, sev, yer: p.sakY, neden });
     if (sev > 2) this.yat(p); else { p.down = sev > 1 ? rnd(4.2, 5.4) : rnd(2.8, 3.8); this.sirala(p, [pick(['t:ac1', 't:ac2', 't:ac3', 't:ac5', 't:ac8']), pick(['h:kalky', 'h:kalky2', 'h:kalky3'])], p.down); if (this.ball.owner === p) this.loose(p, 0, 0); } return true;
   },
   // dayanamayıp yere bırakır; değiştirilene kadar kalkmaz

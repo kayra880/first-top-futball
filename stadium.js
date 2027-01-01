@@ -9,6 +9,7 @@ const windOf = w => { const a = rnd(TAU), v = { firtina: rnd(4, 7), yagmur: rnd(
 // ışık: gölge yönü ve boyu, gölge koyuluğu, renk katmanı
 const LIGHT = { sabah: { s: [1.15, .5], a: .26, c: ['#ffe9c9', .5], sky: '#9fb9c9' }, ogle: { s: [.3, .22], a: .34, c: ['#ffffff', 0], sky: '#8fb4cc' }, ikindi: { s: [-.9, .45], a: .3, c: ['#ffe3b3', .45], sky: '#a3b3bd' }, aksam: { s: [-1.7, .6], a: .3, c: ['#ffb377', .75], sky: '#7a5a63' }, gece: { s: [.55, .35], s2: [-.55, .35], a: .2, c: ['#c9d6ff', .35], sky: '#0a1220' } };
 
+const gurultu = n => { const H1 = gurultu.h || (gurultu.h = {}); if (H1[n]) return H1[n]; const c = mk(512, 512), g = c.getContext('2d'), im = g.createImageData(512, 512), D = im.data; for (let i = 0; i < D.length; i += 4) { const v = (Math.random() - .5) * n; D[i] = D[i + 1] = D[i + 2] = v > 0 ? 255 : 0; D[i + 3] = Math.abs(v) * 1.95; } g.putImageData(im, 0, 0); return (H1[n] = c); };
 class Ground {
   constructor(o) { Object.assign(this, { mow: 'duz', grass: 'orta', surf: 'dry', q: 1 }, o); this.K = [8, 11, 14][this.q]; this.MX = 11; this.MY = 11; this.c = mk((W + this.MX) * 2 * this.K, (L + this.MY) * 2 * this.K); this.g = this.c.getContext('2d'); this.paint(); this.shown = null; this.scan = 0; this.tile(); }
   paint() {
@@ -21,7 +22,8 @@ class Ground {
     if (!sn) { g.globalAlpha = .05; for (let i = 0; i < 2 * L / 1.1; i++) { g.fillStyle = i % 2 ? '#ffffff' : '#0a2a08'; g.fillRect(-W - 2.6, -L - 3 + i * 1.15, 2 * W + 5.2, .5); } g.globalAlpha = 1; }
     // büyük lekeler ve ince doku
     const R = seeded('çim' + this.mow); for (let i = 0; i < 260; i++) { g.fillStyle = sn ? (R() < .3 ? 'rgba(90,130,70,.035)' : 'rgba(255,255,255,.12)') : R() < .5 ? 'rgba(20,60,10,.05)' : 'rgba(190,220,90,.045)'; g.beginPath(); g.ellipse((R() - .5) * 2 * (W + 9), (R() - .5) * 2 * (L + 9), 1 + R() * 6, 1 + R() * 4, R() * 3, 0, TAU); g.fill(); }
-    const im = g.getImageData(0, 0, cw, ch), D = im.data, n = this.grass === 'uzun' ? 26 : this.grass === 'kisa' ? 13 : 19; for (let i = 0; i < D.length; i += 4) { const v = (Math.random() - .5) * n; D[i] += v; D[i + 1] += v * 1.1; D[i + 2] += v * .7; } g.putImageData(im, 0, 0);
+    // ince gürültü: hazır döşeme sahaya serilir (sahayı geri okumak açılışta donma yapıyordu)
+    g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = g.createPattern(gurultu(this.grass === 'uzun' ? 26 : this.grass === 'kisa' ? 13 : 19), 'repeat'); g.fillRect(0, 0, cw, ch); g.restore();
     if (sn) for (let i = 0; i < 900; i++) { const a = R(), x = (R() - .5) * 2 * W, y = (R() - .5) * 2 * L; g.fillStyle = a < .5 ? 'rgba(96,134,74,.16)' : 'rgba(255,255,255,.45)'; g.beginPath(); g.ellipse(x, y, .2 + R() * .9, .1 + R() * .4, R() * 3, 0, TAU); g.fill(); }
     if (wet) for (let i = 0; i < 46; i++) { const x = (R() - .5) * 2 * W, y = (R() - .5) * 2 * L, r = 1 + R() * 3.4; g.fillStyle = 'rgba(170,205,225,.10)'; g.beginPath(); g.ellipse(x, y, r, r * .6, R() * 3, 0, TAU); g.fill(); }
   }
