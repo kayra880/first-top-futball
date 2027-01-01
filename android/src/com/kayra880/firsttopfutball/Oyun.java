@@ -4,8 +4,11 @@ import android.app.Activity;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
+import android.speech.tts.TextToSpeech;
+import android.speech.tts.UtteranceProgressListener;
 import android.view.View;
 import android.view.WindowManager;
+import android.webkit.JavascriptInterface;
 import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
@@ -16,12 +19,13 @@ import android.webkit.WebViewClient;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.util.HashMap;
+import java.util.Locale;
 import java.util.Map;
 
 /** Oyunu uygulamanın içindeki dosyalardan açar. Kayıtlar bu sabit adrese bağlıdır, adres değişmemeli. */
 public class Oyun extends Activity {
     static final String EV = "oyun.firsttopfutball.invalid";
-    WebView w; ValueCallback<Uri[]> dosya;
+    WebView w; ValueCallback<Uri[]> dosya; TextToSpeech tts; volatile boolean ses;
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
@@ -43,6 +47,7 @@ public class Oyun extends Activity {
                 try { startActivityForResult(p.createIntent(), 1); } catch (Exception e) { dosya = null; return false; } return true;
             }
         });
+        spiker(); w.addJavascriptInterface(new Kopru(), "Android");
         if (b == null || w.restoreState(b) == null) w.loadUrl("https://" + EV + "/");
         tam();
     }
@@ -52,6 +57,22 @@ public class Oyun extends Activity {
         Map<String, String> h = new HashMap<>(); h.put("Cache-Control", "no-cache");
         try { return new WebResourceResponse(t, t.startsWith("image") ? null : "utf-8", 200, "OK", h, getAssets().open("oyun/" + ad)); }
         catch (IOException e) { return new WebResourceResponse("text/plain", "utf-8", 404, "Yok", h, new ByteArrayInputStream(new byte[0])); }
+    }
+
+    /** Spiker: telefonun Türkçe konuşma motoru. */
+    void spiker() {
+        tts = new TextToSpeech(this, new TextToSpeech.OnInitListener() { @Override public void onInit(int d) {
+            if (d != TextToSpeech.SUCCESS || tts == null) return; int k = tts.setLanguage(new Locale("tr", "TR")); ses = k != TextToSpeech.LANG_MISSING_DATA && k != TextToSpeech.LANG_NOT_SUPPORTED;
+        } });
+        tts.setOnUtteranceProgressListener(new UtteranceProgressListener() {
+            @Override public void onStart(String i) { } @Override public void onDone(String i) { bitti(i); } @SuppressWarnings("deprecation") @Override public void onError(String i) { bitti(i); }
+        });
+    }
+    void bitti(final String i) { runOnUiThread(new Runnable() { @Override public void run() { if (w != null) w.evaluateJavascript("typeof Spk!=='undefined'&&Spk.bitti(" + Integer.parseInt(i) + ")", null); } }); }
+    class Kopru {
+        @JavascriptInterface public boolean sesVar() { return ses; }
+        @JavascriptInterface public void konus(String t, float hiz, float ton, int i) { if (!ses || tts == null) return; tts.setSpeechRate(hiz); tts.setPitch(ton); tts.speak(t, TextToSpeech.QUEUE_FLUSH, null, String.valueOf(i)); }
+        @JavascriptInterface public void sus() { if (tts != null) tts.stop(); }
     }
 
     /** Çubukları gizler, oyun bütün ekranı kullanır. */
@@ -65,7 +86,7 @@ public class Oyun extends Activity {
 
     @Override protected void onActivityResult(int k, int r, Intent d) { if (k == 1 && dosya != null) { dosya.onReceiveValue(WebChromeClient.FileChooserParams.parseResult(r, d)); dosya = null; } else super.onActivityResult(k, r, d); }
     @Override protected void onSaveInstanceState(Bundle b) { super.onSaveInstanceState(b); w.saveState(b); }
-    @Override protected void onPause() { super.onPause(); w.onPause(); w.pauseTimers(); }
+    @Override protected void onPause() { super.onPause(); if (tts != null) tts.stop(); w.onPause(); w.pauseTimers(); }
     @Override protected void onResume() { super.onResume(); w.resumeTimers(); w.onResume(); tam(); }
-    @Override protected void onDestroy() { w.destroy(); super.onDestroy(); }
+    @Override protected void onDestroy() { if (tts != null) { tts.shutdown(); tts = null; } w.destroy(); w = null; super.onDestroy(); }
 }

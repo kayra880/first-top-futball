@@ -4,6 +4,7 @@
   <uses-permission android:name="android.permission.INTERNET" />
   <uses-permission android:name="android.permission.VIBRATE" />
   <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+  <queries><intent><action android:name="android.intent.action.TTS_SERVICE" /></intent></queries>
   <application android:label="First Top Futball" android:icon="@mipmap/simge" android:theme="@style/Oyun" android:hardwareAccelerated="true" android:largeHeap="true" android:allowBackup="true" android:appCategory="game">
     <activity android:name=".Oyun" android:exported="true" android:launchMode="singleTask" android:screenOrientation="fullUser" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation|uiMode|density">
       <intent-filter>

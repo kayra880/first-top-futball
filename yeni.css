@@ -60,3 +60,7 @@ body.pad { cursor: none; } body.pad #ui :is(button, select, input, [tabindex="0"
 .gorsat { display: flex; align-items: center; gap: 12px; margin: 8px 0; }
 .ivg { margin: 0 0 10px; } .ivg figcaption { display: flex; justify-content: space-between; align-items: center; gap: 8px; font: 600 15px var(--cond); } .ivg figcaption b { border-bottom: 3px solid var(--c); } .ivg figcaption span { opacity: .75; } .ivg svg { display: block; width: 100%; height: auto; } .ivg .e { stroke: currentColor; opacity: .35; } .ivg .d { stroke: currentColor; opacity: .3; stroke-dasharray: 3 3; } .ivg circle { fill: var(--sun); stroke: #10202e; }
 @media (max-width: 700px), (max-aspect-ratio: 19/20) { .sin .pn { left: 0; width: auto; top: 46vh; padding: 12px 14px; } .sin .pa { left: 0; width: auto; justify-content: center; } }
+
+/* spiker */
+#spkd { position: fixed; left: 50%; top: 84px; transform: translateX(-50%); z-index: 3; max-width: min(620px, calc(100vw - 24px)); padding: 5px 14px; background: rgba(11, 26, 43, .8); border-radius: 4px; color: #fff; font: 600 17px/1.35 var(--cond); text-align: center; pointer-events: none; }
+.spkt { width: 100%; } .spkt th { white-space: nowrap; text-align: left; padding: 4px 12px 4px 0; user-select: text; } .spkt td { user-select: text; text-align: left; white-space: normal; padding: 4px 0; }

@@ -24,7 +24,7 @@ const CALLN = { pen: 'Penaltı kararı', nopen: 'Verilmeyen penaltı', foul: 'Fa
 function onEvent(k, d, m) {
   const M = G.M, v = G.stage; if (!M || m !== M) return; if (G.mute) return; v.event(k, d, m); if (k === 'cut') G.cam2(); if (k === 'net') G.netEv = d; if (k === 'goal') G.goalN = G.recN;
   if (G.demo) { if (k === 'half' || k === 'end' || k === 'pens') setTimeout(() => G.demo && m === G.M && (m.state = 'half', m.half = 2, m.clock = 45, m.wantPens = 0, m.resume()), 0); return; } if (G.net) Net.event(k, d);
-  Etk.olay(k, d, m); const my = G.me ? G.me.t : -1, us = t => my < 0 || t === my, pn = p => (p ? p.name : ''), mine = p => G.me && p === G.me.p, tn = t => M.teams[t].team.short;
+  Spk.olay(k, d, m); Etk.olay(k, d, m); const my = G.me ? G.me.t : -1, us = t => my < 0 || t === my, pn = p => (p ? p.name : ''), mine = p => G.me && p === G.me.p, tn = t => M.teams[t].team.short;
   switch (k) {
     case 'kick': tip(''); Snd.kick(d.power * .4, d.kind === 'shot'); if (d.kind === 'shot') { G.shotT = .7; if (mine(d.p)) In.rumble(.5, 120); } else if (mine(d.p)) In.rumble(.15, 50); break;
     case 'shot': Snd.surge(.62, 1); if (d.sp) big(d.name + '!', pn(d.p), 1.1); break;
