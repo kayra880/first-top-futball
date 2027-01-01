@@ -33,3 +33,10 @@ body.pad { cursor: none; } body.pad #ui :is(button, select, input, [tabindex="0"
 #ivme i { position: absolute; top: 0; height: 100%; transition: width .5s; }
 #iv0 { right: 50%; }
 #iv1 { left: 50%; }
+
+/* sezon görevleri, hazırlık maçları, milli davetler */
+.hiz { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); } .dvt { color: var(--sun) !important; font-weight: 700; }
+.gvl { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 12px; } .gvl li { display: grid; grid-template-columns: 1fr auto; gap: 4px 14px; align-items: center; } .gvl span { display: grid; } .gvl i { font-style: normal; font-size: 14px; color: var(--mut); } .gvl em { font: 700 18px var(--cond); color: var(--sun); } .gvl .br { grid-column: 1 / -1; } .gvl .ok em { color: #5fe08a; } .gvl .ok b { opacity: .8; }
+.ybo.hzt { grid-template-columns: repeat(3, minmax(0, 1fr)); } .ybo.hzt .card { text-align: left; opacity: 1; margin: 0; transition: background .15s; } .hzt .card:hover { background: var(--ink3); } .hzl li { grid-template-columns: 70px minmax(0, 1fr) auto minmax(0, 1fr) auto; } .hzl i { font-style: normal; color: var(--mut); font-size: 14px; }
+.mcag { display: grid; gap: 10px; margin-bottom: 14px; }
+@media (max-width: 760px) { .ybo.hzt { grid-template-columns: 1fr; } }

@@ -67,5 +67,5 @@ Object.assign(Car, {
   Car.week = function (q) { this.haftalik(); return wk0.call(this, q); };
   Car.opts = function (m) { const o = op0.call(this, m), c = this.c; o.wear = m.nat || m.neutral ? .04 : clamp(1 - (m.h === c.club ? c.pitch : 66 + seeded('cim' + m.h + dof(m.d).m)() * 30) / 100, 0, .9); return o; };
   Car.act = function (k, a) { if (k === 'cim') { if (!this.cimYap(a)) G.toast('Kasa yetmiyor'); return; } return act0.call(this, k, a); };
-  Car.apply = function (m, r) { const c = this.c, t = this.mySide(m), d = m.nat ? 0 : this.ovr() - WD.str(t ? m.h : m.a) + (t ? -2 : 2), w = r.s[t] > r.s[1 - t] ? 1 : r.s[t] < r.s[1 - t] ? 0 : .5, v0 = this.tdVal(), o = ap0.call(this, m, r); c.rep = clamp(c.rep + (w - 1 / (1 + Math.exp(-d * .12))) * .22, 38, 97); c.tvl = r2(this.tdVal() - v0); this.cimMac(m, Hub.env && Hub.envD === m.d ? Hub.env.wth : ''); return o; };
+  Car.apply = function (m, r) { const c = this.c, t = this.mySide(m), d = m.nat ? 0 : this.ovr() - WD.str(t ? m.h : m.a) + (t ? -2 : 2), w = r.s[t] > r.s[1 - t] ? 1 : r.s[t] < r.s[1 - t] ? 0 : .5, v0 = this.tdVal(), o = ap0.call(this, m, r); c.rep = clamp(c.rep + (w - 1 / (1 + Math.exp(-d * .12))) * (m.dost ? .05 : .22), 38, 97); c.tvl = r2(this.tdVal() - v0); this.cimMac(m, Hub.env && Hub.envD === m.d ? Hub.env.wth : ''); return o; };
 }
